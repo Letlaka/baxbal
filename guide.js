@@ -1,6 +1,11 @@
 // Interface labels only. Character names, uniforms and user-entered text stay intact.
 const language = localStorage.getItem('guideLanguage') || 'en';
 const translations = {
+    'Export HTML': ['Exportar HTML','Exportar HTML'],
+    'MFF Artifacts Catalogue ↗': ['Catálogo de artefatos ↗','Catálogo de artefactos ↗'],
+    'Unverified': ['Não verificado','Sin verificar'],
+    'Uniform required': ['Traje necessário','Requiere uniforme'],
+    'Outside restriction': ['Fora da restrição','Fuera de la restricción'],
     "Export profile backup": ["Exportar perfil","Exportar perfil"],
     "Restore profile backup": ["Restaurar perfil","Restaurar perfil"],
     "Replace this profile with the selected backup?": ["Substituir o perfil pelo backup?","¿Reemplazar este perfil con la copia?"],
@@ -72,7 +77,7 @@ function setupLanguage() {
         localStorage.setItem('guideLanguage',event.target.value);
         location.reload();
     };
-    const controls = '.brand h1, #settings button, #manual-save-button span, #manage-characters-modal h2, #manage-characters-modal h3, label[for=day-select], #confirm-btn, #cancel-btn, #save-characters-btn, #cancel-manage-btn';
+    const controls = '.brand h1, #settings button, #artifacts, #manual-save-button span, #manage-characters-modal h2, #manage-characters-modal h3, label[for=day-select], #confirm-btn, #cancel-btn, #save-characters-btn, #cancel-manage-btn';
     document.querySelectorAll(controls).forEach(el => el.textContent = tr(el.textContent.trim()));
     document.querySelectorAll('input[placeholder]').forEach(el => el.placeholder = tr(el.placeholder));
     if (language !== 'en') {
@@ -93,6 +98,7 @@ const profiles = original ? ['bax', 'bal'] : ['bax', 'bal', 'abi'];
 const labels = original ? ['Damage Dealer', 'Support 1', 'Support 2'] : ['Leader', 'Pos. 1', 'Pos. 2'];
 labels.forEach((label,i) => labels[i] = tr(label));
 const plans = new Map();
+const previousChoices = new Map();
 const costumes = new Map();
 const listDefaults = original ? defaultCustomLists : {};
 const equipment = Object.create(null);
@@ -104,6 +110,7 @@ function seedSchedule() {
         tableData.bal.data = parseCsv(balCsv).data;
         return;
     }
+    // Preserve the guide's familiar labels for existing uniforms.
     const roster = new Set();
     for (const {team, alternative} of referenceRounds) {
         for (const [alias, uniform] of [...team, ...alternative]) {
@@ -112,6 +119,14 @@ function seedSchedule() {
             if (!costumes.has(name)) costumes.set(name, new Set());
             if (uniform) costumes.get(name).add(uniform);
         }
+    }
+    for (const [name, forms] of Object.entries(uniformFacts)) {
+        const options = costumes.get(name) || new Set();
+        const variants = Object.values(uniformAliases[name] || {});
+        for (const uniform of Object.keys(forms)) {
+            if (uniform && !variants.includes(uniform)) options.add(uniform);
+        }
+        costumes.set(name, options);
     }
     for (const mode of profiles) tableData[mode] = {data: [], colors: {}};
     for (const plan of referenceRounds) {
@@ -125,7 +140,8 @@ function seedSchedule() {
         });
         tableData[mode].data.push(row);
         const choices = [...new Set([...team, ...plan.alternative].map(slot => englishCharacter(slot[0])).concat([...roster].sort()))];
-        listDefaults[key] = {solador: choices, suporte: [...choices]};
+        previousChoices.set(key, choices);
+        listDefaults[key] = {solador: [...battleChoices[key]], suporte: [...battleChoices[key]]};
     }
 }
 
@@ -167,12 +183,14 @@ function battleCard(mode, row, index) {
         const color = tableData[mode].colors[id];
         const name = row[field];
         const uniform = row[field + 'Uniform'];
+        const notice = original ? '' : formNotice(name, uniform || '', row['Restrição']);
         const gear = colorNames[color]?.replace('C.T.P. of ', '') || '';
         const style = color ? 'background-color:' + color + ';color:' + (isColorLight(color) ? '#0f172a' : '#fff') : '';
         return `<div class="position">${labels[i]}
             <div class="slot" id="${id}" data-table-type="${mode}" data-row-index="${index}" data-col-index="${i+2}" style="${style}">
                 <div id="dropdown-container-${id}"></div>
                 <small style="${color ? 'color:inherit' : ''}" title="${escapeHtml(uniform || '')}">${escapeHtml([uniform,gear].filter(Boolean).join(' · '))}</small>
+                ${notice ? `<span class="notice">${notice}</span>` : ''}
                 ${costumes.get(name)?.size ? `<button class="uniform" aria-label="Uniform for ${escapeHtml(name)}">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6q5 0 10 3 5-3 10-3 0 17-10 9Q2 23 2 6Z"/><path d="m6 11 4 1m4 0 4-1"/></svg></button>` : ''}
             </div></div>`;
@@ -192,9 +210,10 @@ function closePickers() {
 function placePicker(anchor, panel) {
     document.body.append(panel);
     const rect = anchor.getBoundingClientRect();
-    const left = Math.max(6, Math.min(rect.left, innerWidth - panel.offsetWidth - 6));
+    const preferred = panel.classList.contains('teams') ? rect.right - panel.offsetWidth : rect.left;
+    const left = Math.max(6, Math.min(preferred, innerWidth - panel.offsetWidth - 6));
     const above = rect.top - panel.offsetHeight - 6;
-    const top = rect.bottom + panel.offsetHeight > innerHeight && above > 72 ? above : rect.bottom + 4;
+    const top = rect.bottom + panel.offsetHeight > innerHeight && above > (innerWidth < 768 ? 105 : 72) ? above : rect.bottom + 4;
     panel.style.left = left + 'px';
     panel.style.top = scrollY + top + 'px';
 }
@@ -206,12 +225,20 @@ function showPicker(button) {
     const {mode} = plan;
     const row = tableData[mode].data[index];
     const panel = document.createElement('div');
-    panel.className = 'popover';
+    panel.className = button.matches('.uniform') ? 'popover suits' : 'popover teams';
     if (button.matches('.uniform')) {
         const field = fields[button.closest('.slot').dataset.colIndex - 2];
         for (const uniform of ['', ...costumes.get(row[field])]) {
             const choice = document.createElement('button');
             choice.textContent = uniform || tr('No uniform');
+            choice.setAttribute('aria-label', choice.textContent);
+            choice.setAttribute('aria-pressed', String(uniform === row[field + 'Uniform']));
+            const attributes = formAttributes(row[field], uniform);
+            const info = document.createElement('small');
+            info.textContent = formNotice(row[field], uniform, row['Restrição']) ||
+                attributes?.join(' · ') || tr('Unverified');
+            info.title = attributes?.join(' · ') || '';
+            choice.append(info);
             choice.onclick = () => {
                 row[field + 'Uniform'] = uniform;
                 panel.remove();
@@ -224,7 +251,9 @@ function showPicker(button) {
             const group = document.createElement('section');
             group.innerHTML = `<div class="build-header">${tr(title)}<button>${tr("Apply")}</button></div>
                 <div class="team-preview">${team.map(([name,uniform,ctp]) =>
-                    `<div>${escapeHtml(englishCharacter(name))}<small>${escapeHtml(uniform)}</small>${escapeHtml(ctp)}</div>`).join('')}</div>`;
+                    `<div>${escapeHtml(englishCharacter(name))}<small>${escapeHtml(uniform)}</small>
+                        ${ctp ? `<span><img src="ctp_${ctp.toLowerCase()}.png" alt="">${escapeHtml(ctp)}</span>` : ''}
+                        <small class="warning">${formNotice(name,uniform,plan.restriction)}</small></div>`).join('')}</div>`;
             group.querySelector('button').onclick = () => {
                 fields.forEach((field, i) => {
                     const name = englishCharacter(team[i][0]);
@@ -243,7 +272,7 @@ function showPicker(button) {
             panel.append(group);
         }
     }
-    placePicker(button,panel);
+    placePicker(button.matches('.uniform') ? button.closest('.slot') : button,panel);
 }
 
 function selectColor(color) {
@@ -277,6 +306,7 @@ function setupGuide() {
         location.reload();
     };
     byId('mode-label').textContent = original ? 'ABX | ABL' : 'ABX | ABL | ABI';
+    document.querySelector('.jumps').dataset.modes = byId('mode-label').textContent;
     byId('clear-abi-button').hidden = original;
     byId('guide-tip').textContent = tr(original ? 'Original 14-day guide' : 'Community snapshot · 14 Dec 2026') +
         '  ·  ' + tr('Choose a CTP then a character to equip. Double-click or double-tap to clear.');
@@ -299,6 +329,7 @@ function setupGuide() {
             button.title = title;
             button.setAttribute('aria-label',title);
             button.style.backgroundColor = color;
+            button.style.setProperty("--glow", color + "88");
             button.dataset.color = color;
             button.onclick = () => {
                 selectColor(activeColor === color ? '' : color);
@@ -328,6 +359,10 @@ function setupGuide() {
         byId('add-solador-input').placeholder = 'New leader';
         byId('add-suporte-input').placeholder = 'New character';
     }
+    byId('artifacts').href = ({
+        pt:'https://meusartefatosmff.web.app/', es:'https://misartefactosmff.web.app/'
+    })[language] || 'https://myartifactsmff.web.app/';
+    byId('export-html').onclick = exportHtml;
     setupBackup();
     setupLanguage();
 }
@@ -406,4 +441,41 @@ function setupBackup() {
             showMessage('Invalid backup for this profile.', 'error');
         }
     };
+}
+
+// A portable, read-only report. No remote resources, scripts or browser storage.
+function exportHtml() {
+    const nickname = escapeHtml(byId('nickname-input').value || 'Player');
+    const rows = profiles.flatMap(mode => tableData[mode].data.map((row,i) => ({mode,row,i})))
+        .sort((a,b) => Number(a.row.Dia) - Number(b.row.Dia));
+    const body = rows.map(({mode,row,i}) => {
+        const cells = fields.map((field,j) => {
+            const color = tableData[mode].colors[i + '-' + (j+2) + '-' + mode];
+            const uniform = row[field+'Uniform'] || '';
+            const notice = original ? '' : formNotice(row[field],uniform,row['Restrição']);
+            const details = [uniform,colorNames[color],notice].filter(Boolean).map(escapeHtml).join('<br>');
+            return `<td>${escapeHtml(row[field])}<small>${details}</small></td>`;
+        }).join('');
+        return `<tr><td>${Number(row.Dia)}</td><td>${battleModeLabel(mode)}</td>
+            <td>${escapeHtml(row['Restrição'])}</td>${cells}</tr>`;
+    }).join('');
+    const rankings = byId('ranking-tables-container').cloneNode(true);
+    rankings.querySelectorAll('[style]').forEach(el => el.removeAttribute('style'));
+    const report = `<!doctype html><html lang="${escapeHtml(language)}"><meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+        <title>Alliance Battle · ${nickname}</title><style>
+        body{font:14px/1.5 system-ui;color:#162338;margin:3vw}table{width:100%;border-collapse:collapse}
+        th,td{padding:8px;text-align:left}th{background:#172539;color:white}
+        tr:nth-child(even){background:#edf4f6}small{display:block;color:#12635e}
+        section{overflow:auto}.ranking{margin-top:2rem}tr{break-inside:avoid}
+        </style><h1>Alliance Battle · ${nickname}</h1><section><table>
+        <thead><tr><th>${tr('ROUND')}</th><th>Mode</th><th>Restriction</th>
+        ${labels.map(label=>'<th>'+label+'</th>').join('')}</tr></thead><tbody>${body}</tbody>
+        </table></section>${rankings.innerHTML}</html>`;
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([report],{type:'text/html;charset=utf-8'}));
+    link.download = original ? 'alliance-battle-14.html' : 'alliance-battle-28.html';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href),10000);
 }

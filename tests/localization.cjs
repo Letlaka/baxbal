@@ -26,7 +26,49 @@ async function run(engine) {
         assert.equal(await page.locator('#current-round').count(), 1);
         assert.deepEqual(await page.locator('.abi').evaluateAll(nodes => nodes.map(n => n.dataset.plan)),
             ['abi-3','abi-10','abi-17','abi-24']);
+        assert.equal(await page.locator('#artifacts').getAttribute('href'), 'https://myartifactsmff.web.app/');
+        // Simulate an existing 28-round save with generated options and a hand-edited list.
+        await page.evaluate(() => {
+            const saved = structuredClone(customLists);
+            saved['bax-1'].solador = previousChoices.get('bax-1');
+            saved['bax-1'].suporte = ['Custom <hero>'];
+            localStorage.setItem(listsKey, JSON.stringify(saved));
+        });
+        await page.reload();
+        assert.deepEqual(await page.evaluate(() => customLists['bax-1'].suporte), ['Custom <hero>']);
+        assert.equal(await page.evaluate(() => customLists['bax-1'].solador.length), 8);
+        await page.evaluate(() => localStorage.removeItem(listsKey));
+        await page.reload();
+        const choices = await page.evaluate(() => Object.values(customLists).map(x => x.solador.length));
+        assert.deepEqual(choices.slice(0,5), [8,14,112,112,111]);
+        await page.locator('.slot input').first().click();
+        assert.equal(await page.locator('.active-dropdown [tabindex]').count(), 9);
+        await page.keyboard.press('Escape');
         const luna = page.locator('[id="0-3-bax"]');
+        await luna.locator('.uniform').click();
+        await page.getByRole('button', {name:'Summer Lilac'}).click();
+        assert.match(await luna.innerText(), /summer lilac/i);
+        await page.reload();
+        assert.match(await luna.innerText(), /summer lilac/i);
+        const blackCat = page.locator('.slot').filter({has:page.locator('input[title="Black Cat"]')}).first();
+        await blackCat.locator('.uniform').click();
+        await page.getByRole('button', {name:'Queen in Black'}).click();
+        assert.match(await blackCat.innerText(), /outside restriction/i);
+        await blackCat.locator('.uniform').click();
+        await page.getByRole('button', {name:'Winter Criminal'}).click();
+        assert.equal(await blackCat.locator('.notice').count(), 0);
+        await page.evaluate(() => window.scrollTo(0,0));
+        await page.fill('#nickname-input','Test <b> & Co');
+        const report = page.waitForEvent('download');
+        await setting('export-html');
+        const html = readFileSync(await (await report).path(), 'utf8');
+        assert.match(html,/Test &lt;b&gt; &amp; Co/);
+        assert.doesNotMatch(html,/<script/i);
+        assert.equal((html.match(/<td>ABI<\/td>/g) || []).length,4);
+        assert.match(html,/Summer Lilac/);
+        assert.match(html,/Character Ranking/);
+        await page.fill('#nickname-input','');
+
         await luna.locator('.uniform').click();
         await page.getByRole('button', {name:'Mirae 2099'}).click();
         await page.click('[data-color="#00E5FF"]');
@@ -45,6 +87,11 @@ async function run(engine) {
             await page.setViewportSize({width,height:960});
             const [a,b] = await page.locator('.battle').evaluateAll(nodes => nodes.slice(0,2).map(n=>n.offsetTop));
             assert.equal(a === b, width >= 768);
+            if (width < 768) {
+                const nav = await page.locator(".jumps").boundingBox();
+                assert.ok(nav.height < 50, "Jump buttons must fit in one row");
+                assert.ok(nav.y + nav.height <= (await page.locator("main").boundingBox()).y);
+            }
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
         }
         const legend = page.locator('[data-plan="bal-6"]');

@@ -51,3 +51,11 @@ Check 24 Extreme, 24 Legend and four Infinite cards, 156 slots, six CTP groups, 
 Manual follow-up includes physical touch gestures, translated prompts, PNG readability, device time zones and game data. Reference mode uses guide28.progress.v1 and guide28.lists.v1. The original mode retains progressData and customLists. Theme, guideLanguage and guideProfile are browser preferences.
 
 On 14 December 2026 both Docker engines passed the expanded suite. The separate legacy comparison passed. Compared Chromium captures at 1440 × 960, 820 × 960 and 390 × 844 with the live reference.
+
+## Battle picker and export regression
+
+The Compose service runs `node tests/roster.cjs` before both browser runs. This validates the 52 lists, referenced attributes, 13 previously missing uniforms and two explicit unresolved labels. It verifies that every listed character has a matching form for the displayed restrictions.
+
+Browser coverage includes refreshing unchanged generated lists, preserving custom edits, selecting Summer Lilac, switching Black Cat between Queen in Black and Winter Criminal, and downloading an escaped HTML report with all four Infinite entries and rankings. The original PNG workflow remains covered.
+
+On 14 December 2026 the roster checks, legacy comparison and both container browsers passed. The 390 px viewport test verifies that mobile shortcuts fit on one row above the cards.

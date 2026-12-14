@@ -9,12 +9,12 @@ New profiles open the 28-round community reference. Existing users with progress
 - Click a character to search or clear the slot. Manage daily choices under Settings.
 - In the 28-round guide, select the mask to choose a known uniform or the eye to compare and apply teams. Suggested CTPs remain advisory.
 - Select a CTP colour and then a character, or drag the colour onto a slot. Right-click or long-press for the palette. Double-click a name to unequip.
-- Download a PNG of the active schedule from the header. Settings exports and restores a versioned JSON backup for the active profile. Switch to the matching schedule before restoring. Live Firebase backups use a different format and are unsupported.
+- Download a PNG from the header or a self-contained, read-only HTML report with both rankings from Settings. Settings also links to the external MFF Artifacts Catalogue. Settings exports and restores a versioned JSON backup for the active profile. Switch to the matching schedule before restoring. Live Firebase backups use a different format and are unsupported.
 - English is the default. The language selector offers Portuguese and Spanish interface labels. Names, some prompts and export text remain in English.
 
 ## Data and attribution
 
-The [live reference](https://alliancebattleguide.web.app/) supplied the public round observations in [rounds.js](rounds.js) on 14 December 2026. These community choices are a dated planning example. Patch accuracy, optimal teams, reset times and uniform eligibility have not been independently confirmed. The character picker allows manual choices without an eligibility check. The current round indicator follows the reference's local noon convention. The original CSV lists remain embedded in index.html.
+The [live reference](https://alliancebattleguide.web.app/) supplied the public round observations in [rounds.js](rounds.js) on 14 December 2026. These community choices are a dated planning example. Patch accuracy, optimal teams, reset times and uniform eligibility have not been independently confirmed. The 28-round character pickers use the [public guide](https://alliancebattleguide.web.app/) lists. Unedited lists from the initial 76-character version refresh on load. Custom lists and existing selections stay editable. The [roster](roster.js) covers 119 characters and 329 uniforms from [ThanosVibs](https://thanosvibs.money/characters). A warning appears if a uniform is required, the selection falls outside the displayed restrictions, or its attributes are unknown. Manual overrides remain available. See [data notes](docs/roster.md). The current round indicator follows the reference's local noon convention. The original CSV lists remain embedded in index.html.
 
 Original project: [leonardonobr/baxbal](https://github.com/leonardonobr/baxbal). Confirm upstream, data and asset redistribution permissions before independent publication.
 
