@@ -6,7 +6,7 @@
 | AUD-01 public feature comparison | Under Review | chore/live-site-assessment | — | Local 2bc679d, LOC-01 pending | observed matrix with evidence, priorities and gaps | [Chromium comparison and local Firefox regression](live-site-assessment.md) | Recheck if accepted baseline changes. Live writes untested |
 | DATA-01 character sources | Not Started | chore/character-data-assessment | — | AUD-01 | independently dated patch and missing roster/uniform inventory | — | source rights |
 | DATA-02 static data | Not Started | refactor/static-data | — | DATA-01 | unique IDs, validated references, compatible saves | — | file loading |
-| FEAT-01 parity | Not Started | feature/live-site-parity | — | AUD-01, DATA-02 | confirmed features and safe backup round trips | — | ABI evidence |
+| FEAT-01 parity | Under Review | feature/live-site-parity | — | AUD-01, DATA-02 pending | confirmed features and safe backup round trips | [Option B tests](testing.md) | Snapshot only. Check patch, translations, touch and rights |
 | DATA-03 roster | Not Started | feature/character-uniform-update | — | DATA-02, FEAT-01 | sourced attributes and portraits per uniform | — | asset rights |
 | AB-01 schedules | Not Started | feature/battle-schedules | — | DATA-03 | verified rotations and eligibility with overrides | — | reset and boss rules |
 | META-01 teams | Not Started | feature/meta-recommendations | — | AB-01 | sourced advice separate from eligibility | — | patch confidence |

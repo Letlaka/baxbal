@@ -41,3 +41,13 @@ On 2026-12-14 the original 8b5baef CSV rows and daily lists matched after two mi
 The initial Chromium run reproduced a second Mystique colour changing from #9966FF to #6600CC. The corrected test checks both reloads and cross-mode propagation for Scarlet Witch. Two remote boss images returned 404 and caused export errors. Text now identifies the bosses and the four sidebar icons use repository assets.
 
 These checks cover viewport sizing and interaction, not pixel comparison, real touch gestures, drag-and-drop, every ranking or per-mode clearing. Inspect exported text and colours manually before release.
+
+## Option B checks
+
+The Docker image packages index.html, guide.css, guide.js, rounds.js and local PNGs. The same command now exercises the 28-round view first, then switches profiles and runs the original regression cases. The original measurements above refer to the previous layout.
+
+Check 24 Extreme, 24 Legend and four Infinite cards, 156 slots, six CTP groups, the current marker and the mobile stacking breakpoint. Inspect a uniform choice, both team actions, equipment after removing and returning a character, JSON export, invalid import, confirmed restoration, language switches and PNG downloads. Verify old storage selects the original schedule when no profile preference is set. Test the legacy CSV and colour IDs with `node tests/legacy.cjs`.
+
+Manual follow-up includes physical touch gestures, translated prompts, PNG readability, device time zones and game data. Reference mode uses guide28.progress.v1 and guide28.lists.v1. The original mode retains progressData and customLists. Theme, guideLanguage and guideProfile are browser preferences.
+
+On 14 December 2026 both Docker engines passed the expanded suite. The separate legacy comparison passed. Compared Chromium captures at 1440 × 960, 820 × 960 and 390 × 844 with the live reference.

@@ -1,5 +1,8 @@
 **
 !index.html
+!guide.css
+!guide.js
+!rounds.js
 !*.png
 !tests/
 tests/*
