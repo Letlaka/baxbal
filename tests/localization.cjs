@@ -52,7 +52,14 @@ async function run(engine) {
         assert.equal(await page.locator('.active-dropdown [tabindex]').count(), 9);
         await page.keyboard.press('Escape');
         const luna = page.locator('[id="0-3-bax"]');
+        assert.match(await luna.innerText(), /Mirae 2099/i);
+        const uniformRanks = page.locator('.ranking').filter({hasText:'Uniform Ranking'});
+        const lunaRank = uniformRanks.locator('tbody tr').filter({hasText:'Luna Snow · Mirae 2099'});
+        const uses = await page.locator('.slot:has(input[title="Luna Snow"])').count();
+        assert.equal(Number(await lunaRank.locator('td').last().textContent()), uses);
         await luna.locator('.uniform').click();
+        assert.deepEqual(await page.locator('.suits button').evaluateAll(list => list.map(b => b.ariaLabel)),
+            ['Mirae 2099','Summer Lilac','Light Sirius Armor','Lifestyle Series 1','Andromeda Suit','No uniform']);
         await page.getByRole('button', {name:'Summer Lilac'}).click();
         assert.match(await luna.innerText(), /summer lilac/i);
         await page.reload();
@@ -74,6 +81,13 @@ async function run(engine) {
         assert.equal((html.match(/<td>ABI<\/td>/g) || []).length,4);
         assert.match(html,/Summer Lilac/);
         assert.match(html,/Character Ranking/);
+        assert.match(html,/Uniform Ranking/);
+        assert.equal(await uniformRanks.getByText('Luna Snow · Summer Lilac').count(), 1);
+        await setting('equip-latest');
+        await page.click('#confirm-btn');
+        await page.reload();
+        assert.match(await luna.innerText(), /Mirae 2099/i);
+        assert.equal(await uniformRanks.getByText('Luna Snow · Summer Lilac').count(), 0);
         await page.fill('#nickname-input','');
 
         await luna.locator('.uniform').click();
@@ -85,7 +99,7 @@ async function run(engine) {
         assert.equal(await page.evaluate(() => characterCtpMapping['Luna Snow']), '#00E5FF');
         await page.locator('.eye').first().click();
         await page.locator('.build-header button').first().click();
-        assert.match(await luna.innerText(), /Lifestyle Series 1/i);
+        assert.match(await luna.innerText(), /Mirae 2099/i);
         assert.equal(await page.evaluate(() => characterCtpMapping['Luna Snow']), '#00E5FF');
         await page.locator('.eye').first().click();
         await page.locator('.build-header button').last().click();

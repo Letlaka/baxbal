@@ -39,7 +39,7 @@ Each mode in `tableData` has a `data` array and a `colors` map. Rows retain `Dia
 
 Both modes of storage are local to the browser. Moving between a file URL and a hosted URL can expose a different storage area. Export each profile before moving. See [alias handling](localization-review.md) and [choice migration](roster.md).
 
-Character rankings count occupied slots. Equal counts follow first appearance in Extreme and Infinite round order, then Legend. CTP rankings count each active character with a resolved assignment once. The 28-round equipment map remembers characters temporarily absent from all teams. Original progress relies on cell colours. In the reference profile, clearing a mode removes equipment from characters used in that mode across all rounds. In the original profile shared characters can regain colours from the other mode during synchronisation.
+The 28-round uniform ranking counts occupied slots by character and uniform, excluding base appearances. Equal counts sort alphabetically. Character rankings count occupied slots. Equal counts follow first appearance in Extreme and Infinite round order, then Legend. CTP rankings count each active character with a resolved assignment once. The 28-round equipment map remembers characters temporarily absent from all teams. Original progress relies on cell colours. In the reference profile, clearing a mode removes equipment from characters used in that mode across all rounds. In the original profile shared characters can regain colours from the other mode during synchronisation.
 
 ## Backup compatibility
 

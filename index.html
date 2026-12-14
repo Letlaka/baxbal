@@ -170,6 +170,7 @@
             <button id="theme-toggle">Toggle theme</button>
             <button id="profile-switch"></button>
             <button id="manage-characters-button">Manage characters</button>
+            <button id="equip-latest" hidden></button>
             <button id="export-html">Export HTML</button>
             <a id="artifacts" target="_blank" rel="noopener noreferrer">MFF Artifacts Catalogue ↗</a>
             <button id="backup">Export profile backup</button>
@@ -929,7 +930,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                             const dropdown = createSearchableDropdown(optionsList, rowData[header], (selected) => {
                                 if (rowData[header] !== selected) {
                                     rowData[header] = selected;
-                                    if (!original) rowData[header + 'Uniform'] = '';
+                                    if (!original) rowData[header + 'Uniform'] = latestUniform(selected, rowData['Restrição']);
                                     delete tableData[tableType].colors[cellId];
                                     syncCharacterCtpOnLoad();
                                 }
@@ -1312,7 +1313,9 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             const characterTable = createRankingTableHtml(tr('Character Ranking'), [tr('Character'), tr('Count')], characterRanking);
             const colorTable = createRankingTableHtml(tr('CTP Ranking'), ['CTP', tr('Count')], colorRanking);
             
-            rankingContainer.innerHTML = characterTable + colorTable;
+            const uniformTable = original ? '' : createRankingTableHtml(tr('Uniform Ranking'),
+                [tr('Uniform'), tr('Count')], calculateUniformRanking());
+            rankingContainer.innerHTML = characterTable + colorTable + uniformTable;
         };
         
         const updateAllTables = () => {

@@ -27,6 +27,12 @@ The community snapshot was collected on 14 December 2026. The following day’s 
 
 Character IDs linked differently named forms during collection, including Falcon and Captain America (Sam Wilson), Hulk (Amadeus Cho) and Amadeus Cho, and Echo and Maya Lopez (Echo). The stored maps use names. Placeholder uniforms labelled `???` were omitted.
 
+## Picker order and defaults
+
+Keep named forms in `uniformFacts` in the community snapshot’s oldest-to-newest order. The picker reverses that sequence, substitutes the familiar alias at the same position and puts the two newer December names first for their respective characters. This is a local ordering convention. Review it when updating the snapshot, especially when moving pending names into the attribute records.
+
+Automatic selection skips known mismatches, falling back to the base appearance when no listed uniform qualifies. Manual choices can still trigger warnings. The recommendations in `rounds.js` retain the source data. Team previews and Apply use the automatic selection rule.
+
 ## Matching and limitations
 
 [uniformFacts](../roster.js) maps a character and uniform to type, species, gender and alignment, separated by ` | `. The empty key identifies the base form. `uniformAliases` maps known display variants to a record for the same character. The [checker](../eligibility.js) requires every restriction token to match exactly. An unknown named uniform never inherits base attributes. Advancement, boss mechanics, special abilities and scoring are outside this check.

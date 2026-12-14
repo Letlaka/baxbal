@@ -113,7 +113,7 @@ async function run(browser) {
         await page.fill('#nickname-input', nickname);
         await report.setContent(await download('export-html'));
         assert.equal(await report.locator('section table tbody tr').count(), rows);
-        assert.equal(await report.locator('.ranking').count(), 2);
+        assert.equal(await report.locator('.ranking').count(), rows === 52 ? 3 : 2);
         assert.ok((await report.locator('h1').textContent()).endsWith(nickname));
         const backup = JSON.parse(await download('backup'));
         backups.push(backup);

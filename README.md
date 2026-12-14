@@ -18,6 +18,14 @@ Both profiles use round cards. A fresh browser starts on the 28-round guide. If 
 3. Open the eye to compare the reference team with an alternative. **Apply** changes the three selections and their uniforms. Suggested CTPs do not replace your equipment.
 4. Select a palette colour and then a character, or drag the colour onto a slot. Right-click or long-press a slot for the palette. Double-click a name to unequip. Assignments follow the character across days within the profile.
 
+## Uniforms in the 28-round guide
+
+Open the mask to see the newest listed uniform first and **No uniform** last. New teams, resets, character changes and **Apply** use the newest listed uniform that has no known conflict with the battle. Check **Attributes pending** choices in game.
+
+Existing saves keep your choices. To update every round at once, choose **Settings → Equip latest uniforms** and confirm. This replaces manual uniform choices, including **No uniform**, while preserving characters and CTPs. You can still change individual slots afterwards.
+
+**Uniform Ranking** counts how many slots use each character and uniform together. Empty slots and base appearances are excluded.
+
 English is the default. Portuguese and Spanish cover many interface labels. Some prompts, names and report text remain in English. Settings also links to the external MFF Artifacts Catalogue.
 
 ## Keep or share a copy
@@ -26,7 +34,7 @@ English is the default. Portuguese and Spanish cover many interface labels. Some
 |---|---|
 | **Save** | Saves progress in this browser. Save list edits with **Save and Close** in the character editor. |
 | **PNG** | Downloads an image of the active schedule in table form. |
-| **Settings → Export HTML** | Downloads a self-contained, read-only report with both rankings. |
+| **Settings → Export HTML** | Downloads a self-contained, read-only report with all rankings for the active profile. |
 | **Settings → Export profile backup** | Downloads restorable JSON for the active profile. Export each profile separately. |
 
 Back up before clearing browser storage, moving the guide or changing browsers. To restore, switch to the matching schedule, choose **Settings → Restore profile backup**, select the JSON and confirm replacement. Restoring also changes the shared theme and language. Live-site JSON, PNG and HTML files cannot be imported. See [backup compatibility](docs/architecture.md#backup-compatibility).

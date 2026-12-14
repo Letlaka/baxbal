@@ -53,6 +53,10 @@ const translations = {
     'Select': ['Selecionar','Elegir'],
     'Clear selection': ['Limpar seleção','Borrar selección'],
     'Character Ranking': ['Ranking de personagens','Clasificación de personajes'],
+    'Uniform Ranking': ['Ranking de uniformes','Clasificación de uniformes'],
+    'Uniform': ['Uniforme','Uniforme'],
+    'Equip latest uniforms': ['Equipar uniformes recentes','Equipar uniformes recientes'],
+    'Replace uniform choices across all rounds?': ['Substituir os uniformes em todas as rodadas?','¿Reemplazar los uniformes en todas las rondas?'],
     'CTP Ranking': ['Ranking de CTPs','Clasificación de CTP'],
     'Character': ['Personagem','Personaje'],
     'Count': ['Total','Total'],
@@ -105,29 +109,43 @@ const listDefaults = original ? defaultCustomLists : {};
 const equipment = Object.create(null);
 let activeColor = '';
 
+function latestUniform(name, restriction) {
+    for (const uniform of costumes.get(name) || []) {
+        if (checkForm(name, uniform, restriction) !== 'mismatch') return uniform;
+    }
+    return '';
+}
+
+function calculateUniformRanking() {
+    const counts = new Map();
+    for (const mode of profiles) {
+        for (const row of tableData[mode].data) {
+            for (const field of fields) {
+                const uniform = row[field + 'Uniform'];
+                if (!row[field] || !uniform) continue;
+                const label = row[field] + ' · ' + uniform;
+                counts.set(label, (counts.get(label) || 0) + 1);
+            }
+        }
+    }
+    return [...counts].sort(([a,x],[b,y]) => y-x || a.localeCompare(b, 'en'));
+}
+
 function seedSchedule() {
     if (original) {
         tableData.bax.data = parseCsv(baxCsv).data;
         tableData.bal.data = parseCsv(balCsv).data;
         return;
     }
-    // Preserve the guide's familiar labels for existing uniforms.
     const roster = new Set();
     for (const {team, alternative} of referenceRounds) {
-        for (const [alias, uniform] of [...team, ...alternative]) {
-            const name = englishCharacter(alias);
-            roster.add(name);
-            if (!costumes.has(name)) costumes.set(name, new Set());
-            if (uniform) costumes.get(name).add(uniform);
-        }
+        for (const [alias] of [...team, ...alternative]) roster.add(englishCharacter(alias));
     }
     for (const [name, forms] of Object.entries(uniformFacts)) {
-        const options = costumes.get(name) || new Set();
-        const variants = Object.values(uniformAliases[name] || {});
-        for (const uniform of Object.keys(forms)) {
-            if (uniform && !variants.includes(uniform)) options.add(uniform);
-        }
-        costumes.set(name, options);
+        // The snapshot stores named forms oldest first. December additions precede it.
+        const labels = new Map(Object.entries(uniformAliases[name] || {}).map(([label,key]) => [key,label]));
+        const ordered = Object.keys(forms).filter(Boolean).reverse().map(key => labels.get(key) || key);
+        costumes.set(name, new Set([...(confirmedUniformNames[name] || []), ...ordered]));
     }
     for (const mode of profiles) tableData[mode] = {data: [], colors: {}};
     for (const plan of referenceRounds) {
@@ -137,7 +155,7 @@ function seedSchedule() {
         const row = { Dia: String(day), 'Restrição': restriction };
         fields.forEach((field, i) => {
             row[field] = englishCharacter(team[i][0]);
-            row[field + 'Uniform'] = team[i][1];
+            row[field + 'Uniform'] = latestUniform(row[field], restriction);
         });
         tableData[mode].data.push(row);
         const choices = [...new Set([...team, ...plan.alternative].map(slot => englishCharacter(slot[0])).concat([...roster].sort()))];
@@ -229,7 +247,7 @@ function showPicker(button) {
     panel.className = button.matches('.uniform') ? 'popover suits' : 'popover teams';
     if (button.matches('.uniform')) {
         const field = fields[button.closest('.slot').dataset.colIndex - 2];
-        for (const uniform of ['', ...costumes.get(row[field])]) {
+        for (const uniform of [...costumes.get(row[field]), '']) {
             const choice = document.createElement('button');
             choice.textContent = uniform || tr('No uniform');
             choice.setAttribute('aria-label', choice.textContent);
@@ -248,7 +266,11 @@ function showPicker(button) {
             panel.append(choice);
         }
     } else {
-        for (const [title, team] of [['Reference team',plan.team], ['Alternative',plan.alternative]]) {
+        for (const [title, source] of [['Reference team',plan.team], ['Alternative',plan.alternative]]) {
+            const team = source.map(([alias,,ctp]) => {
+                const name = englishCharacter(alias);
+                return [name, latestUniform(name, plan.restriction), ctp];
+            });
             const group = document.createElement('section');
             group.innerHTML = `<div class="build-header">${tr(title)}<button>${tr("Apply")}</button></div>
                 <div class="team-preview">${team.map(([name,uniform,ctp]) =>
@@ -308,6 +330,21 @@ function setupGuide() {
     };
     byId('mode-label').textContent = original ? 'ABX | ABL' : 'ABX | ABL | ABI';
     document.querySelector('.jumps').dataset.modes = byId('mode-label').textContent;
+    const equip = byId('equip-latest');
+    equip.hidden = original;
+    equip.textContent = tr('Equip latest uniforms');
+    equip.onclick = () => showConfirmModal('Replace uniform choices across all rounds?', () => {
+        for (const mode of profiles) {
+            for (const row of tableData[mode].data) {
+                for (const field of fields) {
+                    if (costumes.get(row[field])?.size) {
+                        row[field + 'Uniform'] = latestUniform(row[field], row['Restrição']);
+                    }
+                }
+            }
+        }
+        updateAllTables();
+    });
     byId('clear-abi-button').hidden = original;
     byId('guide-tip').textContent = tr(original ? 'Original 14-day guide' : 'Community snapshot · 14 Dec 2026') +
         '  ·  ' + tr('Choose a CTP then a character to equip. Double-click or double-tap to clear.');

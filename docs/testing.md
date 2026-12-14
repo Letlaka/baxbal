@@ -55,13 +55,15 @@ Verified on 15 December 2026 on `codex/official-patch-audit`. Compose validation
 
 [The closeout suite](../tests/closeout.cjs) starts a temporary loopback server under `/baxbal/`. It checks loaded images and HTTP errors, the displayed round just before and at noon in Johannesburg after reload, and all 28 values of the round calculation. It exercises keyboard selection, equips Athena across Legend and Extreme, checks one ranking entry, cancels and confirms an Extreme clear, then verifies Infinite and Legend clears after reload.
 
-Both profiles export HTML with the expected row counts, two rankings and literal nickname markup. Both restore a downloaded backup, support cancellation and reject incompatible versions, changed restrictions and the other profile's file. A simulated persistent quota error on the second restore write exposed a partially saved profile. The fix rolls back successful writes only. The test compares every storage key with its pre-restore value.
+Both profiles export HTML with the expected row counts, three rankings for the 28-round guide or two for the original profile, and literal nickname markup. Both restore a downloaded backup, support cancellation and reject incompatible versions, changed restrictions and the other profile's file. A simulated persistent quota error on the second restore write exposed a partially saved profile. The fix rolls back successful writes only. The test compares every storage key with its pre-restore value.
 
 Chromium uses Playwright mouse dragging. Headless Firefox did not reliably deliver a mouse drop, so its test dispatches drag events with a shared DataTransfer object.
 
 Passing the roster tests means the bundled data is internally consistent with the displayed rules. It does not verify an official game patch. PNG signatures do not establish visual readability.
 
 The [patch audit](patches.md) adds browser assertions for Legend round 21 and all three Ascent labels. When new attribute evidence arrives, update the corresponding roster and browser expectations together.
+
+The uniform tests check Luna Snow’s picker order, slot count, manual override, bulk replacement, team application and inclusion in the HTML report.
 
 ## Manual release checks
 
