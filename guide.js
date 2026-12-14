@@ -3,6 +3,7 @@ const language = localStorage.getItem('guideLanguage') || 'en';
 const translations = {
     'Export HTML': ['Exportar HTML','Exportar HTML'],
     'MFF Artifacts Catalogue ↗': ['Catálogo de artefatos ↗','Catálogo de artefactos ↗'],
+    'Attributes pending': ['Dados pendentes','Datos pendientes'],
     'Unverified': ['Não verificado','Sin verificar'],
     'Uniform required': ['Traje necessário','Requiere uniforme'],
     'Outside restriction': ['Fora da restrição','Fuera de la restricción'],

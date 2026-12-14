@@ -44,7 +44,7 @@ Rerun on 14 December 2026. Compose validation, both browser suites in Chromium a
 | Check | Coverage |
 |---|---|
 | [Legacy comparison](../tests/legacy.cjs) | Compiles the inline script and compares the original schedules and lists after two localisation passes. Checks the first 12 colour IDs against Git history. |
-| [Roster validation](../tests/roster.cjs) | Checks 52 unique battle keys, duplicates, base forms, aliases, all 13 previously missing choices, matching forms and the two expected unknown recommendations. |
+| [Roster validation](../tests/roster.cjs) | Checks 52 unique battle keys, duplicates, base forms, aliases, all 13 previously missing choices, matching forms and two officially named uniforms with pending attributes. |
 | [Browser suite](../tests/localization.cjs) | Checks 28 rounds, 156 slots, four Infinite rounds, 18 palette choices, edited and generated lists, uniform warnings, team changes, CTP persistence and profile switching. |
 | Persistence and exports | Exercises original Portuguese and English saves, conflicting aliases, reassignment and shared colours after an original Extreme clear, malformed and partial storage, a rejected backup and a confirmed 28-round restore. Checks HTML content and both PNG signatures. |
 | Layout and controls | Tests widths of 390, 820 and 1440 pixels, mobile navigation height, paired or stacked cards, language switches, themes, management, search, equipment removal, reset and console errors. |
@@ -58,6 +58,8 @@ Both profiles export HTML with the expected row counts, two rankings and literal
 Chromium uses Playwright mouse dragging. Headless Firefox did not reliably deliver a mouse drop, so its test dispatches drag events with a shared DataTransfer object.
 
 Passing the roster tests means the bundled data is internally consistent with the displayed rules. It does not verify an official game patch. PNG signatures do not establish visual readability.
+
+The [patch audit](patches.md) adds browser assertions for Legend round 21 and all three Ascent labels. When new attribute evidence arrives, update the corresponding roster and browser expectations together.
 
 ## Manual release checks
 

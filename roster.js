@@ -56,6 +56,12 @@ const battleChoices = {
 
 // https://thanosvibs.money/api/characters · 2026-12-14 · community data, patch unverified.
 // Empty key = base. Each form has its own type, species, gender and alignment.
+// Netmarble 2196/1898569 confirms names only. See docs/patches.md.
+const confirmedUniformNames = {
+    'Black Bolt': ['War of Kings'],
+    'Karnak': ['Deadly Hands']
+};
+
 const uniformFacts = {
     "Abomination": {"": "Combat | Human | Male | Villain", "Infected Bioweapon": "Combat | Human | Male | Villain"},
     "Agent Venom": {"": "Combat | Human | Male | Hero", "Agent Anti-Venom": "Combat | Human | Male | Hero", "Classic": "Combat | Human | Male | Hero", "Guardians of the Galaxy": "Combat | Human | Male | Hero"},

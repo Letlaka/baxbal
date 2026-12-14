@@ -16,7 +16,7 @@ The initial assessment ran before formal LOC-01 acceptance. The user then reques
 
 ## Next work
 
-1. **Verify the game baseline.** Identify an official patch and date. Compare the [snapshot](roster.md) with official notes and in-game restrictions, especially the two unmatched forms, the reset time and Infinite mechanics. Record unknowns separately.
+1. **Verify the game baseline.** Extend the [official audit](patches.md) beyond the December checkpoint. Compare the [snapshot](roster.md) with official notes and in-game restrictions, especially the two forms with pending attributes, the reset time and Infinite mechanics. Record unknowns separately.
 2. **Protect existing profiles.** Replace positional or name-based identifiers only with a tested migration. Exercise old backups, unknown names, changed restrictions, absent characters and conflicting colours. Keep separate 14-day and 28-round saves.
 3. **Review recommendations and equipment.** Record sources, patch, confidence and alternatives. Check CTP grades, new items and colour mappings. Preserve manual choices and separate equipment from advice.
 4. **Finish acceptance.** Review translations, real touch interaction, accessibility, exported content and storage failures. Run the [test suite](testing.md) and document any remaining issues in the register.

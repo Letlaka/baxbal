@@ -32,7 +32,16 @@ for (const [index, plan] of referenceRounds.entries()) {
         if (status === 'unknown') unverified.add(name + ' / ' + uniform);
     }
 }
-assert.deepEqual(unverified, new Set(['Black Bolt / War of Kings', 'Karnak / Deadly Hands']));
+const confirmed = runInNewContext(source + '\nconfirmedUniformNames');
+const legend = referenceRounds.find(plan => plan.mode === 'bal' && plan.day === 21);
+const pending = new Set();
+for (const [name, forms] of Object.entries(confirmed)) {
+    for (const form of forms) {
+        assert.ok(legend.team.some(([n,u]) => n === name && u === form));
+        pending.add(name + ' / ' + form);
+    }
+}
+assert.deepEqual(unverified, pending);
 assert.equal(checkForm('Black Cat', 'Queen in Black', 'Speed | Villain'), 'mismatch');
 assert.equal(checkForm('Black Cat', 'Queen in Black', 'Universal | Hero'), 'match');
 assert.equal(checkForm('Black Cat', 'Unknown suit', 'Speed | Villain'), 'unknown');
@@ -49,4 +58,4 @@ const missingBefore = {
 for (const [name, uniforms] of Object.entries(missingBefore)) {
     for (const uniform of uniforms) assert.ok(Object.hasOwn(uniformFacts[name], uniform));
 }
-console.log('All 52 battle lists checked. Unverified forms:', [...unverified].join(', '));
+console.log('All 52 battle lists checked. Confirmed names with pending attributes:', [...unverified].join(', '));

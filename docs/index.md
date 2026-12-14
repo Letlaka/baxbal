@@ -5,6 +5,7 @@ This documentation describes the application at `94ac292` on the local `feature/
 | If you want to… | Read |
 |---|---|
 | Open the guide, plan teams or recover a save | [Player guide](../README.md) |
+| Track official changes and unresolved evidence | [Official patch register](patches.md) |
 | Understand schedule choices and warnings | [Roster and data sources](roster.md) |
 | Trace storage keys, script loading or JSON validation | [Architecture and data formats](architecture.md) |
 | Understand English aliases and historical saves | [Localisation review](localization-review.md) |

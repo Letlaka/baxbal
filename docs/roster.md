@@ -8,6 +8,7 @@ The 28-round guide uses three separate sources of information. A picker entry me
 |---|---|---|
 | Uniform required | The base character fails a rule and at least one known uniform matches | Open the mask and inspect the available forms |
 | Outside restriction | The selected form conflicts with at least one displayed rule | Choose another form or retain a deliberate override |
+| Attributes pending | Netmarble confirmed the uniform name. Its attributes still need verification. | Check eligibility in game |
 | Unverified | The character or named form has no corresponding attribute record for a restricted battle | Verify in game before relying on the choice |
 | No warning | All displayed tokens match, the round is unrestricted, or the slot is empty | Check any additional game requirements separately |
 
@@ -29,7 +30,7 @@ Character IDs linked differently named forms during collection, including Falcon
 
 [uniformFacts](../roster.js) maps a character and uniform to type, species, gender and alignment, separated by ` | `. The empty key identifies the base form. `uniformAliases` maps known display variants to a record for the same character. The [checker](../eligibility.js) requires every restriction token to match exactly. An unknown named uniform never inherits base attributes. Advancement, boss mechanics, special abilities and scoring are outside this check.
 
-**Two unresolved recommendations** remain in Legend round 21. Black Bolt’s *War of Kings* and Karnak’s *Deadly Hands* lack matches for those characters. Keep both selectable and unverified until evidence resolves the names.
+The [December patch](patches.md) confirms Black Bolt’s *War of Kings* and Karnak’s *Deadly Hands* in Legend round 21. The separate `confirmedUniformNames` list explains the warning without adding either form to the 329 attribute records. Both remain selectable. Verify their Inhuman eligibility in game.
 
 The 28-round loader compares each saved role list with the previous generated 76-character list for that battle. Only an exact match in the same order refreshes to the new choices. Changed lists remain subject to normal alias translation and deduplication. Loading the updated choices does not remove existing teams or CTP assignments.
 

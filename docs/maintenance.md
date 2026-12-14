@@ -4,7 +4,7 @@ The current workflow is manual. The application reads checked-in data. It does n
 
 ## Review a game update
 
-1. Check the [official announcements](https://forum.netmarble.com/futurefight_en) and record the patch version, date, links and relevant changes. Leave the version unknown if you cannot verify it.
+1. Check the [official announcements](https://forum.netmarble.com/futurefight_en) and update the [official patch register](patches.md) with the patch version, date, links and relevant changes. Leave the version unknown if you cannot verify it.
 2. Compare the [public guide](https://alliancebattleguide.web.app/) with the [community roster](https://thanosvibs.money/characters). Record discrepancies separately. Check new characters, uniforms, types, species, gender, alignment, advancement, supports, leadership, equipment and battle changes. See the [source notes](roster.md).
 3. Update [roster.js](../roster.js) for daily choices, attributes and aliases. Preserve the base key and older uniforms. Do not resolve ambiguous names by copying a different character’s attributes.
 4. Update [rounds.js](../rounds.js) for schedule and team changes. Keep recommendations distinct from eligibility and equipped CTPs. Record the source, verification date and confidence in the change description. Document missing evidence.

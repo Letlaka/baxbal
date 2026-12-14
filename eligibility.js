@@ -17,7 +17,10 @@ function checkForm(name, uniform, restriction) {
 function formNotice(name, uniform, restriction) {
     const status = checkForm(name, uniform, restriction);
     if (status === 'match') return '';
-    if (status === 'unknown') return tr('Unverified');
+    if (status === 'unknown') {
+        const confirmed = Object.hasOwn(confirmedUniformNames, name) && confirmedUniformNames[name].includes(uniform);
+        return tr(confirmed ? 'Attributes pending' : 'Unverified');
+    }
     if (!uniform && [...(costumes.get(name) || [])].some(u => checkForm(name,u,restriction) === 'match')) {
         return tr('Uniform required');
     }
