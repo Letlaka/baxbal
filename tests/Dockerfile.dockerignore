@@ -1,0 +1,6 @@
+**
+!index.html
+!*.png
+!tests/
+tests/*
+!tests/localization.cjs

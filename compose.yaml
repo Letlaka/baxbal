@@ -1,0 +1,8 @@
+services:
+  playwright:
+    build:
+      context: .
+      dockerfile: tests/Dockerfile
+    init: true
+    shm_size: 1gb
+    command: ["sh", "-ec", "node tests/localization.cjs chromium && node tests/localization.cjs firefox"]
