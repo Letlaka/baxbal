@@ -1,6 +1,8 @@
-# LOC-01 review · 2026-12-14
+# LOC-01 · English localisation and save compatibility
 
-Reviewed the README and single-page diff from 8b5baef through 4e90508 and 1523d8c. No remaining Portuguese UI copy found. Legacy row headings and role keys are internal. CSV defaults, daily choices, colour lookup, browser rendering, rankings, local persistence and html2canvas export remain in index.html. No new runtime dependencies.
+The initial review covered the original `8b5baef` page and the English changes through `7bb0f16`, the head of [draft PR #1](https://github.com/Letlaka/baxbal/pull/1). The current local application at `94ac292` retains those migrations. Later commits added a second schedule, interface language choices and separate static scripts. See [architecture](architecture.md) for the current file and storage layout.
+
+English is the default. The language selector changes many labels and weekdays in Portuguese and Spanish. Names, some prompts and export text remain English. Changing language reloads the page and keeps the same internal row keys. The original review predates these language controls.
 
 ## Name evidence
 
@@ -17,10 +19,16 @@ Compared the English choices against the [ThanosVibs roster](https://thanosvibs.
 
 **Open identity** — Chama Solar remains provisionally displayed as Sun Fire from the draft. Neither that label nor Sunfire matched the roster. Do not merge it into Sun Bird or Sunspot. Seek a Portuguese and English in-game comparison or confirmation from the original author. Encantor and Treinadora also need bilingual confirmation. Exact matches to known shorthand in custom names are indistinguishable from legacy recommendations.
 
-Netmarble documents [Competition](https://forum.netmarble.com/futurefight_en/view/76/1856660), [Liberation and its grades](https://forum.netmarble.com/futurefight_en/view/2196/1823916) and [Insight](https://forum.netmarble.com/futurefight_en/view/2196/1789072). The [community CTP reference](https://www.thanosvibs.money/ctp) covers all four including Rage. Tooltips and ranking labels use C.T.P. of followed by the item name with Mighty or Brilliant for reforged grades. Sidebar N means normal. No full inventory or patch currency claim.
+Netmarble documents [Competition](https://forum.netmarble.com/futurefight_en/view/76/1856660), [Liberation and its grades](https://forum.netmarble.com/futurefight_en/view/2196/1823916) and [Insight](https://forum.netmarble.com/futurefight_en/view/2196/1789072). The [community CTP reference](https://www.thanosvibs.money/ctp) informed the original review of Rage, Liberation, Insight and Competition. The current palette adds Judgement and Ascent. Each group has Brilliant, Mighty and normal choices. The normal tooltip omits a grade prefix. The original 12 colour IDs remain the first 12 entries in the 18-choice palette. Full game inventory verification remains open.
 
-## Compatibility and acceptance
+## Save migration
 
-Keep progressData, customLists and theme. Apply exact aliases, deduplicate choices in first-seen order and keep unknown text literal. Merge usable fields by original day position. Leave malformed progress untouched on initial render. Explicit saves replace the stored snapshot. Assignments live in cells. A character absent from every selected team has no independent equipment record. Conflicting colours remain in their cells and are excluded from equipment counts until reassignment. The legacy clear-mode action and reset during unresolved conflicts need further review.
+- Original progress and lists use `progressData` and `customLists`. Original CSV headings and role keys remain in Portuguese for compatibility. The UI displays ABX and ABL. The separate reference profile also displays ABI.
+- Known aliases use exact matches. Unknown names stay literal. List deduplication keeps the first occurrence. Repeated migration is covered by [tests/legacy.cjs](../tests/legacy.cjs).
+- Loading overlays usable fields on the defaults for each mode and row. A conflicting day number prevents that row from being applied. Invalid progress falls back to defaults. Saving later can replace the stored snapshot.
+- The original defect collapsed two differently coloured Mystique aliases into a single assignment. The corrected implementation preserves conflicting cells and omits that character from CTP counts until explicit reassignment. Back up before clearing or resetting.
+- Original assignments are cell-based. Only the reference profile has a separate equipment map for characters removed from all teams. Neither profile converts the other profile’s selections.
 
-[Regression results](testing.md) support review. Acceptance remains open pending terminology and visual review. Start AUD-01 from the accepted revision. No merger or deployment authorised. Upstream attribution remains in the README. No licence file was present in the checkout and GitHub reported no detected upstream licence. Obtain code and artwork permissions separately before publishing.
+## Acceptance
+
+The [browser suite](testing.md) passed on the current local branch. Independent bilingual confirmation, review of remaining untranslated text and owner approval remain open. The [public comparison](live-site-assessment.md) and local card implementation have already taken place.

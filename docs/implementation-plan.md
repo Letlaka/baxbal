@@ -1,11 +1,25 @@
-# Alliance Battle Guide maintenance plan
+# Implementation plan
 
-Start with draft [PR #1](https://github.com/Letlaka/baxbal/pull/1) against main at 8b5baef. Keep the single static page, CDN Tailwind and html2canvas, local browser keys, direct file use and original attribution. No production build.
+## Current baseline
 
-Work through the [register](implementation-register.md) in order. Each phase gets its own branch and focused PR with source links, tests, limitations and review decision. Record acceptance separately from implementation. Require owner approval before merges. Start the live comparison from accepted English code. Do not publish without upstream and asset permission.
+The local implementation is on `feature/live-site-parity` at `94ac292`. The branch includes the earlier localisation and assessment work. [PR #1](https://github.com/Letlaka/baxbal/pull/1) is a draft for the initial English localisation. Review the [register](implementation-register.md) before deciding what to merge.
 
-For each data change record patch, verification date and source. Distinguish base and uniform facts, eligibility and subjective advice. Preserve older uniforms, manual overrides, legacy keys and colour IDs. Leave unsupported claims open. Validate references, browser persistence, mobile and desktop layout, both themes and image downloads before release.
+| Revision | Decision or delivered change |
+|---|---|
+| `8b5baef` | Original Portuguese baseline used by the migration tests |
+| `4e90508`, `1523d8c`, `7bb0f16` | English interface, attribution, alias handling, collision protection and tests |
+| `2bc679d`, `20c7caf` | Local Docker browser service and initial comparison against the public guide |
+| `2d79b12` | User selected Option B. Both profiles use round cards. The original table format remains in PNG exports. |
+| `94ac292` | Battle-specific choices, form checks, menu and ranking refinements, HTML export and catalogue link |
 
-## Option B · 14 December 2026
+The initial assessment ran before formal LOC-01 acceptance. The user then requested the card interface and the follow-up priorities. Several roadmap items therefore have partial implementations on the parity branch. No phase gains acceptance solely from a commit or passing test.
 
-The user selected the live round-card interface after AUD-01. This supersedes the original table preference for interactive planning. Retain the legacy schedule and PNG table output. Keep reference data separate from existing progress. The earlier comparison describes the pre-change baseline. Independent game verification, acceptance, rights checks and deployment remain separate.
+## Next work
+
+1. **Verify the game baseline.** Identify an official patch and date. Compare the [snapshot](roster.md) with official notes and in-game restrictions, especially the two unmatched forms, the reset time and Infinite mechanics. Record unknowns separately.
+2. **Protect existing profiles.** Replace positional or name-based identifiers only with a tested migration. Exercise old backups, unknown names, changed restrictions, absent characters and conflicting colours. Keep separate 14-day and 28-round saves.
+3. **Review recommendations and equipment.** Record sources, patch, confidence and alternatives. Check CTP grades, new items and colour mappings. Preserve manual choices and separate equipment from advice.
+4. **Finish acceptance.** Review translations, real touch interaction, accessibility, exported content and storage failures. Run the [test suite](testing.md) and document any remaining issues in the register.
+5. **Prepare release only after authorisation.** Confirm rights, obtain owner approval for merges, then validate the static site under the intended Pages path. Follow the [maintenance checklist](maintenance.md).
+
+Use focused branches and PRs for subsequent work. Separate the existing stacked changes deliberately so reviewers can identify what each PR adds. Preserve static hosting, direct-file use, attribution and browser-only persistence.

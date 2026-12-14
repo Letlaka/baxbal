@@ -1,23 +1,40 @@
-# Alliance Battle Guide
+# Marvel Future Fight Alliance Battle Guide
 
-Open `index.html` directly with its neighbouring files. The static guide uses browser storage, Tailwind and html2canvas. Internet access is needed for the two CDN scripts. There is no build step, server or account requirement.
+Plan Alliance Battle teams, compare uniforms and track equipped CTPs in your browser. Open [index.html](index.html) from the repository directory. Keep the JavaScript, CSS and PNG files alongside it. The page loads Tailwind and html2canvas from CDNs, so you need internet access. No account, build step or backend is required.
 
-## Choosing a schedule
+## Choose a schedule
 
-New profiles open the 28-round community reference. Existing users with progressData or customLists start on the original 14-day schedule. Use **Settings → Use 28-round guide** or **Use original 14-day guide** to switch. Both use the card layout. Teams, nicknames, lists and equipment are saved separately because the roles and rounds differ. Switching does not convert or delete the other profile.
+| Profile | Battles | Team slots | Features |
+|---|---|---|---|
+| 28-round guide | 24 Extreme, 24 Legend and 4 Infinite | Leader, Pos. 1, Pos. 2 | Battle-specific lists, uniform checks, team suggestions and current-round navigation |
+| Original 14-day guide | 14 Extreme and 14 Legend | Damage Dealer, Support 1, Support 2 | Original daily choices and compatibility with existing saves |
 
-- Click a character to search or clear the slot. Manage daily choices under Settings.
-- In the 28-round guide, select the mask to choose a known uniform or the eye to compare and apply teams. Suggested CTPs remain advisory.
-- Select a CTP colour and then a character, or drag the colour onto a slot. Right-click or long-press for the palette. Double-click a name to unequip.
-- Download a PNG from the header or a self-contained, read-only HTML report with both rankings from Settings. Settings also links to the external MFF Artifacts Catalogue. Settings exports and restores a versioned JSON backup for the active profile. Switch to the matching schedule before restoring. Live Firebase backups use a different format and are unsupported.
-- English is the default. The language selector offers Portuguese and Spanish interface labels. Names, some prompts and export text remain in English.
+Both profiles use round cards. A fresh browser starts on the 28-round guide. If the browser already has original progress or lists, it starts on the 14-day guide unless you have chosen a profile. Open **Settings** to switch. Teams, nicknames, lists and equipment stay separate. Language and theme are shared.
 
-## Data and attribution
+## Plan a team
 
-The [live reference](https://alliancebattleguide.web.app/) supplied the public round observations in [rounds.js](rounds.js) on 14 December 2026. These community choices are a dated planning example. Patch accuracy, optimal teams, reset times and uniform eligibility have not been independently confirmed. The 28-round character pickers use the [public guide](https://alliancebattleguide.web.app/) lists. Unedited lists from the initial 76-character version refresh on load. Custom lists and existing selections stay editable. The [roster](roster.js) covers 119 characters and 329 uniforms from [ThanosVibs](https://thanosvibs.money/characters). A warning appears if a uniform is required, the selection falls outside the displayed restrictions, or its attributes are unknown. Manual overrides remain available. See [data notes](docs/roster.md). The current round indicator follows the reference's local noon convention. The original CSV lists remain embedded in index.html.
+1. Select a name to search or clear its slot. Use **Settings → Manage characters** to edit choices for a specific day and role.
+2. In the 28-round profile, open the mask to choose a uniform. A warning can mean you need a different uniform, the selected form conflicts with the restriction, or the guide lacks data. You can keep a manual selection.
+3. Open the eye to compare the reference team with an alternative. **Apply** changes the three selections and their uniforms. Suggested CTPs do not replace your equipment.
+4. Select a palette colour and then a character, or drag the colour onto a slot. Right-click or long-press a slot for the palette. Double-click a name to unequip. Assignments follow the character across days within the profile.
 
-Original project: [leonardonobr/baxbal](https://github.com/leonardonobr/baxbal). Confirm upstream, data and asset redistribution permissions before independent publication.
+English is the default. Portuguese and Spanish cover many interface labels. Some prompts, names and report text remain in English. Settings also links to the external MFF Artifacts Catalogue.
 
-## Browser tests
+## Keep or share a copy
 
-Run `docker compose run --build --rm playwright` to test the guide in Chromium and Firefox. See [testing instructions](docs/testing.md) for individual browser runs and migration checks. Docker is only needed for containerised tests.
+| Control | Result |
+|---|---|
+| **Save** | Saves progress in this browser. Save list edits with **Save and Close** in the character editor. |
+| **PNG** | Downloads an image of the active schedule in table form. |
+| **Settings → Export HTML** | Downloads a self-contained, read-only report with both rankings. |
+| **Settings → Export profile backup** | Downloads restorable JSON for the active profile. Export each profile separately. |
+
+Back up before clearing browser storage, moving the guide or changing browsers. To restore, switch to the matching schedule, choose **Settings → Restore profile backup**, select the JSON and confirm replacement. Restoring also changes the shared theme and language. Live-site JSON, PNG and HTML files cannot be imported. See [backup compatibility](docs/architecture.md#backup-compatibility).
+
+## Data and project status
+
+The 28-round schedule and recommendations reflect the [public guide](https://alliancebattleguide.web.app/) observed on 14 December 2026. [Roster checks](docs/roster.md) cover 119 characters and 329 uniforms. The snapshot does not establish the latest game patch, server reset, competitive performance or full eligibility. Black Bolt’s *War of Kings* and Karnak’s *Deadly Hands* remain unverified.
+
+See the [documentation index](docs/index.md) for implementation status, data sources and maintenance. Run `docker compose run --build --rm playwright` for roster and browser tests. The [legacy check](docs/testing.md) runs separately.
+
+Original project [leonardonobr/baxbal](https://github.com/leonardonobr/baxbal). Independent publication is pending confirmation of upstream code, data and asset permissions.
