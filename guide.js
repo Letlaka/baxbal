@@ -1,6 +1,16 @@
 // Interface labels only. Character names, uniforms and user-entered text stay intact.
 const language = localStorage.getItem('guideLanguage') || 'en';
 const translations = {
+    'Sources': ['Fontes','Fuentes'],
+    'Netmarble · Updates': ['Netmarble · Atualizações','Netmarble · Actualizaciones'],
+    'Alliance Battle Guide · Teams': ['Alliance Battle Guide · Equipes','Alliance Battle Guide · Equipos'],
+    'ThanosVibs · Roster': ['ThanosVibs · Personagens','ThanosVibs · Personajes'],
+    'EzzyGameStats · Reset time': ['EzzyGameStats · Horário de reinício','EzzyGameStats · Hora de reinicio'],
+    'Original project · leonardonobr': ['Projeto original · leonardonobr','Proyecto original · leonardonobr'],
+    'Independent, noncommercial fan guide. Unaffiliated with Marvel or Netmarble.': [
+        'Guia independente de fãs, sem fins comerciais e sem vínculo com a Marvel ou a Netmarble.',
+        'Guía independiente de fans, sin fines comerciales y sin afiliación con Marvel ni Netmarble.'
+    ],
     'Local time': ['Hora local','Hora local'],
     'Next Alliance Battle reset': ['Próxima reinicialização da Batalha de Aliança','Próximo reinicio de Batalla de Alianza'],
     'Export HTML': ['Exportar HTML','Exportar HTML'],
@@ -83,7 +93,7 @@ function setupLanguage() {
         localStorage.setItem('guideLanguage',event.target.value);
         location.reload();
     };
-    const controls = '.brand h1, #settings button, #artifacts, #manual-save-button span, #manage-characters-modal h2, #manage-characters-modal h3, label[for=day-select], #confirm-btn, #cancel-btn, #save-characters-btn, #cancel-manage-btn';
+    const controls = '.sources > *, .brand h1, #settings button, #artifacts, #manual-save-button span, #manage-characters-modal h2, #manage-characters-modal h3, label[for=day-select], #confirm-btn, #cancel-btn, #save-characters-btn, #cancel-manage-btn';
     document.querySelectorAll(controls).forEach(el => el.textContent = tr(el.textContent.trim()));
     document.querySelectorAll('input[placeholder]').forEach(el => el.placeholder = tr(el.placeholder));
     if (language !== 'en') {

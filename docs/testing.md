@@ -15,6 +15,16 @@ git diff --check
 
 The separate legacy check needs Git, Node and the original `8b5baef` commit. It runs on the host because the test image excludes repository history. Node 24 was used for the host checks.
 
+## Compare a fresh community roster
+
+Run this optional check from the repository root when reviewing a patch. It reads a downloaded snapshot without modifying the live guide. Investigate missing IDs and differences against the [official notices](patches.md). New characters outside the curated roster require separate review.
+
+```sh
+snapshot=$(mktemp)
+curl --fail --silent --show-error --location https://thanosvibs.money/api/characters --output "$snapshot" &&
+node tests/reconcile.cjs "$snapshot"
+```
+
 ## Run one check
 
 ```sh

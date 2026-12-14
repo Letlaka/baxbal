@@ -316,3 +316,18 @@ body:not(.light-mode) .battle:not(.abi) { background: linear-gradient(145deg,#1d
     .round-head h2 { font-size: 16px; }
     .round, .battle, main { padding-inline: 6px; }
 }
+
+.sources {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+    font-size: 13px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+.sources a { color: var(--accent-teal); text-decoration: underline; text-underline-offset: 3px; }
+.sources small { flex-basis: 100%; }

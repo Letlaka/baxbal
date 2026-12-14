@@ -23,6 +23,8 @@ async function run(engine) {
         assert.equal(await page.locator('.round').count(), 28);
         assert.equal(await page.locator('.slot').count(), 156);
         assert.equal(await page.locator('#color-palette button').count(), 48);
+        assert.deepEqual(await page.locator('footer.sources a').evaluateAll(links => links.map(a => new URL(a.href).hostname)),
+            ['forum.netmarble.com','alliancebattleguide.web.app','thanosvibs.money','ezzygamestats.com','github.com']);
         const legend21 = page.locator('[data-plan="bal-21"]');
         assert.deepEqual(await legend21.locator('.slot .notice').allTextContents(), []);
         assert.deepEqual((await legend21.locator('.slot small').allTextContents()).slice(0,2),
