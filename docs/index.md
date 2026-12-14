@@ -6,6 +6,7 @@ This guide covers application revision `37d37e4` on `codex/official-patch-audit`
 |---|---|
 | Open the guide, plan teams or recover a save | [Player guide](../README.md) |
 | Track official changes and unresolved evidence | [Official patch register](patches.md) |
+| Compare community teams and data sources | [ThanosVibs review](thanosvibs-review.md) |
 | Understand schedule choices and warnings | [Roster and data sources](roster.md) |
 | Trace storage keys, script loading or JSON validation | [Architecture and data formats](architecture.md) |
 | Understand English aliases and historical saves | [Localisation review](localization-review.md) |
