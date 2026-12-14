@@ -45,7 +45,7 @@ Export a backup of each profile before moving the guide or changing browsers. To
 
 ## Data and project status
 
-The 28-round schedule and teams reflect the [public guide](https://alliancebattleguide.web.app/) observed on 14 December 2026. [Roster checks](docs/roster.md) cover 119 characters and 331 named uniforms. The palette has 16 CTP types. Each group runs from Brilliant (largest) through Mighty to Normal (smallest). Scroll for additional types. The guide checks displayed restrictions. Scores and the starting date of the cycle still need in-game confirmation.
+The 28-round schedule and teams reflect the [public guide](https://alliancebattleguide.web.app/) observed on 14 December 2026. [Roster checks](docs/roster.md) cover 119 characters and 331 named uniforms. The palette has 16 CTP types. Each group runs from Brilliant (largest) through Mighty to Normal (smallest). Scroll for additional types. The guide checks displayed restrictions. The [Round 19 observation](docs/testing.md#round-19-check) confirms the cycle alignment. The guide does not predict scores.
 
 See the [documentation index](docs/index.md) for implementation status, data sources and maintenance. Run `docker compose run --build --rm playwright` for roster and browser tests. The [legacy check](docs/testing.md) runs separately.
 

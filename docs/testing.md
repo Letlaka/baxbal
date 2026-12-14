@@ -79,10 +79,16 @@ The [patch audit](patches.md) adds browser assertions for Legend round 21 and al
 
 The uniform tests check Luna Snow’s picker order, slot count, manual override, bulk replacement, team application and inclusion in the HTML report.
 
+## Round 19 check
+
+At approximately 01:47 SAST on 15 December 2026 (23:47 UTC on 14 December), the owner reported Round 19 with 15 hours and 13 minutes remaining. This matches the existing 28-day cycle and a reset at 17:00 SAST that day. The closeout test reproduces that minute and checks the transition to Round 20 at 15:00 UTC without reloading.
+
+The test also checks the guide’s Extreme (Universal and Hero) and Legend (Combat and Alien) labels against the [previously compared schedule](thanosvibs-review.md). The owner observation covered the round and countdown only.
+
 ## Manual release checks
 
 - Check long-press, double-tap, native Firefox drag-and-drop, full keyboard navigation, focus and contrast on real devices.
 - Inspect both profiles' exported tables, HTML rankings and long names in light and dark themes.
 - Test ordinary saves under storage pressure, the original Legend clear and interrupted saves. Back up first.
-- Compare the indicated round and restrictions with the game immediately after 15:00 UTC.
+- If a patch changes the schedule, repeat the in-game round and reset comparison.
 - Validate a hosted project-prefix build before deployment. See [maintenance](maintenance.md).

@@ -86,7 +86,17 @@ async function run(browser) {
         await page.clock.setFixedTime(resetTime + (day - 1) * 86400000);
         assert.equal(await page.evaluate(() => currentRound()), day);
     }
-    console.log('Project path and UTC rollover and local reset times passed');
+    // Owner saw Round 19 with 15h13m left at about 01:47 in Johannesburg.
+    await page.clock.setFixedTime(Date.parse('2026-12-14T23:47:00Z'));
+    await page.waitForFunction(() => document.querySelector('#current-round')?.dataset.day === '19');
+    assert.equal(await round.innerText(), 'ROUND 19');
+    assert.equal(await page.locator('#reset-countdown').textContent(), '15:13:00');
+    assert.equal(await page.locator('#next-reset').getAttribute('datetime'),'2026-12-15T15:00:00.000Z');
+    assert.deepEqual(await page.locator('#current-round .restrictions').evaluateAll(items => items.map(i=>i.title)),
+        ['Universal | Hero', 'Combat | Alien']);
+    await page.clock.setFixedTime(Date.parse('2026-12-15T15:00:00Z'));
+    await page.waitForFunction(() => document.querySelector('#current-round')?.dataset.day === '20');
+    console.log('Round 19 observation, UTC rollover and local reset times passed');
 
     // Drive the actual picker and Apply handlers. Requery after each render.
     for (const key of await page.locator('[data-plan]').evaluateAll(cards => cards.map(c => c.dataset.plan))) {

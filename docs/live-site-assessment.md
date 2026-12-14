@@ -22,7 +22,7 @@ P1 covers planning data, P2 covers interface and interaction, and P3 covers seco
 |---|---|---|---|---|---|---|
 | Schedule | 24 Extreme, 24 Legend, 4 Infinite | Same counts observed | Local guide can also switch to the original 14-day profile | P1 | Verified rotation | Validate game schedule before revising it |
 | Infinite | Full-width rounds 3, 10, 17, 24 | Same placement | Local uses a dedicated abi mode. Live renders special Extreme rows. | P1 | Game mechanics | Verify daily eligibility |
-| Restrictions and time | Icons, round marker, weekly reset hints | Icons, current-round jump, double-entry note | Local uses 15:00 UTC with a local countdown | P1 | [Timing source](architecture.md#schedules-and-identity) | Verify the cycle anchor in game |
+| Restrictions and time | Icons, round marker, weekly reset hints | Icons, current-round jump, double-entry note | Local uses 15:00 UTC with a local countdown | P1 | [Timing source](architecture.md#schedules-and-identity) | [Round 19 confirmed](testing.md#round-19-check) |
 | Character lists | Editable per battle and role | Daily lists, public search and clear | The 76-choice fallback from the first card version was replaced with the 52 observed lists | P1 | [Roster](roster.md) | Track changes and protect edits |
 | Uniforms | Newest-first picker, automatic selection and warnings | Mask picker with selected labels | Local form checks include round 21 | P1 | Form records | Maintain eligibility |
 | Team suggestions | Reference and alternative with Apply and gear icons | Current Meta and Alternative with Apply | Local preserves equipment independently of advice | P1 | Patch and build evidence | Verify recommendations |
