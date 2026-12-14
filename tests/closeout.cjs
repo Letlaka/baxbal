@@ -190,9 +190,30 @@ async function run(browser) {
     const report = await browser.newPage();
     const backups = [];
     for (const rows of [52,28]) {
+        assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+        assert.equal(await page.locator('#nickname-input').getAttribute('placeholder'), 'Player nickname');
+        await setting('manage-characters-button');
+        assert.equal(await page.locator('#manage-characters-modal h2').innerText(), 'Manage characters');
+        assert.deepEqual(await page.locator('#manage-characters-modal h3').allTextContents(),
+            rows === 52 ? ['Leaders','Positions 1 and 2'] : ['Damage Dealers','Supports']);
+        await page.click('#cancel-manage-btn');
+        await page.click('#manual-save-button');
+        assert.equal(await page.locator('#message-text').textContent(),'Progress saved!');
+        await setting('reset-selections-btn');
+        assert.match(await page.locator('#modal-message').textContent(), /reset all character selections/);
+        await page.click('#cancel-btn');
+        const roles = rows === 52 ? ['Leader','Pos. 1','Pos. 2'] : ['Damage Dealer','Support 1','Support 2'];
+        const headings = await page.evaluate(() => {
+            const template = document.createElement('template');
+            template.innerHTML = createTableElement(tableData.bax.data,tableData.bax.colors,'bax');
+            return [...template.content.querySelectorAll('thead th')].map(th => th.textContent.trim());
+        });
+        assert.deepEqual(headings,['Round','Restriction',...roles]);
         const nickname = 'Guide <b>Player</b> ' + rows;
         await page.fill('#nickname-input', nickname);
         await report.setContent(await download('export-html'));
+        assert.deepEqual(await report.locator('section thead th').allTextContents(),['ROUND','Mode','Restriction',...roles]);
+        assert.doesNotMatch(await report.locator('body').innerText(), /Guardiões|Restrição|Suporte|Solador|Treinadora|Encantor|Chama Solar/);
         assert.equal(await report.locator('section table tbody tr').count(), rows);
         assert.equal(await report.locator('.ranking').count(), rows === 52 ? 3 : 2);
         assert.ok((await report.locator('h1').textContent()).endsWith(nickname));
@@ -202,9 +223,18 @@ async function run(browser) {
             version:1, profile:progressKey, tableData, equipment, lists:customLists,
             nickname:'Old save', theme:localStorage.theme, language
         }));
+        if (rows === 52) {
+            legacy.tableData.bax.data[0].Solador = 'Agent Venom';
+            legacy.tableData.bax.data[0].SoladorUniform = 'Guardiões da Galáxia\tGuardians of The Galaxy';
+        }
         await upload(legacy);
         await Promise.all([page.waitForNavigation(), page.click('#confirm-btn')]);
         assert.equal(await page.inputValue('#nickname-input'), 'Old save');
+        if (rows === 52) {
+            assert.equal(await page.evaluate(() => tableData.bax.data[0].SoladorUniform),'Guardians of the Galaxy');
+        } else {
+            assert.equal(await page.evaluate(() => customLists['bax-2'].suporte.includes('Sun Fire')),true);
+        }
         assert.equal(await page.evaluate(() => JSON.parse(localStorage[progressKey]).version),2);
         backup.battles = Object.fromEntries(Object.entries(backup.battles).reverse());
         const invalid = structuredClone(backup);

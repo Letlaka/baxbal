@@ -6,7 +6,7 @@ Application baseline reviewed on 15 December 2026 on `codex/guide-closeout`. Bra
 
 | ID and scope | Status | Development branch | PR | Dependencies | Acceptance criteria | Validation results | What closes the action |
 |---|---|---|---|---|---|---|---|
-| LOC-01 English interface and saves | Under Review | `feature/english-localization` | [1](https://github.com/Letlaka/baxbal/pull/1) | Historical names and storage | English terminology, preserved selections and colours | [Legacy and browser checks](testing.md) passed locally. Docker setup is beyond the draft head. | [Alias confirmation](localization-review.md), owner review |
+| LOC-01 English interface and saves | Completed | `feature/english-localization`, `codex/guide-closeout` | [1](https://github.com/Letlaka/baxbal/pull/1) (initial work) | Historical names and storage | English terminology, preserved selections and colours | [Approved labels](localization-review.md) and [browser checks](testing.md#english-interface-review) for both profiles | Closed for English. Sun Fire retained as a legacy label. |
 | AUD-01 public comparison | Completed | `chore/live-site-assessment`, updated on `feature/live-site-parity` | — | LOC-01 baseline | Evidence, priorities and unresolved differences | [Comparison](live-site-assessment.md) covers three widths and public controls | Owner confirmed the public comparison. Live writes and restricted features excluded from scope. |
 | DATA-01 source assessment | Completed | `codex/guide-closeout` | — | AUD-01, official patch evidence | Dated patch and inventory of changes | [Ten notices reviewed](patches.md), 450 local forms reconciled, source links in the footer | Closed for the daily guide snapshot. New updates follow MAINT-01. Rights remain under DEP-01. |
 | DATA-02 static organisation | Completed | `codex/guide-closeout` | — | DATA-01, migration design | Stable records and compatible saves | [Version 2](architecture.md#backup-compatibility) keys battles by mode and day. Roster tests cover ID uniqueness, renames, reordering and custom labels. Both profiles import version 1. | Closed for the daily guide |
@@ -22,6 +22,6 @@ Application baseline reviewed on 15 December 2026 on `codex/guide-closeout`. Bra
 
 ## Closeout evidence
 
-Eight actions are complete for the daily guide. The [public comparison](live-site-assessment.md) and [roster](roster.md) have owner confirmation. The remaining work covers localisation, release QA, publication and a complete release cycle.
+Nine actions are complete for the daily guide. The [public comparison](live-site-assessment.md) and [roster](roster.md) have owner confirmation. The remaining work covers release QA, publication and a complete release cycle.
 
 See [testing](testing.md) for browser evidence and manual release checks. Completion does not authorise merging or deployment.

@@ -121,6 +121,12 @@ const identities = {
     c285: {"name":"Zeus","uniforms":{}},
 };
 
+// Older snapshots combined both languages in a single Agent Venom label.
+function englishUniform(name, label) {
+    return name === 'Agent Venom' && label === 'Guardiões da Galáxia\tGuardians of The Galaxy'
+        ? 'Guardians of the Galaxy' : label;
+}
+
 // Keep literal custom names separate from catalogue references, even for names like "c38".
 const characterIds = new Map(Object.entries(identities).map(([id, entry]) => [entry.name,id]));
 function characterRef(name) {
@@ -147,7 +153,7 @@ function encodeProgress(data, gear, nickname) {
             const slots = fields.map((field,j) => {
                 const name = row[field];
                 const character = characterRef(name);
-                const uniform = row[field+'Uniform'] || '';
+                const uniform = englishUniform(name, row[field+'Uniform'] || '');
                 const forms = identities[character.id]?.uniforms || {};
                 const canonical = uniformAliases[name]?.[uniform] || uniform;
                 const id = Object.keys(forms).find(key => forms[key] === canonical);

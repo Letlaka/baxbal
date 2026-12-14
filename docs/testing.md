@@ -79,6 +79,10 @@ The [patch audit](patches.md) adds browser assertions for Legend round 21 and al
 
 The uniform tests check Luna Snow’s picker order, slot count, manual override, bulk replacement, team application and inclusion in the HTML report.
 
+## English interface review
+
+The closeout suite checks the default language, nickname placeholder, both profiles’ editor headings, save notification, reset prompt, HTML report headers and the table headings used for PNG generation. It restores the old bilingual Agent Venom label and checks the approved Sun Fire entry in the original profile. The [name review](localization-review.md) records the evidence and owner decisions.
+
 ## Round 19 check
 
 At approximately 01:47 SAST on 15 December 2026 (23:47 UTC on 14 December), the owner reported Round 19 with 15 hours and 13 minutes remaining. This matches the existing 28-day cycle and a reset at 17:00 SAST that day. The closeout test reproduces that minute and checks the transition to Round 20 at 15:00 UTC without reloading.

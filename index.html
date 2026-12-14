@@ -160,7 +160,7 @@
             <div style="min-width:0"><h1>ALLIANCE BATTLE</h1><strong class="short-title">AB GUIDE</strong><small id="mode-label">ABX | ABL | ABI</small></div>
         </div>
         <div class="actions">
-            <input id="nickname-input" autocomplete="off" placeholder="Player Nick" aria-label="Player nickname">
+            <input id="nickname-input" autocomplete="off" placeholder="Player nickname" aria-label="Player nickname">
             <button id="manual-save-button" aria-label="Save progress">✓ <span>Save</span></button>
             <button id="export-combined-image-button" aria-label="Export PNG">⇩ <span>PNG</span></button>
             <button id="mobile-menu-button" aria-label="CTP palette">◉</button>
@@ -235,7 +235,7 @@
     <div id="manage-characters-modal" class="fixed inset-0 bg-slate-900/80 flex items-center justify-center hidden z-50 p-4">
         <div class="p-6 rounded-lg shadow-xl w-full max-w-lg floating-effect"
              style="background-color: var(--bg-modal); backdrop-filter: blur(12px);">
-            <h2 class="text-2xl font-bold text-center text-[var(--accent-teal)] mb-6">Manage Characters</h2>
+            <h2 class="text-2xl font-bold text-center text-[var(--accent-teal)] mb-6">Manage characters</h2>
             <div class="mb-4">
                 <label for="day-select" class="block text-sm font-medium mb-2" style="color: var(--text-secondary);">Select Day:</label>
                 <select id="day-select" class="w-full p-2 rounded-md border focus:outline-none focus:ring focus:border-blue-500"
@@ -346,12 +346,14 @@
             ? value.split(' | ').map(part => Object.hasOwn(restrictionAliases, part) ? restrictionAliases[part] : part).join(' | ')
             : value;
         const localizeSavedRows = (data) => {
-            for (const mode of ['bax', 'bal']) {
+            for (const mode of ['bax', 'bal', 'abi']) {
                 if (!Array.isArray(data[mode]?.data)) continue;
                 for (const row of data[mode].data) {
                     row['Restrição'] = englishRestriction(row['Restrição']);
                     for (const key of ['Solador', 'Suporte 1', 'Suporte 2']) {
                         row[key] = englishCharacter(row[key]);
+                        const uniform = key + 'Uniform';
+                        if (typeof row[uniform] === 'string') row[uniform] = englishUniform(row[key], row[uniform]);
                     }
                 }
             }
@@ -790,7 +792,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                                     <table class="w-full text-sm text-left" style="color: var(--text-primary);">
                                         <thead class="text-xs uppercase" style="color: var(--accent-teal); background-color: var(--bg-table-header);">
                                             <tr>
-                                                <th scope="col" class="px-3 py-3">Day</th>
+                                                <th scope="col" class="px-3 py-3">Round</th>
                                                 <th scope="col" class="px-3 py-3">Restriction</th>
                                                 <th scope="col" class="px-3 py-3">${labels[0]}</th>
                                                 <th scope="col" class="px-3 py-3">${labels[1]}</th>
@@ -997,7 +999,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                             tableData[tableType].colors = {};
                             syncCharacterCtpOnLoad();
                             updateAllTables();
-                            showMessage(`${battleModeLabel(tableType)} colors cleared.`, 'success');
+                            showMessage(`${battleModeLabel(tableType)} colours cleared.`, 'success');
                         });
                     };
                 }

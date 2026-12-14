@@ -194,7 +194,6 @@ const uniformAliases = {
     "Cyclops": {"X-MEN' 97": "Marvel Animation's X-Men '97"},
     "Gambit": {"X-MEN Year-End Party": "X-Men Year-End Party"},
     "Hulk": {"Brand New Day": "Marvel Studios' Spider-Man: Brand New Day"},
-    "Agent Venom": {"Guardiões da Galáxia\tGuardians of The Galaxy": "Guardians of the Galaxy"},
     "Venom": {"Snow Symbionte": "Snow Symbiote"},
     "Red Skull": {"THE CRIMSON FALL": "The Crimson Fall"},
     "Polaris": {"Uncanny X-MEN": "Uncanny X-Men"},
