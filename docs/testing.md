@@ -11,7 +11,7 @@ node tests/legacy.cjs
 git diff --check
 ```
 
-[Compose](../compose.yaml) runs the roster validator, Chromium and Firefox in that order, stopping at the first failure. Use Docker Compose v2 or later. The image includes the browser binaries, Node driver, page, runtime scripts, stylesheet, PNGs and three test scripts. Keep the Playwright image digest, tag and npm version aligned in [tests/Dockerfile](../tests/Dockerfile). The current version is 1.55.1.
+[Compose](../compose.yaml) runs the roster validator, then the localisation suite in Chromium and Firefox, then the closeout suite in both engines, stopping at the first failure. Use Docker Compose v2 or later. The image includes the browser binaries, Node driver, page, runtime scripts, stylesheet, PNGs and three test scripts. Keep the Playwright image digest, tag and npm version aligned in [tests/Dockerfile](../tests/Dockerfile). The current version is 1.55.1.
 
 The separate legacy check needs Git, Node and the original `8b5baef` commit. It runs on the host because the test image excludes repository history. Node 24 was used for the host checks.
 
@@ -33,13 +33,15 @@ npm install --prefix "$tools_dir" playwright@1.55.1
 "$tools_dir/node_modules/.bin/playwright" install chromium firefox
 NODE_PATH="$tools_dir/node_modules" node tests/localization.cjs chromium
 NODE_PATH="$tools_dir/node_modules" node tests/localization.cjs firefox
+NODE_PATH="$tools_dir/node_modules" node tests/closeout.cjs chromium
+NODE_PATH="$tools_dir/node_modules" node tests/closeout.cjs firefox
 ```
 
 The localisation runner accepts `CHROME` for an existing Chromium executable and `URL` for a served test copy. By default it opens the local file. Use only an isolated copy of this application as the target. The suite modifies storage and resets teams in its test context. Firefox needs a writable home for its caches.
 
-## Results on codex/regression-suite
+## Results at application revision `37d37e4`
 
-Rerun on 14 December 2026. Compose validation, both browser suites in Chromium and Firefox, both Node checks and the whitespace check passed.
+Verified on 15 December 2026 on `codex/official-patch-audit`. Compose validation, both browser suites in Chromium and Firefox, both Node checks and the whitespace check passed.
 
 | Check | Coverage |
 |---|---|

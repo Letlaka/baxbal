@@ -8,11 +8,17 @@
 |---|---|
 | [index.html](../index.html) | Markup, inline styles, original CSVs and lists, legacy aliases, persistence, picker events, equipment, rankings and PNG rendering |
 | [rounds.js](../rounds.js) | Ordered reference battles, restrictions and two suggested teams per battle |
-| [roster.js](../roster.js) | Battle choices, attributes by character and uniform, and uniform aliases |
+| [roster.js](../roster.js) | Battle choices, uniform attributes, aliases and confirmed names awaiting attributes |
 | [eligibility.js](../eligibility.js) | Form lookup, restriction comparison, warning text and migration of former generated lists |
 | [guide.js](../guide.js) | Profile selection, round cards, palette, team and uniform menus, translations, JSON backups and HTML reports |
 
 These are classic scripts sharing page scope. The data and eligibility scripts load before the deferred guide script. At DOMContentLoaded the page sets up controls, seeds the active schedule, overlays browser lists and progress, reconciles CTPs and renders in the saved theme. Keep `tests/Dockerfile` and its ignore file in sync with new runtime assets.
+
+## Uniform evidence
+
+For restricted battles, `checkForm` compares each required tag with the selected form’s attributes. Missing attributes return `unknown`. When the character and uniform appear in `confirmedUniformNames`, `formNotice` displays **Attributes pending**. Other unknown combinations show **Unverified**. Unrestricted battles skip this check.
+
+The [patch register](patches.md) records the evidence behind these labels. The browser reads the bundled JavaScript. No forum request or save migration is required.
 
 ## Schedules and identity
 

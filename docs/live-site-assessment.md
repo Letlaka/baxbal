@@ -12,6 +12,8 @@ A read-only Chromium recheck on 14 December 2026 counted 156 character slots, 52
 
 The public session exposed character and uniform pickers, team previews, language and settings controls, rankings, HTML downloads and empty-profile JSON export. No admin functions or live import, reset, equipment or save operations were tested. Public observations establish interface behaviour only. They cannot confirm gameplay rules or continued live-site behaviour.
 
+The [15 December audit](patches.md) updated the local warning for two Legend round 21 uniforms. The public observations below remain dated 14 December.
+
 ## Feature matrix
 
 P1 covers planning data, P2 covers interface and interaction, and P3 covers secondary tools. “Keep” records intentional local features.
@@ -22,7 +24,7 @@ P1 covers planning data, P2 covers interface and interaction, and P3 covers seco
 | Infinite | Full-width rounds 3, 10, 17, 24 | Same placement | Local uses a dedicated abi mode. Live renders special Extreme rows. | P1 | Game mechanics | Check boss requirements |
 | Restrictions and time | Icons, round marker, weekly reset hints | Icons, current-round jump, double-entry note | Local mirrors the observed device-noon calculation | P1 | Server time evidence | Confirm boundary and time zone |
 | Character lists | Editable per battle and role | Daily lists, public search and clear | The 76-choice fallback from the first card version was replaced with the 52 observed lists | P1 | [Roster](roster.md) | Track changes and protect edits |
-| Uniforms | Mask picker, attributes and mismatch warnings | Mask picker with selected uniform labels | Local includes additional forms. Live enforcement of eligibility was not established. | P1 | Form-specific records | Resolve two unmatched labels |
+| Uniforms | Mask picker, attributes and mismatch warnings | Mask picker with selected uniform labels | Local includes additional forms. Live enforcement of eligibility was not established. | P1 | Form-specific records | Verify attributes for the [two confirmed uniforms](patches.md) |
 | Team suggestions | Reference and alternative with Apply and gear icons | Current Meta and Alternative with Apply | Local preserves equipment independently of advice | P1 | Patch and build evidence | Verify recommendations |
 | Character management | Public local list editor | Master editor hidden from public session | No owned-character or owned-uniform inventory verified | Keep | LocalStorage | Retain manual overrides |
 | Portraits | No character art | No individual character portraits observed in tested slots | Masks indicate uniform controls | Deferred | Artwork rights | Do not infer portrait support |

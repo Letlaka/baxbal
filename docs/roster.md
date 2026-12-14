@@ -1,6 +1,6 @@
 # Battle choices and uniform checks
 
-The 28-round guide uses three separate sources of information. A picker entry means the character was listed for a battle. A form check compares attributes against the displayed restrictions. A reference team is a community suggestion. None guarantees a score or proves current competitive standing.
+The 28-round guide combines official announcements with community data. A picker entry means the character was listed for a battle. A form check compares attributes against the displayed restrictions. A reference team is a community suggestion. None guarantees a score or proves current competitive standing.
 
 ## Read the picker
 
@@ -16,10 +16,11 @@ For example, Black Cat’s *Winter Criminal* matches Speed and Villain. *Queen i
 
 ## Sources and coverage
 
-The snapshot was collected on 14 December 2026. Its game patch and redistribution permissions remain unconfirmed.
+The community snapshot was collected on 14 December 2026. The following day’s [official audit](patches.md) verified selected changes through 9 December UTC. The full snapshot’s game version and redistribution permissions remain unconfirmed.
 
 | Data | Source and local representation |
 |---|---|
+| Official names | Two character and uniform pairs in `confirmedUniformNames` await attributes. They are outside the 329 named forms below. |
 | Round restrictions and advice | [Public guide](https://alliancebattleguide.web.app/) observations stored in [rounds.js](../rounds.js). Each battle has a reference team, an alternative and optional uniform and CTP advice. |
 | Character choices | All 156 public pickers were inspected. The three slots agreed within each battle. [battleChoices](../roster.js) holds 52 mode-day lists using English names. The editor separates leader options from the two other positions. |
 | Form attributes | [ThanosVibs records](https://thanosvibs.money/api/characters) supplied 119 base forms and 329 named uniforms for the guide roster. This is a community subset. The [roster tests](../tests/roster.cjs) include the 13 previously missing choices. |

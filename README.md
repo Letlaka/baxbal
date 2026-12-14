@@ -33,7 +33,7 @@ Back up before clearing browser storage, moving the guide or changing browsers. 
 
 ## Data and project status
 
-The 28-round schedule and recommendations reflect the [public guide](https://alliancebattleguide.web.app/) observed on 14 December 2026. [Roster checks](docs/roster.md) cover 119 characters and 329 uniforms. The snapshot does not establish the latest game patch, server reset, competitive performance or full eligibility. Black Bolt’s *War of Kings* and Karnak’s *Deadly Hands* remain unverified.
+The 28-round schedule and recommendations reflect the [public guide](https://alliancebattleguide.web.app/) observed on 14 December 2026. [Roster checks](docs/roster.md) cover 119 characters and 329 uniforms. The snapshot does not establish the latest game patch, server reset, competitive performance or full eligibility. The [official patch register](docs/patches.md) confirms the names of Black Bolt’s *War of Kings* and Karnak’s *Deadly Hands*. In Legend round 21, **Attributes pending** means the guide cannot yet confirm whether those uniforms meet the Inhuman restriction.
 
 See the [documentation index](docs/index.md) for implementation status, data sources and maintenance. Run `docker compose run --build --rm playwright` for roster and browser tests. The [legacy check](docs/testing.md) runs separately.
 

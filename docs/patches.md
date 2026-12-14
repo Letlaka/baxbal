@@ -17,4 +17,4 @@ Reviewed 15 December 2026. This is a selective audit of changes affecting the gu
 
 ## Validation history
 
-15 December 2026 · Local audit on `codex/official-patch-audit`. Roster, legacy and both Docker suites passed in the applicable environments (Chromium and Firefox for browser checks). The roster test checks the two confirmed uniform names against Legend round 21. Playwright checks their pending attributes and the three Ascent labels. Tests operate on the local snapshot and do not fetch new announcements.
+15 December 2026 · Application revision `37d37e4` on `codex/official-patch-audit`. The roster and legacy checks passed. Both [Playwright suites](testing.md) passed in Chromium and Firefox. The roster check ties the pending names to Legend round 21. Browser assertions cover the two warnings and three Ascent labels. These tests use the local snapshot. New announcements require manual review.

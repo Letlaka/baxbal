@@ -2,7 +2,7 @@
 
 ## Current baseline
 
-The local implementation is on `feature/live-site-parity` at `94ac292`. The branch includes the earlier localisation and assessment work. [PR #1](https://github.com/Letlaka/baxbal/pull/1) is a draft for the initial English localisation. Review the [register](implementation-register.md) before deciding what to merge.
+The local application baseline is `37d37e4` on `codex/official-patch-audit`. It includes the earlier parity and regression work. [PR #1](https://github.com/Letlaka/baxbal/pull/1) covered the initial English localisation at the last review. See the [register](implementation-register.md) for scope and acceptance criteria.
 
 | Revision | Decision or delivered change |
 |---|---|
@@ -11,6 +11,8 @@ The local implementation is on `feature/live-site-parity` at `94ac292`. The bran
 | `2bc679d`, `20c7caf` | Local Docker browser service and initial comparison against the public guide |
 | `2d79b12` | User selected Option B. Both profiles use round cards. The original table format remains in PNG exports. |
 | `94ac292` | Battle-specific choices, form checks, menu and ranking refinements, HTML export and catalogue link |
+| `88b55f1` | Backup rollback fix, local project-path checks, shared equipment and profile regression tests |
+| `37d37e4` | Official patch register, pending attribute warnings and checks for Legend round 21 and Ascent grades |
 
 The initial assessment ran before formal LOC-01 acceptance. The user then requested the card interface and the follow-up priorities. Several roadmap items therefore have partial implementations on the parity branch. No phase gains acceptance solely from a commit or passing test.
 
