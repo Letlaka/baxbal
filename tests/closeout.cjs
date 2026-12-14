@@ -43,8 +43,8 @@ async function run(browser) {
         assert.deepEqual(await storage(), before);
     };
 
-    const noon = Date.parse('2025-11-27T10:00:00Z');
-    await page.clock.setFixedTime(noon - 1);
+    const resetTime = Date.parse('2025-11-27T15:00:00Z');
+    await page.clock.setFixedTime(resetTime - 1);
     await page.goto('http://127.0.0.1:' + server.address().port + '/baxbal/');
     const mobile = await browser.newPage({hasTouch:true,viewport:{width:390,height:844}});
     mobile.setDefaultTimeout(10000);
@@ -62,15 +62,31 @@ async function run(browser) {
     console.log('Touch palette and uniform picker passed');
     const round = page.locator('#current-round h2');
     assert.equal(await round.innerText(), 'ROUND 28');
-    await page.clock.setFixedTime(noon);
-    await page.reload();
+    assert.match(await page.locator('#next-reset').textContent(), /17:00/);
+    assert.equal(await page.locator('#reset-countdown').textContent(), '00:00:01');
+    await page.clock.setFixedTime(resetTime);
+    await page.waitForFunction(() => document.querySelector('#current-round')?.dataset.day === '1');
+    assert.equal(await page.locator('#reset-countdown').textContent(), '24:00:00');
+    assert.equal(await page.locator('#next-reset').getAttribute('datetime'),'2025-11-28T15:00:00.000Z');
+    for (const [timezoneId,expected] of [['UTC','15:00'],['Asia/Seoul','00:00'],['America/New_York','10:00']]) {
+        const other = await browser.newPage({timezoneId});
+        await other.clock.setFixedTime(resetTime);
+        await other.goto(page.url());
+        assert.equal(await other.locator('#current-round h2').innerText(),'ROUND 1');
+        assert.ok((await other.locator('#next-reset').textContent()).includes(expected));
+        if (timezoneId === 'America/New_York') {
+            await other.clock.setFixedTime(Date.parse('2026-03-08T01:00:00Z'));
+            await other.waitForFunction(() => document.querySelector('#next-reset').textContent.includes('11:00'));
+        }
+        await other.close();
+    }
     assert.equal(await round.innerText(), 'ROUND 1');
     assert.deepEqual(await page.evaluate(() => [...document.images].filter(i => !i.naturalWidth).map(i => i.src)), []);
     for (let day = 1; day <= 28; day++) {
-        await page.clock.setFixedTime(noon + (day - 1) * 86400000);
+        await page.clock.setFixedTime(resetTime + (day - 1) * 86400000);
         assert.equal(await page.evaluate(() => currentRound()), day);
     }
-    console.log('Project path and local noon cycle passed');
+    console.log('Project path and UTC rollover and local reset times passed');
 
     // Drive the actual picker and Apply handlers. Requery after each render.
     for (const key of await page.locator('[data-plan]').evaluateAll(cards => cards.map(c => c.dataset.plan))) {

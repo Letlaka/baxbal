@@ -23,7 +23,7 @@ The [patch register](patches.md) records the evidence behind these labels. The b
 
 ## Schedules and identity
 
-A reference record has `day`, `mode`, `restriction`, `team` and `alternative`. Each team contains three ordered tuples of character, uniform and suggested CTP. Infinite replaces both regular battles on rounds 3, 10, 17 and 24. The indicator uses a 28-day cycle from 30 October 2025 at noon on the device clock. It is calculated during rendering. Refresh an open page after the boundary.
+A reference record has `day`, `mode`, `restriction`, `team` and `alternative`. Each team contains three ordered tuples of character, uniform and suggested CTP. Infinite replaces both regular battles on rounds 3, 10, 17 and 24. The indicator counts 24-hour periods from the existing round-one date, 30 October 2025, anchored at 15:00 UTC. The [event tracker](https://ezzygamestats.com/games/digital-games/marvel-future-fight/tools/mff-event-time-tool.html) lists this time for Alliance Battle entries. The browser formats the next reset in the device time zone, including the offset on the target date. The timer refreshes on page visibility changes and updates the marker without rebuilding team cards. The clock depends on the device clock being correct.
 
 Modes are `bax` (Extreme), `bal` (Legend) and `abi` (Infinite). Daily lists use keys such as `abi-3` with `solador` for the first slot and `suporte` for the other two. In the original guide these represent damage and support roles. In the reference guide the first slot is the leader.
 

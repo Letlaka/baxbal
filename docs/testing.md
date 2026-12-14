@@ -53,7 +53,7 @@ Verified on 15 December 2026 on `codex/guide-closeout`. Compose validation, both
 
 ### Project path and restore checks
 
-[The closeout suite](../tests/closeout.cjs) starts a temporary loopback server under `/baxbal/`. It checks loaded images and HTTP errors, the displayed round just before and at noon in Johannesburg after reload, and all 28 values of the round calculation. It exercises keyboard selection, equips Athena across Legend and Extreme, checks one ranking entry, cancels and confirms an Extreme clear, then verifies Infinite and Legend clears after reload.
+[The closeout suite](../tests/closeout.cjs) starts a temporary loopback server under `/baxbal/`. It checks loaded images and HTTP errors, an open tab crossing 15:00 UTC (17:00 Johannesburg) from round 28 to round 1, local times in UTC, Seoul and New York including a daylight-saving transition, and all 28 values of the round calculation. It exercises keyboard selection, equips Athena across Legend and Extreme, checks one ranking entry, cancels and confirms an Extreme clear, then verifies Infinite and Legend clears after reload.
 
 Each browser applies both teams on all 52 cards through their Apply handlers. The tests check 312 selections against the displayed rules and exercise every palette colour and its ranking. An isolated 390 px touch context selects Veteran and changes Luna Snow’s uniform, then reloads.
 
@@ -74,5 +74,5 @@ The uniform tests check Luna Snow’s picker order, slot count, manual override,
 - Check long-press, double-tap, native Firefox drag-and-drop, full keyboard navigation, focus and contrast on real devices.
 - Inspect both profiles' exported tables, HTML rankings and long names in light and dark themes.
 - Test ordinary saves under storage pressure, the original Legend clear and interrupted saves. Back up first.
-- Check a tab left open across noon and verify the actual game reset independently.
+- Compare the indicated round and restrictions with the game immediately after 15:00 UTC.
 - Validate a hosted project-prefix build before deployment. See [maintenance](maintenance.md).

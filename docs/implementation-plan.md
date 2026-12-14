@@ -22,7 +22,7 @@ The initial assessment ran before formal LOC-01 acceptance. The user then reques
 
 ## Next work
 
-1. **Verify the game baseline.** Extend the [official audit](patches.md) and verify the live reset against the in-game day.
+1. **Verify the game baseline.** Extend the [official audit](patches.md) and check that the round after the 15:00 UTC reset matches the in-game day.
 2. **Protect existing profiles.** Keep version 1 import coverage and the version 2 stable IDs. Test label changes and reordered records before release.
 3. **Review recommendations and equipment.** Check each team against the day’s restrictions. Verify the grades and colour mappings of selectable CTPs. Preserve manual choices and separate equipment from advice.
 4. **Finish acceptance.** Review translations, real touch interaction, accessibility, exported content and storage failures. Run the [test suite](testing.md) and document any remaining issues in the register.

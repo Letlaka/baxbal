@@ -11,6 +11,10 @@ Plan Alliance Battle teams, compare uniforms and track equipped CTPs in your bro
 
 Both profiles use round cards. A fresh browser starts on the 28-round guide. If the browser already has original progress or lists, it starts on the 14-day guide unless you have chosen a profile. Open **Settings** to switch. Teams, nicknames, lists and equipment stay separate. Language and theme are shared.
 
+## Daily reset
+
+Alliance Battle entries reset at **15:00 UTC** according to the [EzzyGameStats reset tracker](https://ezzygamestats.com/games/digital-games/marvel-future-fight/tools/mff-event-time-tool.html). The guide shows your device’s local time, the next reset with its local date and time zone, and a countdown. In Johannesburg this is 17:00. The current round changes automatically in the 28-round guide. Weekday labels follow the game schedule.
+
 ## Plan a team
 
 1. Select a name to search or clear its slot. Use **Settings → Manage characters** to edit choices for a specific day and role.
@@ -41,7 +45,7 @@ Export a backup of each profile before moving the guide or changing browsers. To
 
 ## Data and project status
 
-The 28-round schedule and teams reflect the [public guide](https://alliancebattleguide.web.app/) observed on 14 December 2026. [Roster checks](docs/roster.md) cover 119 characters and 331 named uniforms. The palette has 16 CTP types. Each group runs from Brilliant (largest) through Mighty to Normal (smallest). Scroll for additional types. The guide checks displayed restrictions. In-game scores and server reset time remain unverified.
+The 28-round schedule and teams reflect the [public guide](https://alliancebattleguide.web.app/) observed on 14 December 2026. [Roster checks](docs/roster.md) cover 119 characters and 331 named uniforms. The palette has 16 CTP types. Each group runs from Brilliant (largest) through Mighty to Normal (smallest). Scroll for additional types. The guide checks displayed restrictions. Scores and the starting date of the cycle still need in-game confirmation.
 
 See the [documentation index](docs/index.md) for implementation status, data sources and maintenance. Run `docker compose run --build --rm playwright` for roster and browser tests. The [legacy check](docs/testing.md) runs separately.
 

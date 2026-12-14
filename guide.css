@@ -84,6 +84,17 @@ main {
     border-radius: 18px;
     box-shadow: 0 10px 26px #02061738;
 }
+.battle-clock {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 20px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+}
+#next-reset, #reset-countdown { color: var(--accent-teal); font-weight: 700; }
 .tip {
     border: 1px solid var(--border-secondary);
     border-radius: 8px;

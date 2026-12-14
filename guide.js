@@ -1,6 +1,8 @@
 // Interface labels only. Character names, uniforms and user-entered text stay intact.
 const language = localStorage.getItem('guideLanguage') || 'en';
 const translations = {
+    'Local time': ['Hora local','Hora local'],
+    'Next Alliance Battle reset': ['Próxima reinicialização da Batalha de Aliança','Próximo reinicio de Batalla de Alianza'],
     'Export HTML': ['Exportar HTML','Exportar HTML'],
     'MFF Artifacts Catalogue ↗': ['Catálogo de artefatos ↗','Catálogo de artefactos ↗'],
     'Unverified': ['Não verificado','Sin verificar'],
@@ -163,11 +165,53 @@ function seedSchedule() {
     }
 }
 
-// Match the reference's local-noon display convention, not a game server clock.
-function currentRound() {
-    const now = new Date();
-    const date = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() - (now.getHours() < 12 ? 1 : 0));
-    return 1 + Math.max(0, (date - Date.UTC(2025, 9, 30)) / 86400000) % 28;
+// Alliance Battle resets at 15:00 UTC. Local dates and DST only affect display.
+const roundOne = Date.UTC(2025, 9, 30, 15);
+const dayMs = 86400000;
+function currentRound(now = Date.now()) {
+    const days = Math.floor((now - roundOne) / dayMs);
+    return 1 + ((days % 28) + 28) % 28;
+}
+
+function roundBadge(day, today) {
+    if (today === null) return '';
+    if (day === today) return tr('CURRENT ROUND');
+    return day % 7 === 1 ? tr('RESET · 2× ENTRIES') : '';
+}
+
+function setupBattleClock() {
+    const locale = ['en','pt','es'].includes(language) ? language : 'en';
+    const time = {hour:'2-digit', minute:'2-digit', hourCycle:'h23'};
+    const next = byId('next-reset');
+    byId('reset-label').textContent = tr('Next Alliance Battle reset');
+    let lastMinute;
+    function refresh(force = false) {
+        const now = Date.now();
+        const reset = roundOne + (Math.floor((now - roundOne) / dayMs) + 1) * dayMs;
+        const seconds = Math.ceil((reset - now) / 1000);
+        byId('reset-countdown').textContent = [Math.floor(seconds/3600), Math.floor(seconds/60)%60, seconds%60]
+            .map(value => String(value).padStart(2,'0')).join(':');
+        const minute = Math.floor(now / 60000);
+        if (!force && minute === lastMinute) return;
+        lastMinute = minute;
+        byId('local-time').textContent = tr('Local time') + ' ' + new Intl.DateTimeFormat(locale,time).format(now);
+        next.dateTime = new Date(reset).toISOString();
+        next.textContent = new Intl.DateTimeFormat(locale, {...time, weekday:'short',day:'numeric',
+            month:'short', timeZoneName:'short'}).format(reset);
+        if (original) return;
+        const today = currentRound(now);
+        // Leave open pickers, focus and unsaved edits intact during rollover.
+        for (const card of document.querySelectorAll('.round[data-day]')) {
+            const day = Number(card.dataset.day);
+            if (day === today) card.id = 'current-round';
+            else card.removeAttribute('id');
+            card.querySelector('.round-head span:last-child').textContent = roundBadge(day,today);
+        }
+    }
+    refresh();
+    setInterval(refresh,1000);
+    window.addEventListener('pageshow', () => refresh(true));
+    document.addEventListener('visibilitychange', () => refresh(true));
 }
 
 function renderCards() {
@@ -181,10 +225,9 @@ function renderCards() {
         });
     }
     byId('table-container').innerHTML = [...days].sort(([a],[b]) => a-b).map(([day, cards]) => {
-        const reset = !original && day % 7 === 1;
-        return `<section class="round" ${today === day ? 'id="current-round"' : ''}>
+        return `<section class="round" data-day="${day}" ${today === day ? 'id="current-round"' : ''}>
             <div class="round-head"><span>${daysOfWeek[(day-1)%7]}</span>
-            <h2>${tr("ROUND")} ${day}</h2><span>${tr(today === day ? 'CURRENT ROUND' : reset ? 'RESET · 2× ENTRIES' : '')}</span></div>
+            <h2>${tr("ROUND")} ${day}</h2><span>${roundBadge(day,today)}</span></div>
             <div class="pair">${cards.join('')}</div></section>`;
     }).join('');
     addTableInteractivity(getCharactersByRole(tableData.bax.data, tableData.bal.data));
@@ -405,6 +448,7 @@ function setupGuide() {
     byId('export-html').onclick = exportHtml;
     setupBackup();
     setupLanguage();
+    setupBattleClock();
 }
 
 // A backup restores one schedule at a time. Never interpret a live Firebase export as local rows.
