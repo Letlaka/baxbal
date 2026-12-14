@@ -41,4 +41,4 @@ Character rankings count occupied slots. Equal counts follow first appearance in
 
 Restore accepts files up to 5 MiB. It checks the profile, version, theme, language, equipment colours, expected rows and restrictions, slot strings, role lists and cell colour keys. A profile match alone does not guarantee compatibility after a schedule change. Custom names need not occur in the roster. Validation does not verify game eligibility.
 
-After confirmation, restore writes the active progress and lists plus the shared preferences, then reloads. It attempts to roll back storage writes if they fail. Keep a prior backup. There is no importer for Firebase exports or an automated conversion between the two schedules.
+After confirmation, restore writes the active progress and lists plus the shared preferences, then reloads. If a write fails, restore rolls back earlier successful writes in reverse order. A second failure during rollback can still interrupt recovery. Keep a prior backup. There is no importer for Firebase exports or an automated conversion between the two schedules.

@@ -424,9 +424,14 @@ function setupBackup() {
                     [listsKey]: JSON.stringify(snapshot.lists),
                     guideLanguage:snapshot.language, theme:snapshot.theme
                 };
-                const previous = Object.keys(updates).map(key => [key,localStorage.getItem(key)]);
+                const previous = [];
                 try {
-                    for (const [key,value] of Object.entries(updates)) localStorage.setItem(key,value);
+                    for (const [key,value] of Object.entries(updates)) {
+                        const old = localStorage.getItem(key);
+                        localStorage.setItem(key,value);
+                        // A rejected write leaves its key unchanged. Only undo successful writes.
+                        previous.push([key,old]);
+                    }
                 } catch {
                     for (const [key,value] of previous.reverse()) {
                         if (value === null) localStorage.removeItem(key);

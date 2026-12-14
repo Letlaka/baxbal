@@ -10,3 +10,4 @@
 tests/*
 !tests/localization.cjs
 !tests/roster.cjs
+!tests/closeout.cjs

@@ -1,6 +1,6 @@
 # Guide documentation
 
-This documentation describes the application at `94ac292` on the local `feature/live-site-parity` branch, reviewed on 14 December 2026. [Draft PR #1](https://github.com/Letlaka/baxbal/pull/1) covers the earlier English localisation at `7bb0f16`. It does not contain the round-card interface or Docker service.
+This documentation describes the application at `94ac292` on the local `feature/live-site-parity` branch plus the restore fix and browser checks on `codex/regression-suite`, reviewed on 14 December 2026. [Draft PR #1](https://github.com/Letlaka/baxbal/pull/1) covers the earlier English localisation at `7bb0f16`. It does not contain the round-card interface or Docker service.
 
 | If you want to… | Read |
 |---|---|

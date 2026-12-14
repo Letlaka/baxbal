@@ -8,6 +8,8 @@ The [public guide](https://alliancebattleguide.web.app/) was observed on 14 Dece
 
 Chromium captures used 1440 × 960, 820 × 960 and 390 × 844 viewports. On desktop both guides pair Extreme and Legend. Infinite spans the row. At tablet width long names can truncate. On mobile the modes stack. The local guide places jump controls above the cards to avoid covering selections. The [automated tests](testing.md) exercise both local browser engines. The public comparison used Chromium.
 
+A read-only Chromium recheck on 14 December 2026 counted 156 character slots, 52 team controls and 18 palette choices on the public page. These counts match the local 28-round profile.
+
 The public session exposed character and uniform pickers, team previews, language and settings controls, rankings, HTML downloads and empty-profile JSON export. No admin functions or live import, reset, equipment or save operations were tested. Public observations establish interface behaviour only. They cannot confirm gameplay rules or continued live-site behaviour.
 
 ## Feature matrix

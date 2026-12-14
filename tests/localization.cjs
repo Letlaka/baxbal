@@ -160,6 +160,19 @@ async function run(engine) {
         await page.reload();
         assert.deepEqual(await snapshot(), first);
         assert.equal(first[2].length, 1);
+        // Resolve two conflicting alias colours with one explicit assignment.
+        await page.click('#color-palette [data-color="#6600CC"]');
+        await page.locator('[id="0-2-bax"] input').click();
+        await page.reload();
+        const resolved = await snapshot();
+        assert.equal(resolved[0].bax.colors['1-2-bax'], '#6600CC');
+        assert.equal(resolved[2].length, 2);
+        await setting('clear-bax-button');
+        await page.click('#confirm-btn');
+        await page.reload();
+        const cleared = await snapshot();
+        assert.equal(cleared[0].bax.colors['1-2-bax'], undefined);
+        assert.equal(cleared[0].bax.colors['2-2-bax'], '#CC99FF');
         await setting('manage-characters-button');
         assert.equal(await page.locator('#day-select option').count(), 28);
         await page.fill('#add-solador-input', 'Custom "A" <b>');

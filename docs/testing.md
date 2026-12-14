@@ -11,7 +11,7 @@ node tests/legacy.cjs
 git diff --check
 ```
 
-[Compose](../compose.yaml) runs the roster validator, Chromium and Firefox in that order, stopping at the first failure. Use Docker Compose v2 or later. The image includes the browser binaries, Node driver, page, runtime scripts, stylesheet, PNGs and two test scripts. Keep the Playwright image digest, tag and npm version aligned in [tests/Dockerfile](../tests/Dockerfile). The current version is 1.55.1.
+[Compose](../compose.yaml) runs the roster validator, Chromium and Firefox in that order, stopping at the first failure. Use Docker Compose v2 or later. The image includes the browser binaries, Node driver, page, runtime scripts, stylesheet, PNGs and three test scripts. Keep the Playwright image digest, tag and npm version aligned in [tests/Dockerfile](../tests/Dockerfile). The current version is 1.55.1.
 
 The separate legacy check needs Git, Node and the original `8b5baef` commit. It runs on the host because the test image excludes repository history. Node 24 was used for the host checks.
 
@@ -21,6 +21,8 @@ The separate legacy check needs Git, Node and the original `8b5baef` commit. It 
 node tests/roster.cjs
 docker compose run --build --rm playwright node tests/localization.cjs chromium
 docker compose run --build --rm playwright node tests/localization.cjs firefox
+docker compose run --build --rm playwright node tests/closeout.cjs chromium
+docker compose run --build --rm playwright node tests/closeout.cjs firefox
 ```
 
 To run without Docker on a Unix-like host with Node and npm, install the development tools in a temporary directory.
@@ -33,26 +35,34 @@ NODE_PATH="$tools_dir/node_modules" node tests/localization.cjs chromium
 NODE_PATH="$tools_dir/node_modules" node tests/localization.cjs firefox
 ```
 
-The browser runner accepts `CHROME` for an existing Chromium executable and `URL` for a served test copy. By default it opens the local file. Use only an isolated copy of this application as the target. The suite modifies storage and resets teams in its test context. Firefox needs a writable home for its caches.
+The localisation runner accepts `CHROME` for an existing Chromium executable and `URL` for a served test copy. By default it opens the local file. Use only an isolated copy of this application as the target. The suite modifies storage and resets teams in its test context. Firefox needs a writable home for its caches.
 
-## Results at application revision 94ac292
+## Results on codex/regression-suite
 
-Rerun on 14 December 2026. Compose validation, both Docker browser runs, both Node checks and the whitespace check passed.
+Rerun on 14 December 2026. Compose validation, both browser suites in Chromium and Firefox, both Node checks and the whitespace check passed.
 
 | Check | Coverage |
 |---|---|
 | [Legacy comparison](../tests/legacy.cjs) | Compiles the inline script and compares the original schedules and lists after two localisation passes. Checks the first 12 colour IDs against Git history. |
 | [Roster validation](../tests/roster.cjs) | Checks 52 unique battle keys, duplicates, base forms, aliases, all 13 previously missing choices, matching forms and the two expected unknown recommendations. |
 | [Browser suite](../tests/localization.cjs) | Checks 28 rounds, 156 slots, four Infinite rounds, 18 palette choices, edited and generated lists, uniform warnings, team changes, CTP persistence and profile switching. |
-| Persistence and exports | Exercises original Portuguese and English saves, conflicting aliases, malformed and partial storage, a rejected backup and a confirmed 28-round restore. Checks HTML content and both PNG signatures. |
+| Persistence and exports | Exercises original Portuguese and English saves, conflicting aliases, reassignment and shared colours after an original Extreme clear, malformed and partial storage, a rejected backup and a confirmed 28-round restore. Checks HTML content and both PNG signatures. |
 | Layout and controls | Tests widths of 390, 820 and 1440 pixels, mobile navigation height, paired or stacked cards, language switches, themes, management, search, equipment removal, reset and console errors. |
+
+### Project path and restore checks
+
+[The closeout suite](../tests/closeout.cjs) starts a temporary loopback server under `/baxbal/`. It checks loaded images and HTTP errors, the displayed round just before and at noon in Johannesburg after reload, and all 28 values of the round calculation. It exercises keyboard selection, equips Athena across Legend and Extreme, checks one ranking entry, cancels and confirms an Extreme clear, then verifies Infinite and Legend clears after reload.
+
+Both profiles export HTML with the expected row counts, two rankings and literal nickname markup. Both restore a downloaded backup, support cancellation and reject incompatible versions, changed restrictions and the other profile's file. A simulated persistent quota error on the second restore write exposed a partially saved profile. The fix rolls back successful writes only. The test compares every storage key with its pre-restore value.
+
+Chromium uses Playwright mouse dragging. Headless Firefox did not reliably deliver a mouse drop, so its test dispatches drag events with a shared DataTransfer object.
 
 Passing the roster tests means the bundled data is internally consistent with the displayed rules. It does not verify an official game patch. PNG signatures do not establish visual readability.
 
 ## Manual release checks
 
-- Check long-press, double-tap, drag-and-drop, keyboard navigation, focus and contrast on real devices.
+- Check long-press, double-tap, native Firefox drag-and-drop, full keyboard navigation, focus and contrast on real devices.
 - Inspect both profiles' exported tables, HTML rankings and long names in light and dark themes.
-- Test original-profile restore, wrong-profile files, storage quota failures and clears involving shared characters. Back up first.
-- Recheck the date indicator around local noon and verify the actual game reset independently.
+- Test ordinary saves under storage pressure, the original Legend clear and interrupted saves. Back up first.
+- Check a tab left open across noon and verify the actual game reset independently.
 - Validate a hosted project-prefix build before deployment. See [maintenance](maintenance.md).
