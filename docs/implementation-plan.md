@@ -1,8 +1,12 @@
 # Implementation plan
 
+## Product scope
+
+Show the active day’s teams and restrictions, let players choose uniforms and assign CTPs. Use ThanosVibs only to cross-check data for existing register actions. Skill rotations, damage calculators and extra planning tools are outside scope.
+
 ## Current baseline
 
-The local application baseline is `37d37e4` on `codex/official-patch-audit`. It includes the earlier parity and regression work. [PR #1](https://github.com/Letlaka/baxbal/pull/1) covered the initial English localisation at the last review. See the [register](implementation-register.md) for scope and acceptance criteria.
+The local implementation on `codex/guide-closeout` follows the [register](implementation-register.md). Earlier revisions are listed below.
 
 | Revision | Decision or delivered change |
 |---|---|
@@ -18,9 +22,9 @@ The initial assessment ran before formal LOC-01 acceptance. The user then reques
 
 ## Next work
 
-1. **Verify the game baseline.** Extend the [official audit](patches.md) beyond the December checkpoint. Compare the [snapshot](roster.md) with official notes and in-game restrictions, especially the two forms with pending attributes, the reset time and Infinite mechanics. Record unknowns separately.
-2. **Protect existing profiles.** Replace positional or name-based identifiers only with a tested migration. Exercise old backups, unknown names, changed restrictions, absent characters and conflicting colours. Keep separate 14-day and 28-round saves.
-3. **Review recommendations and equipment.** Record sources, patch, confidence and alternatives. Check CTP grades, new items and colour mappings. Preserve manual choices and separate equipment from advice.
+1. **Verify the game baseline.** Extend the [official audit](patches.md) and verify the live reset against the in-game day.
+2. **Protect existing profiles.** Keep version 1 import coverage and the version 2 stable IDs. Test label changes and reordered records before release.
+3. **Review recommendations and equipment.** Check each team against the day’s restrictions. Verify the grades and colour mappings of selectable CTPs. Preserve manual choices and separate equipment from advice.
 4. **Finish acceptance.** Review translations, real touch interaction, accessibility, exported content and storage failures. Run the [test suite](testing.md) and document any remaining issues in the register.
 5. **Prepare release only after authorisation.** Confirm rights, obtain owner approval for merges, then validate the static site under the intended Pages path. Follow the [maintenance checklist](maintenance.md).
 

@@ -19,9 +19,9 @@ Compared the English choices against the [ThanosVibs roster](https://thanosvibs.
 
 **Open identity** — Chama Solar remains provisionally displayed as Sun Fire from the draft. Neither that label nor Sunfire matched the roster. Do not merge it into Sun Bird or Sunspot. Seek a Portuguese and English in-game comparison or confirmation from the original author. Encantor and Treinadora also need bilingual confirmation. Exact matches to known shorthand in custom names are indistinguishable from legacy recommendations.
 
-Netmarble documents [Competition](https://forum.netmarble.com/futurefight_en/view/76/1856660), [Liberation and its grades](https://forum.netmarble.com/futurefight_en/view/2196/1823916) and [Insight](https://forum.netmarble.com/futurefight_en/view/2196/1789072). The [community CTP reference](https://www.thanosvibs.money/ctps) informed the original review of Rage, Liberation, Insight and Competition. The current palette adds Judgement and Ascent. Each group has Brilliant, Mighty and normal choices. The normal tooltip omits a grade prefix. The original 12 colour IDs remain the first 12 entries in the 18-choice palette. The [official audit](patches.md) confirms all three Ascent grades. Full game inventory verification remains open.
+The 48-choice palette preserves the first 18 colour IDs, including the original 12. Each of 16 groups has Brilliant, Mighty and Normal. The normal tooltip omits a grade prefix. See the [catalogue review](thanosvibs-review.md) and [official Ascent notice](patches.md).
 
-The uniform warning **Attributes pending** appears as **Dados pendentes** in Portuguese and **Datos pendientes** in Spanish. It distinguishes a confirmed uniform name with missing attributes from an unrecognised form.
+The two confirmed round 21 forms no longer display pending warnings.
 
 ## Save migration
 

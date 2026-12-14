@@ -8,7 +8,7 @@ const playwright = require('playwright');
 const types = {html:'text/html', js:'text/javascript', css:'text/css', png:'image/png'};
 const server = createServer((req, res) => {
     if (req.url === '/favicon.ico') return res.writeHead(204).end();
-    const match = /^\/baxbal\/(index\.html|(?:guide|rounds|eligibility|roster)\.js|guide\.css|\w+\.png)?$/.exec(req.url);
+    const match = /^\/baxbal\/(index\.html|(?:guide|rounds|identity|eligibility|roster)\.js|guide\.css|\w+\.png)?$/.exec(req.url);
     const file = match?.[1] || 'index.html';
     if (!match || !existsSync(file)) return res.writeHead(404).end();
     res.writeHead(200, {'Content-Type':types[file.split('.')[1]]}).end(readFileSync(file));
@@ -46,6 +46,20 @@ async function run(browser) {
     const noon = Date.parse('2025-11-27T10:00:00Z');
     await page.clock.setFixedTime(noon - 1);
     await page.goto('http://127.0.0.1:' + server.address().port + '/baxbal/');
+    const mobile = await browser.newPage({hasTouch:true,viewport:{width:390,height:844}});
+    mobile.setDefaultTimeout(10000);
+    await mobile.goto(page.url());
+    await mobile.tap('#mobile-menu-button');
+    await mobile.tap('#color-palette [data-color="#EAC7A3"]');
+    await mobile.locator('.slot input').first().tap();
+    await mobile.locator('[id="0-3-bax"] .uniform').tap();
+    await mobile.getByRole('button',{name:'Summer Lilac'}).tap();
+    await mobile.reload();
+    assert.equal(await mobile.evaluate(() => characterCtpMapping['Misty Knight']), '#EAC7A3');
+    assert.match(await mobile.locator('[id="0-3-bax"]').innerText(),/summer lilac/i);
+    assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth),390);
+    await mobile.close();
+    console.log('Touch palette and uniform picker passed');
     const round = page.locator('#current-round h2');
     assert.equal(await round.innerText(), 'ROUND 28');
     await page.clock.setFixedTime(noon);
@@ -57,6 +71,47 @@ async function run(browser) {
         assert.equal(await page.evaluate(() => currentRound()), day);
     }
     console.log('Project path and local noon cycle passed');
+
+    // Drive the actual picker and Apply handlers. Requery after each render.
+    for (const key of await page.locator('[data-plan]').evaluateAll(cards => cards.map(c => c.dataset.plan))) {
+        await page.evaluate(key => {
+            const plan = plans.get(key);
+            for (const [index, team] of [plan.alternative,plan.team].entries()) {
+                const selector = '[data-plan="' + key + '"]';
+                document.querySelector(selector+' .eye').click();
+                document.querySelectorAll('.build-header button')[1-index].click();
+                const card = document.querySelector(selector);
+                const row = tableData[plan.mode].data[card.dataset.index];
+                fields.forEach((field,i) => {
+                    const name = row[field];
+                    if (name !== englishCharacter(team[i][0]) ||
+                        checkForm(name,row[field+'Uniform'],plan.restriction) !== 'match' ||
+                        card.querySelectorAll('.slot input')[i].value !== name) throw Error(key+' '+name);
+                });
+            }
+        },key);
+    }
+    console.log('Applied all 104 teams and checked 312 selections');
+    const ctpTypes = ['Rage','Liberation','Insight','Competition','Judgement','Ascent',
+        'Authority','Conquest','Greed','Refinement','Destruction','Energy','Patience',
+        'Regeneration','Transcendence','Veteran'];
+    assert.deepEqual(await page.locator('#color-palette button').evaluateAll(bs => bs.map(b=>b.title)),
+        ctpTypes.flatMap(type=>['Brilliant ','Mighty ',''].map(prefix=>prefix+'C.T.P. of '+type)));
+    const colorsChecked = await page.evaluate(() => {
+        const buttons = [...document.querySelectorAll('#color-palette button')];
+        for (const button of buttons) {
+            button.click();
+            document.querySelector('.slot input').click();
+            if (calculateColorRanking()[0]?.[0] !== button.title) throw Error(button.title);
+        }
+        return new Set(buttons.map(b => b.dataset.color)).size;
+    });
+    assert.equal(colorsChecked,48);
+    await page.reload();
+    assert.equal(await page.evaluate(() => characterCtpMapping['Misty Knight']), '#EAC7A3');
+    await page.locator('.slot input').first().dblclick();
+    await page.reload();
+    console.log('48 unique grade colours assigned and ranked');
 
     const athena = page.locator('[id="1-3-bal"] input');
     assert.equal(await athena.inputValue(), 'Athena');
@@ -117,9 +172,22 @@ async function run(browser) {
         assert.ok((await report.locator('h1').textContent()).endsWith(nickname));
         const backup = JSON.parse(await download('backup'));
         backups.push(backup);
-        await reject({...backup, version:2});
+        const legacy = await page.evaluate(() => ({
+            version:1, profile:progressKey, tableData, equipment, lists:customLists,
+            nickname:'Old save', theme:localStorage.theme, language
+        }));
+        await upload(legacy);
+        await Promise.all([page.waitForNavigation(), page.click('#confirm-btn')]);
+        assert.equal(await page.inputValue('#nickname-input'), 'Old save');
+        assert.equal(await page.evaluate(() => JSON.parse(localStorage[progressKey]).version),2);
+        backup.battles = Object.fromEntries(Object.entries(backup.battles).reverse());
+        const invalid = structuredClone(backup);
+        invalid.battles['bax-1'].slots[0].character = {id:'missing'};
+        await reject(invalid);
+        assert.equal(backup.version,2);
+        await reject({...backup, version:3});
         const changed = structuredClone(backup);
-        changed.tableData.bax.data[0]['Restrição'] = 'changed';
+        changed.battles['bax-1'].restriction = 'changed';
         await reject(changed);
         if (rows === 28) await reject(backups[0]);
         await page.fill('#nickname-input', 'edited');

@@ -149,6 +149,7 @@
     <link rel="stylesheet" href="guide.css">
     <script src="rounds.js"></script>
     <script src="roster.js"></script>
+    <script src="identity.js"></script>
     <script src="eligibility.js"></script>
     <script defer src="guide.js"></script>
 </head>
@@ -353,11 +354,7 @@
 
         const saveProgress = () => {
             try {
-                const saveData = {
-                    tableData,
-                    equipment: original ? undefined : equipment,
-                    nickname: document.getElementById('nickname-input').value
-                };
+                const saveData = encodeProgress(tableData, equipment, document.getElementById('nickname-input').value);
                 localStorage.setItem(progressKey, JSON.stringify(saveData));
             } catch (e) {
                 console.error("Error saving progress:", e);
@@ -368,7 +365,7 @@
             try {
                 const stored = localStorage.getItem(progressKey);
                 if (stored) {
-                    const parsed = JSON.parse(stored);
+                    const parsed = decodeProgress(JSON.parse(stored));
                     if (!original && parsed.equipment) {
                         for (const [name, color] of Object.entries(parsed.equipment)) {
                             if (typeof color === 'string' && Object.hasOwn(colorNames, color)) equipment[name] = color;
@@ -494,6 +491,36 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             '#00E5FF': 'Brilliant C.T.P. of Ascent',
             '#00B3CC': 'Mighty C.T.P. of Ascent',
             '#008099': 'C.T.P. of Ascent',
+            '#9F1239': 'Brilliant C.T.P. of Authority',
+            '#E11D48': 'Mighty C.T.P. of Authority',
+            '#FDA4AF': 'C.T.P. of Authority',
+            '#9A3412': 'Brilliant C.T.P. of Conquest',
+            '#F97316': 'Mighty C.T.P. of Conquest',
+            '#FED7AA': 'C.T.P. of Conquest',
+            '#166534': 'Brilliant C.T.P. of Greed',
+            '#22C55E': 'Mighty C.T.P. of Greed',
+            '#BBF7D0': 'C.T.P. of Greed',
+            '#475569': 'Brilliant C.T.P. of Refinement',
+            '#94A3B8': 'Mighty C.T.P. of Refinement',
+            '#E2E8F0': 'C.T.P. of Refinement',
+            '#B91C1C': 'Brilliant C.T.P. of Destruction',
+            '#FF4444': 'Mighty C.T.P. of Destruction',
+            '#FECACA': 'C.T.P. of Destruction',
+            '#854D0E': 'Brilliant C.T.P. of Energy',
+            '#EAB308': 'Mighty C.T.P. of Energy',
+            '#FDE68A': 'C.T.P. of Energy',
+            '#3F6212': 'Brilliant C.T.P. of Patience',
+            '#84CC16': 'Mighty C.T.P. of Patience',
+            '#D9F99D': 'C.T.P. of Patience',
+            '#065F46': 'Brilliant C.T.P. of Regeneration',
+            '#10B981': 'Mighty C.T.P. of Regeneration',
+            '#A7F3D0': 'C.T.P. of Regeneration',
+            '#3730A3': 'Brilliant C.T.P. of Transcendence',
+            '#818CF8': 'Mighty C.T.P. of Transcendence',
+            '#C7D2FE': 'C.T.P. of Transcendence',
+            '#78350F': 'Brilliant C.T.P. of Veteran',
+            '#B77945': 'Mighty C.T.P. of Veteran',
+            '#EAC7A3': 'C.T.P. of Veteran',
         };
 
         // Load saved lists or defaults
@@ -502,7 +529,8 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             try {
                 const storedLists = localStorage.getItem(listsKey);
                 if (storedLists) {
-                    const saved = JSON.parse(storedLists);
+                    const stored = JSON.parse(storedLists);
+                    const saved = stored.version === 2 ? mapLists(stored.lists, characterLabel) : stored;
                     customLists = structuredClone(listDefaults);
                     for (const [key, day] of Object.entries(customLists)) {
                         for (const role of ['solador', 'suporte']) {
@@ -523,7 +551,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
 
         const saveCustomLists = () => {
             try {
-                localStorage.setItem(listsKey, JSON.stringify(customLists));
+                localStorage.setItem(listsKey, JSON.stringify({version:2,lists:mapLists(customLists, characterRef)}));
             } catch (e) {
                 console.error('Error saving to localStorage:', e);
             }

@@ -8,7 +8,8 @@
 |---|---|
 | [index.html](../index.html) | Markup, inline styles, original CSVs and lists, legacy aliases, persistence, picker events, equipment, rankings and PNG rendering |
 | [rounds.js](../rounds.js) | Ordered reference battles, restrictions and two suggested teams per battle |
-| [roster.js](../roster.js) | Battle choices, uniform attributes, aliases and confirmed names awaiting attributes |
+| [roster.js](../roster.js) | Battle choices, form attributes and uniform aliases |
+| [identity.js](../identity.js) | Permanent character and form identifiers, save conversion and battle keys |
 | [eligibility.js](../eligibility.js) | Form lookup, restriction comparison, warning text and migration of former generated lists |
 | [guide.js](../guide.js) | Profile selection, round cards, palette, team and uniform menus, translations, JSON backups and HTML reports |
 
@@ -16,7 +17,7 @@ These are classic scripts sharing page scope. The data and eligibility scripts l
 
 ## Uniform evidence
 
-For restricted battles, `checkForm` compares each required tag with the selected form’s attributes. Missing attributes return `unknown`. When the character and uniform appear in `confirmedUniformNames`, `formNotice` displays **Attributes pending**. Other unknown combinations show **Unverified**. Unrestricted battles skip this check.
+For restricted battles, `checkForm` compares every required tag with the selected form. Missing attributes return `unknown` and display **Unverified**. Unrestricted battles skip this check.
 
 The [patch register](patches.md) records the evidence behind these labels. The browser reads the bundled JavaScript. No forum request or save migration is required.
 
@@ -26,7 +27,7 @@ A reference record has `day`, `mode`, `restriction`, `team` and `alternative`. E
 
 Modes are `bax` (Extreme), `bal` (Legend) and `abi` (Infinite). Daily lists use keys such as `abi-3` with `solador` for the first slot and `suporte` for the other two. In the original guide these represent damage and support roles. In the reference guide the first slot is the leader.
 
-Each mode in `tableData` has a `data` array and a `colors` map. Rows retain `Dia`, `Restrição`, `Solador`, `Suporte 1` and `Suporte 2`. Reference rows add a `Uniform` suffix to each slot key for its uniform. Colour keys such as `0-2-abi` use a zero-based row within the mode, a column from 2 to 4 and the mode. That example means the first Infinite slot on round 3. Reordering rows or renaming characters can invalidate saved associations. Test a migration before either change.
+In memory, `tableData` retains the original fields and positional colour keys. [identity.js](../identity.js) converts them at the storage boundary. Version 2 uses mode and day (for example `abi-3`) and stores colour on each slot. Known characters and uniforms use tagged IDs. Unlisted names stay literal, including a custom name such as `c38`. List entries and equipment use the same character references. IDs were seeded from the community snapshot and frozen locally. Never renumber them when changing labels or sorting rows.
 
 ## Browser storage
 
@@ -43,8 +44,8 @@ The 28-round uniform ranking counts occupied slots by character and uniform, exc
 
 ## Backup compatibility
 
-[guide.js](../guide.js) exports `guide-14.json` or `guide-28.json`. Version 1 contains `version`, `profile` (the progress key), `tableData`, `equipment`, `lists`, `nickname`, `theme` and `language`. The profile identifier differs from the browser preference value.
+The guide exports `guide-14.json` or `guide-28.json`. Version 2 contains profile, battles, equipment, lists, nickname, theme and language. Local storage key names remain unchanged for discovery. Version 1 progress and lists load through the old layout and convert on save. A confirmed version 1 backup restore writes version 2 immediately. Older builds cannot read version 2. Retain a version 1 backup before upgrading.
 
-Restore accepts files up to 5 MiB. It checks the profile, version, theme, language, equipment colours, expected rows and restrictions, slot strings, role lists and cell colour keys. A profile match alone does not guarantee compatibility after a schedule change. Custom names need not occur in the roster. Validation does not verify game eligibility.
+Restore accepts files up to 5 MiB. It checks profile, version, theme, language, equipment, battles, restrictions, slot data, lists and colours. Unknown catalogue references are rejected. The original version 1 row order must still match when importing an old backup.
 
 After confirmation, restore writes the active progress and lists plus the shared preferences, then reloads. If a write fails, restore rolls back earlier successful writes in reverse order. A second failure during rollback can still interrupt recovery. Keep a prior backup. There is no importer for Firebase exports or an automated conversion between the two schedules.

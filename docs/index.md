@@ -1,6 +1,6 @@
 # Guide documentation
 
-This guide covers application revision `37d37e4` on `codex/official-patch-audit`, reviewed on 15 December 2026. It includes both schedules, backup rollback and the first official patch audit. Start with the player guide for everyday use or the implementation register for outstanding work.
+The local guide on `codex/guide-closeout` includes both profiles, version 2 saves, uniform ranking, confirmed round 21 forms and 48 CTP choices. Start with the player guide for everyday use or the implementation register for remaining work.
 
 | If you want to… | Read |
 |---|---|

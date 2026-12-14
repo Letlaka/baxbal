@@ -20,7 +20,7 @@ Both profiles use round cards. A fresh browser starts on the 28-round guide. If 
 
 ## Uniforms in the 28-round guide
 
-Open the mask to see the newest listed uniform first and **No uniform** last. New teams, resets, character changes and **Apply** use the newest listed uniform that has no known conflict with the battle. Check **Attributes pending** choices in game.
+Open the mask to see the newest listed uniform first and **No uniform** last. New teams, resets, character changes and **Apply** skip uniforms that conflict with the battle restrictions.
 
 Existing saves keep your choices. To update every round at once, choose **Settings → Equip latest uniforms** and confirm. This replaces manual uniform choices, including **No uniform**, while preserving characters and CTPs. You can still change individual slots afterwards.
 
@@ -37,11 +37,11 @@ English is the default. Portuguese and Spanish cover many interface labels. Some
 | **Settings → Export HTML** | Downloads a self-contained, read-only report with all rankings for the active profile. |
 | **Settings → Export profile backup** | Downloads restorable JSON for the active profile. Export each profile separately. |
 
-Back up before clearing browser storage, moving the guide or changing browsers. To restore, switch to the matching schedule, choose **Settings → Restore profile backup**, select the JSON and confirm replacement. Restoring also changes the shared theme and language. Live-site JSON, PNG and HTML files cannot be imported. See [backup compatibility](docs/architecture.md#backup-compatibility).
+Export a backup of each profile before moving the guide or changing browsers. To restore, switch to the matching schedule, choose **Settings → Restore profile backup**, select the JSON and confirm. This also restores shared theme and language. The guide reads version 1 and 2 backups and writes version 2. Keep your old backups if you need to return to an earlier build. See [backup compatibility](docs/architecture.md#backup-compatibility).
 
 ## Data and project status
 
-The 28-round schedule and recommendations reflect the [public guide](https://alliancebattleguide.web.app/) observed on 14 December 2026. [Roster checks](docs/roster.md) cover 119 characters and 329 uniforms. The snapshot does not establish the latest game patch, server reset, competitive performance or full eligibility. The [official patch register](docs/patches.md) confirms the names of Black Bolt’s *War of Kings* and Karnak’s *Deadly Hands*. In Legend round 21, **Attributes pending** means the guide cannot yet confirm whether those uniforms meet the Inhuman restriction.
+The 28-round schedule and teams reflect the [public guide](https://alliancebattleguide.web.app/) observed on 14 December 2026. [Roster checks](docs/roster.md) cover 119 characters and 331 named uniforms. The palette has 16 CTP types. Each group runs from Brilliant (largest) through Mighty to Normal (smallest). Scroll for additional types. The guide checks displayed restrictions. In-game scores and server reset time remain unverified.
 
 See the [documentation index](docs/index.md) for implementation status, data sources and maintenance. Run `docker compose run --build --rm playwright` for roster and browser tests. The [legacy check](docs/testing.md) runs separately.
 

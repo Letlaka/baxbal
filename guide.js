@@ -3,7 +3,6 @@ const language = localStorage.getItem('guideLanguage') || 'en';
 const translations = {
     'Export HTML': ['Exportar HTML','Exportar HTML'],
     'MFF Artifacts Catalogue ↗': ['Catálogo de artefatos ↗','Catálogo de artefactos ↗'],
-    'Attributes pending': ['Dados pendentes','Datos pendientes'],
     'Unverified': ['Não verificado','Sin verificar'],
     'Uniform required': ['Traje necessário','Requiere uniforme'],
     'Outside restriction': ['Fora da restrição','Fuera de la restricción'],
@@ -142,10 +141,10 @@ function seedSchedule() {
         for (const [alias] of [...team, ...alternative]) roster.add(englishCharacter(alias));
     }
     for (const [name, forms] of Object.entries(uniformFacts)) {
-        // The snapshot stores named forms oldest first. December additions precede it.
+        // The snapshot stores named forms oldest first.
         const labels = new Map(Object.entries(uniformAliases[name] || {}).map(([label,key]) => [key,label]));
         const ordered = Object.keys(forms).filter(Boolean).reverse().map(key => labels.get(key) || key);
-        costumes.set(name, new Set([...(confirmedUniformNames[name] || []), ...ordered]));
+        costumes.set(name, new Set(ordered));
     }
     for (const mode of profiles) tableData[mode] = {data: [], colors: {}};
     for (const plan of referenceRounds) {
@@ -359,7 +358,10 @@ function setupGuide() {
         const name = entries[i][1].split(' of ')[1];
         const group = document.createElement('div');
         group.className = 'ctp-group';
-        group.innerHTML = `<h3>${name}</h3><img src="ctp_${name.toLowerCase()}.png" alt="">`;
+        const icon = ['Energy','Destruction','Patience','Regeneration','Transcendence','Veteran'].includes(name)
+            ? `<span class="ctp-symbol" aria-hidden="true" style="color:${entries[i+1][0]}">${name.slice(0,2)}</span>`
+            : `<img src="ctp_${name.toLowerCase()}.png" alt="">`;
+        group.innerHTML = `<h3>${name}</h3>${icon}`;
         for (const [color,title] of entries.slice(i,i+3)) {
             const button = document.createElement('button');
             button.className = 'color-box';
@@ -409,7 +411,7 @@ function setupGuide() {
 function validateBackup(snapshot) {
     const valid = condition => { if (!condition) throw Error('Invalid backup'); };
     const record = value => value && typeof value === 'object' && !Array.isArray(value);
-    valid(snapshot?.version === 1 && snapshot.profile === progressKey);
+    valid([1,2].includes(snapshot?.version) && snapshot.profile === progressKey);
     valid(record(snapshot.equipment) && Object.values(snapshot.equipment).every(color =>
         typeof color === 'string' && Object.hasOwn(colorNames,color)));
     valid(typeof snapshot.nickname === 'string' && record(snapshot.lists) && record(snapshot.tableData));
@@ -438,8 +440,8 @@ function validateBackup(snapshot) {
 
 function setupBackup() {
     byId('backup').onclick = () => {
-        const snapshot = {version:1, profile:progressKey, tableData, equipment, lists:customLists,
-            nickname:byId('nickname-input').value, theme:localStorage.theme, language};
+        const snapshot = {...encodeProgress(tableData, equipment, byId('nickname-input').value),
+            profile:progressKey, lists:mapLists(customLists,characterRef), theme:localStorage.theme, language};
         const link = document.createElement('a');
         link.href = URL.createObjectURL(new Blob([JSON.stringify(snapshot)],{type:'application/json'}));
         link.download = original ? 'guide-14.json' : 'guide-28.json';
@@ -454,12 +456,13 @@ function setupBackup() {
         picker.value = '';
         try {
             if (file.size > 5 * 1024 * 1024) throw Error('Too large');
-            const snapshot = JSON.parse(await file.text());
+            const snapshot = decodeProgress(JSON.parse(await file.text()));
+            if (snapshot.version === 2) snapshot.lists = mapLists(snapshot.lists,characterLabel);
             validateBackup(snapshot);
             showConfirmModal('Replace this profile with the selected backup?', () => {
                 const updates = {
-                    [progressKey]: JSON.stringify({tableData:snapshot.tableData, equipment:snapshot.equipment, nickname:snapshot.nickname}),
-                    [listsKey]: JSON.stringify(snapshot.lists),
+                    [progressKey]: JSON.stringify(encodeProgress(snapshot.tableData,snapshot.equipment,snapshot.nickname)),
+                    [listsKey]: JSON.stringify({version:2,lists:mapLists(snapshot.lists,characterRef)}),
                     guideLanguage:snapshot.language, theme:snapshot.theme
                 };
                 const previous = [];

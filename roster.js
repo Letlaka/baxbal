@@ -56,12 +56,8 @@ const battleChoices = {
 
 // https://thanosvibs.money/api/characters · 2026-12-14 · community data, patch unverified.
 // Empty key = base. Each form has its own type, species, gender and alignment.
-// Netmarble 2196/1898569 confirms names only. See docs/patches.md.
-const confirmedUniformNames = {
-    'Black Bolt': ['War of Kings'],
-    'Karnak': ['Deadly Hands']
-};
-
+// December names from Netmarble 2196/1898569. Type and species confirmed by owner.
+// Uniform forms are ordered oldest to newest.
 const uniformFacts = {
     "Abomination": {"": "Combat | Human | Male | Villain", "Infected Bioweapon": "Combat | Human | Male | Villain"},
     "Agent Venom": {"": "Combat | Human | Male | Hero", "Agent Anti-Venom": "Combat | Human | Male | Hero", "Classic": "Combat | Human | Male | Hero", "Guardians of the Galaxy": "Combat | Human | Male | Hero"},
@@ -75,7 +71,7 @@ const uniformFacts = {
     "Baron Zemo": {"": "Speed | Human | Male | Villain", "Marvel Studios' The Falcon and the Winter Soldier": "Speed | Human | Male | Villain"},
     "Beta Ray Bill": {"": "Universal | Alien | Male | Hero", "Beta Ray Bill": "Universal | Alien | Male | Hero"},
     "Bishop": {"": "Blast | Mutant | Male | Hero", "Marvel Animation's X-Men '97": "Blast | Mutant | Male | Hero"},
-    "Black Bolt": {"": "Universal | Inhuman | Male | Hero", "All-New, All-Different": "Universal | Inhuman | Male | Hero", "Inhumans: Attilan Rising": "Universal | Inhuman | Male | Hero", "Marvels X": "Universal | Inhuman | Male | Hero", "Fallen Soul": "Universal | Inhuman | Male | Villain"},
+    "Black Bolt": {"": "Universal | Inhuman | Male | Hero", "All-New, All-Different": "Universal | Inhuman | Male | Hero", "Inhumans: Attilan Rising": "Universal | Inhuman | Male | Hero", "Marvels X": "Universal | Inhuman | Male | Hero", "Fallen Soul": "Universal | Inhuman | Male | Villain", "War of Kings": "Universal | Inhuman | Male | Hero"},
     "Black Cat": {"": "Speed | Human | Female | Villain", "Claws": "Speed | Human | Female | Villain", "All-New, All-Different": "Speed | Human | Female | Villain", "Winter Criminal": "Speed | Human | Female | Villain", "Queen in Black": "Universal | Human | Female | Hero"},
     "Black Widow": {"": "Speed | Human | Female | Hero", "Avengers: Age of Ultron": "Speed | Human | Female | Hero", "Secret Wars: 2099": "Speed | Human | Female | Hero", "Marvel Studios' Captain America: Civil War": "Speed | Human | Female | Hero", "Marvel Studios' Avengers: Infinity War": "Speed | Human | Female | Hero", "Marvel Studios' Avengers: Endgame": "Speed | Human | Female | Hero", "Team Suit": "Speed | Human | Female | Hero", "Avengers 3099": "Speed | Human | Female | Hero", "Marvel Studios' Black Widow": "Speed | Human | Female | Hero", "Marvel Studios' Black Widow (Snow Suit)": "Speed | Human | Female | Hero", "Golden Gate Vigilante": "Speed | Human | Female | Hero", "Venomous": "Speed | Human | Female | Hero"},
     "Bullseye": {"": "Combat | Human | Male | Villain", "Secret Wars: 1872": "Combat | Human | Male | Villain", "Dark Avengers": "Speed | Human | Male | Villain", "Wastelanders": "Speed | Human | Male | Villain"},
@@ -114,7 +110,7 @@ const uniformFacts = {
     "Ironheart": {"": "Blast | Human | Female | Hero", "Black Panther: Wakanda Forever": "Blast | Human | Female | Hero", "Marvel Television's Ironheart": "Blast | Human | Female | Hero"},
     "Jean Grey": {"": "Blast | Mutant | Female | Hero", "X-Men Red": "Blast | Mutant | Female | Hero", "Marvel Girl": "Universal | Mutant | Female | Hero", "Dark Phoenix": "Universal | Mutant | Female | Villain", "Summer Flare Phoenix": "Universal | Mutant | Female | Hero"},
     "Kahhori": {"": "Blast | Human | Female | Hero"},
-    "Karnak": {"": "Speed | Inhuman | Male | Hero", "All-New, All-Different": "Speed | Inhuman | Male | Hero"},
+    "Karnak": {"": "Speed | Inhuman | Male | Hero", "All-New, All-Different": "Speed | Inhuman | Male | Hero", "Deadly Hands": "Speed | Inhuman | Male | Hero"},
     "Kid Omega": {"": "Blast | Mutant | Male | Hero", "Uncanny X-Men": "Blast | Mutant | Male | Hero"},
     "Kingpin": {"": "Combat | Human | Male | Villain", "Secret Wars: Armor Wars": "Blast | Human | Male | Villain", "Winter Criminal": "Combat | Human | Male | Villain", "Marvel Television's Daredevil: Born Again": "Combat | Human | Male | Villain"},
     "Knull": {"": "Universal | Alien | Male | Villain", "Ancient History": "Universal | Alien | Male | Villain"},

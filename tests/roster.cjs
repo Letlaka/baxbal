@@ -2,10 +2,19 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 
-const source = ['rounds.js', 'roster.js', 'eligibility.js'].map(file => readFileSync(file, 'utf8')).join('\n');
-const {referenceRounds, battleChoices, uniformFacts, uniformAliases, checkForm} =
-    runInNewContext(source + '\n({referenceRounds, battleChoices, uniformFacts, uniformAliases, checkForm})');
+const source = ['rounds.js', 'roster.js', 'identity.js', 'eligibility.js'].map(file => readFileSync(file, 'utf8')).join('\n');
+const {identities, referenceRounds, battleChoices, uniformFacts, uniformAliases, checkForm} =
+    runInNewContext(source + '\n({identities, referenceRounds, battleChoices, uniformFacts, uniformAliases, checkForm})');
 
+const entries = Object.values(identities);
+assert.deepEqual(new Set(entries.map(x=>x.name)),new Set(Object.keys(uniformFacts)));
+assert.equal(entries.length,119);
+const ids = entries.flatMap(x=>Object.keys(x.uniforms));
+assert.equal(ids.length,331);
+assert.equal(new Set(ids).size,ids.length);
+for (const {name,uniforms} of entries) {
+    assert.deepEqual(Object.values(uniforms),Object.keys(uniformFacts[name]).filter(Boolean));
+}
 const keys = referenceRounds.map(({mode, day}) => mode + '-' + day);
 assert.equal(new Set(keys).size, 52);
 assert.deepEqual(new Set(keys), new Set(Object.keys(battleChoices)));
@@ -25,6 +34,11 @@ for (const [index, plan] of referenceRounds.entries()) {
         assert.ok(forms.some(uniform => checkForm(name, uniform, plan.restriction) === 'match'),
             keys[index] + ' has no matching form for ' + name);
     }
+    for (const team of [plan.team,plan.alternative]) {
+        assert.equal(team.length,3);
+        assert.equal(new Set(team.map(slot=>slot[0])).size,3);
+        for (const [name] of team) assert.ok(options.includes(name));
+    }
     for (const [name, uniform] of [...plan.team, ...plan.alternative]) {
         assert.ok(Object.hasOwn(uniformFacts, name));
         const status = checkForm(name, uniform, plan.restriction);
@@ -32,16 +46,9 @@ for (const [index, plan] of referenceRounds.entries()) {
         if (status === 'unknown') unverified.add(name + ' / ' + uniform);
     }
 }
-const confirmed = runInNewContext(source + '\nconfirmedUniformNames');
-const legend = referenceRounds.find(plan => plan.mode === 'bal' && plan.day === 21);
-const pending = new Set();
-for (const [name, forms] of Object.entries(confirmed)) {
-    for (const form of forms) {
-        assert.ok(legend.team.some(([n,u]) => n === name && u === form));
-        pending.add(name + ' / ' + form);
-    }
-}
-assert.deepEqual(unverified, pending);
+assert.equal(unverified.size, 0);
+assert.equal(checkForm('Black Bolt','War of Kings','Universal | Inhuman'), 'match');
+assert.equal(checkForm('Karnak','Deadly Hands','Speed | Inhuman'), 'match');
 assert.equal(checkForm('Black Cat', 'Queen in Black', 'Speed | Villain'), 'mismatch');
 assert.equal(checkForm('Black Cat', 'Queen in Black', 'Universal | Hero'), 'match');
 assert.equal(checkForm('Black Cat', 'Unknown suit', 'Speed | Villain'), 'unknown');
@@ -58,4 +65,31 @@ const missingBefore = {
 for (const [name, uniforms] of Object.entries(missingBefore)) {
     for (const uniform of uniforms) assert.ok(Object.hasOwn(uniformFacts[name], uniform));
 }
-console.log('All 52 battle lists checked. Confirmed names with pending attributes:', [...unverified].join(', '));
+console.log('All 52 battle lists and 104 proposed teams checked');
+
+// Exercise a frozen pre-ID save with a custom name, multiple modes and an alias.
+runInNewContext(source + `
+const profiles = ['bax','bal'];
+const fields = ['Solador','Suporte 1','Suporte 2'];
+const original = false;
+const row = Dia => ({Dia,'Restrição':'No Restriction',Solador:'Thor', SoladorUniform:'Love and Thunder',
+    'Suporte 1':'c38','Suporte 1Uniform':'','Suporte 2':'Luna Snow','Suporte 2Uniform':'Mirae 2099'});
+const legacy = {bax:{data:[row('1'),row('2')],colors:{'0-2-bax':'#6600CC'}},bal:{data:[row('1')],colors:{}}};
+legacy.bax.data[1].Solador = 'Custom';
+legacy.bax.data[1].SoladorUniform = '';
+const gear = {Thor:'#6600CC','c38':'#EAC7A3'};
+const saved = JSON.parse(JSON.stringify(encodeProgress(legacy,gear,'Test')));
+const lists = mapLists({'bax-1':{solador:['Thor','c38'],suporte:['Custom']}},characterRef);
+const tableData = {bax:{data:[row('2'),row('1')]},bal:legacy.bal};
+identities[characterIds.get('Thor')].name = 'Renamed Thor';
+const decoded = decodeProgress(saved);
+assert.equal(decoded.tableData.bax.data[0].Solador,'Custom');
+assert.equal(decoded.tableData.bax.data[1].Solador,'Renamed Thor');
+assert.equal(decoded.tableData.bax.data[1]['Suporte 1'],'c38');
+assert.equal(decoded.tableData.bax.colors['1-2-bax'],'#6600CC');
+assert.equal(decoded.equipment['Renamed Thor'],'#6600CC');
+assert.equal(decoded.equipment.c38,'#EAC7A3');
+assert.equal(decoded.tableData.bal.data[0].SoladorUniform,"Marvel Studios' Thor: Love and Thunder");
+assert.deepEqual(mapLists(lists,characterLabel)['bax-1'].solador,['Renamed Thor','c38']);
+`, {assert});
+console.log('ID migration preserved custom labels, equipment and slots after reorder and rename');

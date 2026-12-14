@@ -22,9 +22,9 @@ async function run(engine) {
         };
         assert.equal(await page.locator('.round').count(), 28);
         assert.equal(await page.locator('.slot').count(), 156);
-        assert.equal(await page.locator('#color-palette button').count(), 18);
+        assert.equal(await page.locator('#color-palette button').count(), 48);
         const legend21 = page.locator('[data-plan="bal-21"]');
-        assert.deepEqual(await legend21.locator('.slot .notice').allTextContents(), ['Attributes pending', 'Attributes pending']);
+        assert.deepEqual(await legend21.locator('.slot .notice').allTextContents(), []);
         assert.deepEqual((await legend21.locator('.slot small').allTextContents()).slice(0,2),
             ['War of Kings', 'Deadly Hands']);
         assert.deepEqual(await page.locator('#color-palette button[title$="of Ascent"]').evaluateAll(
