@@ -5,7 +5,7 @@ Show the active day’s teams and restrictions, let players choose uniforms and 
 Application baseline reviewed on 15 December 2026 on `codex/guide-closeout`. Branches identify where the relevant work was introduced. PR references reflect the 14 December review, when [draft #1](https://github.com/Letlaka/baxbal/pull/1) was the only open PR observed. A dash means no PR identified. See the [plan](implementation-plan.md) for revision history.
 
 | ID and scope | Status | Development branch | PR | Dependencies | Acceptance criteria | Validation results | What closes the action |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | LOC-01 English interface and saves | Completed | `feature/english-localization`, `codex/guide-closeout` | [1](https://github.com/Letlaka/baxbal/pull/1) (initial work) | Historical names and storage | English terminology, preserved selections and colours | [Approved labels](localization-review.md) and [browser checks](testing.md#english-interface-review) for both profiles | Closed for English. Sun Fire retained as a legacy label. |
 | AUD-01 public comparison | Completed | `chore/live-site-assessment`, updated on `feature/live-site-parity` | — | LOC-01 baseline | Evidence, priorities and unresolved differences | [Comparison](live-site-assessment.md) covers three widths and public controls | Owner confirmed the public comparison. Live writes and restricted features excluded from scope. |
 | DATA-01 source assessment | Completed | `codex/guide-closeout` | — | AUD-01, official patch evidence | Dated patch and inventory of changes | [Ten notices reviewed](patches.md), 450 local forms reconciled, source links in the footer | Closed for the daily guide snapshot. New updates follow MAINT-01. Rights remain under DEP-01. |
@@ -18,7 +18,6 @@ Application baseline reviewed on 15 December 2026 on `codex/guide-closeout`. Bra
 | QA-01 regression suite | In Progress | `codex/regression-suite`, `codex/official-patch-audit` | — | Implemented features | Browser, data, accessibility and security checks | [Current test evidence](testing.md) passed | Finish [manual checks](testing.md#manual-release-checks), review security and run checks in CI |
 | DEP-01 Pages | Blocked | Planned `chore/github-pages` | — | QA-01, permissions and approval | Published site verified under the project prefix | File and local HTTP /baxbal/ checks passed | Confirm rights, approve release, configure Pages and verify the published URL |
 | MAINT-01 repeatable patch review | In Progress | `feature/live-site-parity`, `codex/official-patch-audit` | — | Reliable sources and release approval | Demonstrated patch review, checks and release | [First audit](patches.md) and local validation | Complete an approved release and document rollback |
-
 
 ## Closeout evidence
 

@@ -5,7 +5,7 @@
 [The page](../index.html) runs directly from disk or a static host. Tailwind and html2canvas 1.4.1 load from CDNs. [guide.css](../guide.css) and the root PNGs supply the responsive layout and icons. There is no production build, database, Firebase connection or account.
 
 | File | Responsibility |
-|---|---|
+| --- | --- |
 | [index.html](../index.html) | Markup, inline styles, original CSVs and lists, legacy aliases, persistence, picker events, equipment, rankings and PNG rendering |
 | [rounds.js](../rounds.js) | Ordered reference battles, restrictions and two suggested teams per battle |
 | [roster.js](../roster.js) | Battle choices, form attributes and uniform aliases |
@@ -32,7 +32,7 @@ In memory, `tableData` retains the original fields and positional colour keys. [
 ## Browser storage
 
 | Key | Contents |
-|---|---|
+| --- | --- |
 | `guideProfile` | Explicit selection of `original` or `reference`. Without a preference, existing original progress or lists select the original guide. |
 | `theme`, `guideLanguage` | Shared dark or light theme and interface language (`en`, `pt`, `es`) |
 | `progressData`, `customLists` | Original progress, nickname, cell colours and editable daily lists |

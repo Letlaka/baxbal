@@ -19,7 +19,7 @@ The public observations remain dated 14 December. Later local changes include ve
 P1 covers planning data, P2 covers interface and interaction, and P3 covers secondary tools. “Keep” records intentional local features.
 
 | Feature | Local fork | Public guide | Implementation difference | Priority | Dependencies | Next action |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | Schedule | 24 Extreme, 24 Legend, 4 Infinite | Same counts observed | Local guide can also switch to the original 14-day profile | P1 | Verified rotation | Validate game schedule before revising it |
 | Infinite | Full-width rounds 3, 10, 17, 24 | Same placement | Local uses a dedicated abi mode. Live renders special Extreme rows. | P1 | Game mechanics | Verify daily eligibility |
 | Restrictions and time | Icons, round marker, weekly reset hints | Icons, current-round jump, double-entry note | Local uses 15:00 UTC with a local countdown | P1 | [Timing source](architecture.md#schedules-and-identity) | [Round 19 confirmed](testing.md#round-19-check) |

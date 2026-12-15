@@ -54,7 +54,7 @@ The localisation runner accepts `CHROME` for an existing Chromium executable and
 Verified on 15 December 2026 on `codex/guide-closeout`. Compose validation, both browser suites in Chromium and Firefox, both Node checks and the whitespace check passed.
 
 | Check | Coverage |
-|---|---|
+| --- | --- |
 | [Legacy comparison](../tests/legacy.cjs) | Compiles the inline script and compares the original schedules and lists after two localisation passes. Checks the first 12 colour IDs against Git history. |
 | [Roster validation](../tests/roster.cjs) | Checks 52 unique battle keys, duplicates, base forms, aliases, all 13 previously missing choices, matching forms and all 119 character and 331 uniform IDs. |
 | [Browser suite](../tests/localization.cjs) | Checks 28 rounds, 156 slots, four Infinite rounds, 48 palette choices, edited and generated lists, uniform warnings, team changes, CTP persistence and profile switching. |

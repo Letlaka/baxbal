@@ -9,7 +9,7 @@ English is the default. The language selector changes many labels and weekdays i
 Compared the English choices against the [ThanosVibs roster](https://thanosvibs.money/characters) and its public [character records](https://thanosvibs.money/api/characters). The [uniform records](https://thanosvibs.money/api/uniforms) are also reachable. These are community sources. Matching a label cannot prove which character the Portuguese author meant.
 
 | Original forms | English roster match |
-|---|---|
+| --- | --- |
 | Wanda, Mercenário, Treinadora, Encantor | Scarlet Witch, Bullseye, Taskmaster, Enchantress |
 | Mistica, Mistíca, Mística | Mystique |
 | Doc Oc, Morgana, Proxima, Mbaku | Doctor Octopus, Morgan le Fay, Proxima Midnight, M'Baku |
@@ -22,7 +22,7 @@ Compared the English choices against the [ThanosVibs roster](https://thanosvibs.
 On 15 December 2026 the owner accepted the following English labels. Of the 78 distinct names in the original profile’s default lists, 77 matched the English community snapshot directly.
 
 | Legacy name | English display | Evidence and decision |
-|---|---|---|
+| --- | --- | --- |
 | Encantor | Enchantress | [Netmarble](https://forum.netmarble.com/futurefight_en/view/2196/1664500) uses this English spelling. The roster’s Blast, Alien, Female and Villain attributes fit the original Extreme 1, Extreme 11 and Legend 12 lists. |
 | Treinadora | Taskmaster | [Disney Brazil](https://imprensa.disney.com.br/novidades/com-vi%C3%BAva-negra-e-soldado-invernal-conhe%C3%A7a-o-novo-grupo-de-antiher%C3%B3is-da-marvel) names the Thunderbolts character Treinadora. [Netmarble’s May patch](https://forum.netmarble.com/futurefight_en/view/2196/1851642) identifies the Taskmaster uniform. Its Combat, Female and Human attributes fit the original team context. |
 | Chama Solar | Sun Fire | Retained as a legacy label by owner decision. There is no matching character in the community dataset. Keep this name separate from Sun Bird and Sunspot and preserve its saved selections. |

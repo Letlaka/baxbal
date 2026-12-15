@@ -9,7 +9,7 @@ Show the active day’s teams and restrictions, let players choose uniforms and 
 The local implementation on `codex/guide-closeout` follows the [register](implementation-register.md). Earlier revisions are listed below.
 
 | Revision | Decision or delivered change |
-|---|---|
+| --- | --- |
 | `8b5baef` | Original Portuguese baseline used by the migration tests |
 | `4e90508`, `1523d8c`, `7bb0f16` | English interface, attribution, alias handling, collision protection and tests |
 | `2bc679d`, `20c7caf` | Local Docker browser service and initial comparison against the public guide |

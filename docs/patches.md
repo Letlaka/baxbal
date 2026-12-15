@@ -3,7 +3,7 @@
 Reviewed 15 December 2026. DATA-01 covers the daily planner from the 13 October update through the 15 December review. The table lists relevant notices and examples screened out, newest first. The forum index returned an empty page, so the audit used indexed individual Netmarble notices. This is not an exhaustive release history. The latest verified checkpoint is the 9 December server patch at 05:49 UTC. Dates below follow the forum titles. The numeric client version is unknown for these records. The checkpoint does not certify the entire community roster or exclude later releases.
 
 | Notice date | Official source | Confirmed change | Guide impact and status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 2026-12-08 | [Server patch](https://forum.netmarble.com/futurefight_en/view/2213/1898613) | Conversion event fixed for Normal, Mighty and Brilliant Ascent | CTP-01. All three palette labels verified. Keep the existing colour IDs. Event eligibility is outside the guide. |
 | 2026-12-08 | [Completed patch](https://forum.netmarble.com/futurefight_en/view/2196/1898569) | Black Bolt gained War of Kings. Karnak gained Deadly Hands and Tier-4. Infinite Challenge received a stage name display fix. | DATA-03 and AB-01. Applied 9 December at 02:56 UTC. Legend round 21 names verified. The owner confirmed both forms for the Inhuman restriction. No evidence here for a schedule change. |
 | 2026-12-01 | [Supply chest notice](https://forum.netmarble.com/futurefight_en/view/75/1898380) | Preview of reward changes | No effect on battle restrictions or equipped CTPs. |
@@ -20,7 +20,7 @@ Reviewed 15 December 2026. DATA-01 covers the daily planner from the 13 October 
 The [community roster](https://thanosvibs.money/api/characters) returned 898 records. The [reconciliation check](../tests/reconcile.cjs) matched all 119 base forms and 331 named uniforms by ID and compared type, species, gender and alignment. Two source labels were `???`. The December notice and owner confirmation supply the names for Black Bolt (`u10500038`) and Karnak (`u10200111`). The other 329 uniform labels matched directly.
 
 | Character | Battle lists containing the character | Battles with a reference or alternative appearance |
-|---|---:|---:|
+| --- | ---: | ---: |
 | Morgan le Fay | 19 | 7 |
 | Dormammu | 16 | 2 |
 | Clea | 1 | 1 |

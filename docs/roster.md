@@ -5,7 +5,7 @@ The 28-round guide combines official announcements with community data. A picker
 ## Read the picker
 
 | Notice | Meaning | What you can do |
-|---|---|---|
+| --- | --- | --- |
 | Uniform required | The base character fails a rule and at least one known uniform matches | Open the mask and inspect the available forms |
 | Outside restriction | The selected form conflicts with at least one displayed rule | Choose another form or retain a deliberate override |
 | Unverified | The character or named form has no corresponding attribute record for a restricted battle | Verify in game before relying on the choice |
@@ -18,7 +18,7 @@ For example, Black Cat’s *Winter Criminal* matches Speed and Villain. *Queen i
 The community snapshot was collected on 14 December 2026. The following day’s [official audit](patches.md) verified selected changes through 9 December UTC. The full snapshot’s game version and redistribution permissions remain unconfirmed.
 
 | Data | Source and local representation |
-|---|---|
+| --- | --- |
 | Official names | The [December patch](patches.md) identifies War of Kings for Black Bolt and Deadly Hands for Karnak. |
 | Round restrictions and advice | [Public guide](https://alliancebattleguide.web.app/) observations stored in [rounds.js](../rounds.js). Each battle has a reference team, an alternative and optional uniform and CTP advice. |
 | Character choices | All 156 public pickers were inspected. The three slots agreed within each battle. [battleChoices](../roster.js) holds 52 mode-day lists using English names. The editor separates leader options from the two other positions. |

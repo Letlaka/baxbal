@@ -3,7 +3,7 @@
 The local guide on `codex/guide-closeout` includes both profiles, version 2 saves, uniform ranking, confirmed round 21 forms and 48 CTP choices. Start with the player guide for everyday use or the implementation register for remaining work.
 
 | If you want to… | Read |
-|---|---|
+| --- | --- |
 | Open the guide, plan teams or recover a save | [Player guide](../README.md) |
 | Track official changes and unresolved evidence | [Official patch register](patches.md) |
 | Compare community teams and data sources | [ThanosVibs review](thanosvibs-review.md) |
