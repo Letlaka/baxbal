@@ -1,52 +1,49 @@
 # Marvel Future Fight Alliance Battle Guide
 
-Plan Alliance Battle teams, compare uniforms and track equipped CTPs in your browser. Open [index.html](index.html) from the repository directory. Keep the JavaScript, CSS and PNG files alongside it. The page loads Tailwind and html2canvas from CDNs, so you need internet access. No account, build step or backend is required.
+Find today’s Alliance Battle restrictions, compare teams and plan which uniforms and CTPs to use. Your choices stay in your browser. They don’t change your in-game roster or equipment.
 
-## Choose a schedule
+## Open the guide
 
-| Profile | Battles | Team slots | Features |
-|---|---|---|---|
-| 28-round guide | 24 Extreme, 24 Legend and 4 Infinite | Leader, Pos. 1, Pos. 2 | Battle-specific lists, uniform checks, team suggestions and current-round navigation |
-| Original 14-day guide | 14 Extreme and 14 Legend | Damage Dealer, Support 1, Support 2 | Original daily choices and compatibility with existing saves |
+1. [Download the guide as a ZIP](https://github.com/Letlaka/baxbal/archive/refs/heads/main.zip) or select **Code → Download ZIP** on GitHub.
+2. Extract the whole ZIP and open the **baxbal-main** folder.
+3. Double-click **index.html** to open the guide in your browser.
 
-Both profiles use round cards. A fresh browser starts on the 28-round guide. If the browser already has original progress or lists, it starts on the 14-day guide unless you have chosen a profile. Open **Settings** to switch. Teams, nicknames, lists and equipment stay separate. Language and theme are shared.
+Keep the files together and stay connected to the internet so the layout and image export tools can load. You don’t need an account or any extra software.
 
-## Daily reset
+## Plan today’s team
 
-Alliance Battle entries reset at **15:00 UTC** according to the [EzzyGameStats reset tracker](https://ezzygamestats.com/games/digital-games/marvel-future-fight/tools/mff-event-time-tool.html). The guide shows your device’s local time, the next reset with its local date and time zone, and a countdown. In Johannesburg this is 17:00. The current round changes automatically in the 28-round guide. Weekday labels follow the game schedule.
+The **28-round guide** opens by default for new players. Select the **map pin** to jump to the current round. Each battle card shows the restrictions for Extreme (ABX), Legend (ABL) or Infinite (ABI).
 
-## Plan a team
+1. **Compare teams.** Select the eye icon to preview the reference team and an alternative. Choose **Apply** to use a team and its uniforms. Your CTP assignments stay in place.
+2. **Change a character.** Select a name to search for a replacement or clear the slot. If a character is missing, use **Settings → Manage characters** to edit the list for that round and role.
+3. **Choose a uniform.** Select the mask icon to see uniforms, newest first. Check any warning before playing. A character may need a particular uniform to meet the day’s restrictions.
+4. **Assign a CTP.** Select a colour from the palette, then select a character. The largest circle is Brilliant, the middle one is Mighty and the smallest is Normal. Assignments follow the character across rounds. Double-click or double-tap the name to remove the CTP.
 
-1. Select a name to search or clear its slot. Use **Settings → Manage characters** to edit choices for a specific day and role.
-2. In the 28-round profile, open the mask to choose a uniform. A warning can mean you need a different uniform, the selected form conflicts with the restriction, or the guide lacks data. You can keep a manual selection.
-3. Open the eye to compare the reference team with an alternative. **Apply** changes the three selections and their uniforms. Suggested CTPs do not replace your equipment.
-4. Select a palette colour and then a character, or drag the colour onto a slot. Right-click or long-press a slot for the palette. Double-click a name to unequip. Assignments follow the character across days within the profile.
+To update uniforms across all rounds, choose **Settings → Equip latest uniforms**. This replaces your manual uniform choices and skips known restriction conflicts. Your characters and CTPs stay the same.
 
-## Uniforms in the 28-round guide
+Use the **bar chart** to see which characters and uniforms appear most often and how many characters use each CTP.
 
-Open the mask to see the newest listed uniform first and **No uniform** last. New teams, resets, character changes and **Apply** skip uniforms that conflict with the battle restrictions.
+**Daily reset** is at 15:00 UTC (17:00 in Johannesburg). The guide shows the next reset in your local time and switches rounds automatically.
 
-Existing saves keep your choices. To update every round at once, choose **Settings → Equip latest uniforms** and confirm. This replaces manual uniform choices, including **No uniform**, while preserving characters and CTPs. You can still change individual slots afterwards.
+## Keep your choices safe
 
-**Uniform Ranking** counts how many slots use each character and uniform together. Empty slots and base appearances are excluded.
+Select **Save** to keep progress in this browser. In the character editor, use **Save and Close**. Before updating the guide, moving its folder, clearing browser data or switching devices, choose **Settings → Export profile backup**.
 
-English is the default. Portuguese and Spanish cover many interface labels. Some prompts, names and report text remain in English. Settings also links to the external MFF Artifacts Catalogue.
-
-## Keep or share a copy
-
-| Control | Result |
+| What you want to do | What to choose |
 |---|---|
-| **Save** | Saves progress in this browser. Save list edits with **Save and Close** in the character editor. |
-| **PNG** | Downloads an image of the active schedule in table form. |
-| **Settings → Export HTML** | Downloads a self-contained, read-only report with all rankings for the active profile. |
-| **Settings → Export profile backup** | Downloads restorable JSON for the active profile. Export each profile separately. |
+| Share a picture of your schedule | **PNG** |
+| Share a read-only report with rankings | **Settings → Export HTML** |
+| Back up your teams for later | **Settings → Export profile backup** |
+| Bring your teams back | **Settings → Restore profile backup**, then select your JSON file and confirm |
 
-Export a backup of each profile before moving the guide or changing browsers. To restore, switch to the matching schedule, choose **Settings → Restore profile backup**, select the JSON and confirm. This also restores shared theme and language. The guide reads version 1 and 2 backups and writes version 2. Keep your old backups if you need to return to an earlier build. See [backup compatibility](docs/architecture.md#backup-compatibility).
+Only the JSON backup can restore your selections. PNG and HTML exports are for sharing.
 
-## Data and project status
+## Using the original 14-day guide
 
-The 28-round schedule and teams reflect the [public guide](https://alliancebattleguide.web.app/) observed on 14 December 2026. [Roster checks](docs/roster.md) cover 119 characters and 331 named uniforms. The palette has 16 CTP types. Each group runs from Brilliant (largest) through Mighty to Normal (smallest). Scroll for additional types. The guide checks displayed restrictions. The [Round 19 observation](docs/testing.md#round-19-check) confirms the cycle alignment. The guide does not predict scores.
+Open **Settings** to switch schedules. If you already have an original save, the 14-day guide may open first. It keeps the original Extreme and Legend teams. Switch to the 28-round guide for Infinite battles, uniform selection and team previews.
 
-See the [documentation index](docs/index.md) for implementation status, data sources and maintenance. Run `docker compose run --build --rm playwright` for roster and browser tests. The [legacy check](docs/testing.md) runs separately.
+Each schedule has its own teams, lists and equipment. **Back up each profile separately** and switch to the matching schedule before restoring. Both profiles share your language and theme.
 
-Original project [leonardonobr/baxbal](https://github.com/leonardonobr/baxbal). Independent publication is pending confirmation of upstream code, data and asset permissions.
+## Credits
+
+This independent fan guide builds on [leonardonobr’s original project](https://github.com/leonardonobr/baxbal). It draws on [Netmarble announcements](https://forum.netmarble.com/futurefight_en), [Alliance Battle Guide](https://alliancebattleguide.web.app/), [ThanosVibs](https://thanosvibs.money/) and [EzzyGameStats](https://ezzygamestats.com/games/digital-games/marvel-future-fight/tools/mff-event-time-tool.html). Team suggestions are starting points. Check the in-game restrictions after updates.
