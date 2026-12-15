@@ -1,14 +1,14 @@
-<html lang="pt-BR">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Controle de CTPS e Metas</title>
-    <!-- Tailwind CSS para estilização rápida e responsiva -->
+    <title>CTP and Meta Tracker</title>
+    <!-- Responsive Tailwind styles -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- html2canvas para a funcionalidade de exportar como imagem -->
+    <!-- PNG export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
-        /* Variáveis de cores para o modo escuro (padrão) */
+        /* Default dark theme */
         :root {
             --bg-primary: #0f172a;
             --bg-secondary: #1e293b;
@@ -30,7 +30,7 @@
             --bg-secondary-rgb: 30, 41, 59;
         }
 
-        /* Variáveis de cores para o modo claro */
+        /* Light theme */
         body.light-mode {
             --bg-primary: #f1f5f9;
             --bg-secondary: #e2e8f0;
@@ -52,27 +52,27 @@
             --bg-secondary-rgb: 226, 232, 240;
         }
 
-        /* Estilos customizados para aprimorar a aparência e a responsividade */
-        /* Para navegadores WebKit (Chrome, Safari, etc.) - SCROLLBAR MAIS DISCRETO */
+        /* Responsive styles */
+        /* Subtle WebKit scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: transparent; /* Fundo do trilho transparente */
+            background: transparent; /* Transparent track */
         }
         ::-webkit-scrollbar-thumb {
-            background-color: rgba(100, 116, 139, 0.3); /* Cor sutil e semi-transparente */
+            background-color: rgba(100, 116, 139, 0.3); /* Translucent thumb */
             border-radius: 10px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background-color: var(--scrollbar-thumb); /* Cor fica sólida no hover */
+            background-color: var(--scrollbar-thumb); /* Solid on hover */
         }
 
-        /* Estilos para Firefox - SCROLLBAR MAIS DISCRETO */
+        /* Firefox scrollbar */
         html {
             scrollbar-width: thin;
-            scrollbar-color: var(--scrollbar-thumb) transparent; /* Define o polegar e um trilho transparente */
+            scrollbar-color: var(--scrollbar-thumb) transparent; /* Transparent track */
         }
 
         body {
@@ -100,14 +100,14 @@
             background-color: rgba(241, 245, 249, 0.8);
         }
 
-        /* --- NOVO EFEITO FLUTUANTE --- */
+        /* Floating cards */
         .floating-effect {
             position: relative;
-            border: none !important; /* Garante que nenhuma borda seja aplicada */
+            border: none !important; /* Suppress borders */
             background-color: var(--bg-card);
-            /* Sombra mais pronunciada para o efeito de flutuação */
+            /* Card shadow */
             box-shadow: 0 20px 40px -15px rgba(0,0,0,0.4);
-            overflow: hidden; /* Mantém os pseudo-elementos contidos */
+            overflow: hidden; /* Clip decorative layers */
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
@@ -116,7 +116,7 @@
             box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
         }
 
-        /* Gradiente sutil posicionado atrás do conteúdo */
+        /* Gradient behind content */
         .floating-effect::before {
             content: '';
             position: absolute;
@@ -125,8 +125,8 @@
             right: 0;
             bottom: 0;
             background: radial-gradient(ellipse at center top, var(--accent-teal, #2dd4bf) 0%, transparent 60%);
-            opacity: 0.15; /* Brilho sutil */
-            z-index: 0; /* Posiciona abaixo do conteúdo */
+            opacity: 0.15; /* Soft glow */
+            z-index: 0; /* Background layer */
             pointer-events: none;
             transition: opacity 0.3s ease;
         }
@@ -139,12 +139,12 @@
             opacity: 0.25;
         }
         
-        /* Garante que o conteúdo fique acima do gradiente */
+        /* Keep content above the gradient */
         .floating-effect > * {
             position: relative;
             z-index: 1;
         }
-        /* --- FIM DO EFEITO FLUTUANTE --- */
+        /* End floating cards */
 
 
         .color-palette-nav {
@@ -152,7 +152,7 @@
             z-index: 40;
             backdrop-filter: blur(12px);
             
-            /* Efeito Flutuante Adaptado */
+            /* Sidebar shadow */
             position: relative;
             background-color: var(--bg-card);
             box-shadow: 0 20px 40px -15px rgba(0,0,0,0.4);
@@ -182,7 +182,7 @@
         }
 
         body.light-mode .color-palette-nav {
-             /* Estilos de fundo e borda agora são controlados por .color-palette-nav e a variável --bg-card */
+             /* Use the sidebar card background and border */
         }
 
         .color-palette-nav.open {
@@ -195,7 +195,7 @@
             }
         }
         
-        /* Estilos do Menu de Cores Lateral */
+        /* Sidebar colours */
         .ctp-category-image {
             display: block;
             width: 40px;
@@ -204,16 +204,16 @@
             object-fit: contain;
         }
         .ctp-group-title {
-            font-size: 0.625rem; /* 10px - Reduzido para melhor encaixe */
+            font-size: 0.625rem; /* 10px */
             font-weight: 600;
             color: var(--text-secondary);
             text-transform: uppercase;
-            letter-spacing: 0.025em; /* Espaçamento entre letras reduzido */
+            letter-spacing: 0.025em; /* Compact lettering */
             padding-left: 0;
             margin-bottom: 0.75rem;
-            margin-top: 0.25rem; /* Margem superior reduzida */
+            margin-top: 0.25rem; /* Compact spacing */
             text-align: center;
-            white-space: nowrap; /* Impede a quebra de linha do título */
+            white-space: nowrap; /* Keep titles together */
         }
         .ctp-group-title:first-of-type {
             margin-top: 0.25rem;
@@ -262,7 +262,7 @@
             box-shadow: 0 0 8px 2px var(--accent-teal);
         }
 
-        /* Estilo para a barra de pesquisa customizada */
+        /* Character search */
         .character-search-input {
             width: 100%;
             padding: 0.5rem;
@@ -285,7 +285,7 @@
             transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
         
-        /* Estilos para a nova paleta de cores mobile */
+        /* Mobile colour palette */
         .mobile-color-palette {
             position: absolute;
             z-index: 50;
@@ -328,7 +328,7 @@
         .color-name {
             font-size: 0.875rem;
             color: var(--text-primary);
-            white-space: nowrap;
+            white-space: normal;
         }
 
     </style>
@@ -336,19 +336,19 @@
 <body class="bg-slate-900">
 
     <div class="relative min-h-screen md:flex">
-        <!-- Overlay para o menu mobile -->
+        <!-- Mobile menu overlay -->
         <div id="mobile-menu-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden md:hidden"></div>
 
-        <!-- Botão do Menu Hamburguer (visível apenas em telas pequenas) -->
+        <!-- Small-screen menu toggle -->
         <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-slate-800/80 text-teal-300 backdrop-blur-sm border border-slate-700">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
             </svg>
         </button>
         
-        <!-- Botões de Ação no Canto Superior Direito -->
+        <!-- Top-right actions -->
         <div class="fixed top-4 right-4 z-50 flex flex-col items-end gap-2">
-            <!-- Botão para alternar o tema -->
+            <!-- Toggle theme -->
             <div class="relative group">
                 <button id="theme-toggle" class="p-2 rounded-full toggle-btn shadow-lg">
                     <svg id="theme-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -356,11 +356,11 @@
                     </svg>
                 </button>
                 <div class="absolute top-1/2 -translate-y-1/2 right-full mr-2 w-max bg-slate-800 text-white text-xs rounded py-1 px-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
-                    Alternar Tema
+                    Toggle Theme
                 </div>
             </div>
 
-            <!-- Botão para Redefinir Seleções -->
+            <!-- Reset selections -->
             <div class="relative group">
                 <button id="reset-selections-btn" class="p-2 rounded-full toggle-btn shadow-lg text-[var(--text-secondary)] hover:text-[var(--accent-red)] transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -369,96 +369,96 @@
                     </svg>
                 </button>
                 <div class="absolute top-1/2 -translate-y-1/2 right-full mr-2 w-max bg-slate-800 text-white text-xs rounded py-1 px-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
-                    Redefinir Seleções
+                    Reset Selections
                 </div>
             </div>
         </div>
 
 
-        <!-- Paleta de Cores (Menu Lateral) -->
+        <!-- CTP sidebar -->
         <nav id="color-palette" class="color-palette-nav fixed top-0 left-0 h-full w-64 md:w-28 p-4 overflow-y-auto">
             <h2 class="text-xl font-bold text-center text-[var(--accent-teal)] mb-6 tracking-wider">CTPs</h2>
             
             <div>
-                <img src="https://thanosvibs.money/static/assets/items/ctp_rage.png" alt="Ícone de Fúria" class="ctp-category-image">
-                <h3 class="ctp-group-title">Fúria</h3>
+                <img src="ctp_rage.png" alt="Rage icon" class="ctp-category-image">
+                <h3 class="ctp-group-title">Rage</h3>
                 <div class="color-group">
-                    <div class="color-box" draggable="true" data-color="#6600CC" title="Fúria Brilhante">
+                    <div class="color-box" draggable="true" data-color="#6600CC" title="Brilliant C.T.P. of Rage">
                         <div class="color-circle" style="background-color: #6600CC;"></div>
-                        <span class="color-box-text">Fúria B.</span>
+                        <span class="color-box-text">Rage B.</span>
                     </div>
-                    <div class="color-box" draggable="true" data-color="#9966FF" title="Fúria Poderoso">
+                    <div class="color-box" draggable="true" data-color="#9966FF" title="Mighty C.T.P. of Rage">
                         <div class="color-circle" style="background-color: #9966FF;"></div>
-                        <span class="color-box-text">Fúria P.</span>
+                        <span class="color-box-text">Rage M.</span>
                     </div>
-                    <div class="color-box" draggable="true" data-color="#CC99FF" title="Fúria Normal">
+                    <div class="color-box" draggable="true" data-color="#CC99FF" title="C.T.P. of Rage">
                         <div class="color-circle" style="background-color: #CC99FF;"></div>
-                        <span class="color-box-text">Fúria N.</span>
+                        <span class="color-box-text">Rage N.</span>
                     </div>
                 </div>
 
-                <img src="https://thanosvibs.money/static/assets/items/ctp_liberation.png" alt="Ícone de Liberação" class="ctp-category-image">
-                <h3 class="ctp-group-title">Liberação</h3>
+                <img src="ctp_liberation.png" alt="Liberation icon" class="ctp-category-image">
+                <h3 class="ctp-group-title">Liberation</h3>
                 <div class="color-group">
-                    <div class="color-box" draggable="true" data-color="#CC9900" title="Liberação Brilhante">
+                    <div class="color-box" draggable="true" data-color="#CC9900" title="Brilliant C.T.P. of Liberation">
                         <div class="color-circle" style="background-color: #CC9900;"></div>
-                        <span class="color-box-text">Liberação B.</span>
+                        <span class="color-box-text">Liberation B.</span>
                     </div>
-                    <div class="color-box" draggable="true" data-color="#FFFF00" title="Liberação Poderoso">
+                    <div class="color-box" draggable="true" data-color="#FFFF00" title="Mighty C.T.P. of Liberation">
                         <div class="color-circle" style="background-color: #FFFF00;"></div>
-                        <span class="color-box-text">Liberação P.</span>
+                        <span class="color-box-text">Liberation M.</span>
                     </div>
-                    <div class="color-box" draggable="true" data-color="#FFFF99" title="Liberação Normal">
+                    <div class="color-box" draggable="true" data-color="#FFFF99" title="C.T.P. of Liberation">
                         <div class="color-circle" style="background-color: #FFFF99;"></div>
-                        <span class="color-box-text">Liberação N.</span>
+                        <span class="color-box-text">Liberation N.</span>
                     </div>
                 </div>
 
-                <img src="https://thanosvibs.money/static/assets/items/ctp_insight.png" alt="Ícone de Percepção" class="ctp-category-image">
-                <h3 class="ctp-group-title">Percepção</h3>
+                <img src="ctp_insight.png" alt="Insight icon" class="ctp-category-image">
+                <h3 class="ctp-group-title">Insight</h3>
                 <div class="color-group">
-                     <div class="color-box" draggable="true" data-color="#CC0099" title="Percepção Brilhante">
+                     <div class="color-box" draggable="true" data-color="#CC0099" title="Brilliant C.T.P. of Insight">
                         <div class="color-circle" style="background-color: #CC0099;"></div>
-                        <span class="color-box-text">Percepção B.</span>
+                        <span class="color-box-text">Insight B.</span>
                     </div>
-                    <div class="color-box" draggable="true" data-color="#FF00FF" title="Percepção Poderoso">
+                    <div class="color-box" draggable="true" data-color="#FF00FF" title="Mighty C.T.P. of Insight">
                         <div class="color-circle" style="background-color: #FF00FF;"></div>
-                        <span class="color-box-text">Percepção P.</span>
+                        <span class="color-box-text">Insight M.</span>
                     </div>
-                    <div class="color-box" draggable="true" data-color="#FF99FF" title="Percepção Normal">
+                    <div class="color-box" draggable="true" data-color="#FF99FF" title="C.T.P. of Insight">
                         <div class="color-circle" style="background-color: #FF99FF;"></div>
-                        <span class="color-box-text">Percepção N.</span>
+                        <span class="color-box-text">Insight N.</span>
                     </div>
                 </div>
 
-                <img src="https://thanosvibs.money/static/assets/items/ctp_competition.png" alt="Ícone de Competição" class="ctp-category-image">
-                <h3 class="ctp-group-title">Competição</h3>
+                <img src="ctp_competition.png" alt="Competition icon" class="ctp-category-image">
+                <h3 class="ctp-group-title">Competition</h3>
                 <div class="color-group">
-                    <div class="color-box" draggable="true" data-color="#0000FF" title="Competição Brilhante">
+                    <div class="color-box" draggable="true" data-color="#0000FF" title="Brilliant C.T.P. of Competition">
                         <div class="color-circle" style="background-color: #0000FF;"></div>
-                        <span class="color-box-text">Competição B.</span>
+                        <span class="color-box-text">Competition B.</span>
                     </div>
-                    <div class="color-box" draggable="true" data-color="#0066FF" title="Competição Poderoso">
+                    <div class="color-box" draggable="true" data-color="#0066FF" title="Mighty C.T.P. of Competition">
                         <div class="color-circle" style="background-color: #0066FF;"></div>
-                        <span class="color-box-text">Competição P.</span>
+                        <span class="color-box-text">Competition M.</span>
                     </div>
-                    <div class="color-box" draggable="true" data-color="#3399FF" title="Competição Normal">
+                    <div class="color-box" draggable="true" data-color="#3399FF" title="C.T.P. of Competition">
                         <div class="color-circle" style="background-color: #3399FF;"></div>
-                        <span class="color-box-text">Competição N.</span>
+                        <span class="color-box-text">Competition N.</span>
                     </div>
                 </div>
             </div>
         </nav>
 
-        <!-- Conteúdo Principal -->
+        <!-- Main content -->
         <main class="flex-1 md:ml-28 p-4 sm:p-6 lg:p-8 pt-20 sm:pt-6 lg:pt-8">
             <div class="w-full mx-auto p-4 sm:p-8 rounded-2xl transition-colors duration-300 backdrop-blur-lg floating-effect">
                 <header class="text-center mb-8">
-                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--accent-teal)] tracking-wide">CONTROLE DE CTP'S E METAS</h1>
-                    <p class="mt-2" style="color: var(--text-secondary);">BAX | BAL</p>
+                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--accent-teal)] tracking-wide">CTP AND META TRACKER</h1>
+                    <p class="mt-2" style="color: var(--text-secondary);">ABX | ABL</p>
                     <p class="mt-4 font-light italic text-sm" style="color: var(--text-secondary);">
-                        <span class="hidden sm:inline">Arraste uma cor do menu e solte nas células para pintar. Dê um clique duplo para remover.</span>
-                        <span class="sm:hidden">Pressione e segure uma célula para colorir. Dê um toque duplo para remover a cor.</span>
+                        <span class="hidden sm:inline">Drag a color from the menu onto a cell. Double-click to remove it.</span>
+                        <span class="sm:hidden">Press and hold a cell to assign a color. Double-tap to remove it.</span>
                     </p>
                 </header>
                 
@@ -469,82 +469,82 @@
                                 <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
                             </svg>
                         </div>
-                        <input id="nickname-input" type="text" placeholder="Seu Nick no Jogo" class="w-full pl-10 pr-4 py-3 text-center bg-[var(--bg-input)] border border-[var(--border-secondary)] rounded-lg placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--accent-teal)] focus:border-[var(--accent-teal)] transition-all" style="color: var(--text-primary);" readonly>
+                        <input id="nickname-input" type="text" placeholder="Your In-Game Name" class="w-full pl-10 pr-4 py-3 text-center bg-[var(--bg-input)] border border-[var(--border-secondary)] rounded-lg placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--accent-teal)] focus:border-[var(--accent-teal)] transition-all" style="color: var(--text-primary);" readonly>
                     </div>
                 
                     <button id="manage-characters-button" class="w-full md:w-auto flex items-center justify-center px-6 py-3 border-2 border-[var(--accent-blue)] text-[var(--accent-blue)] font-bold rounded-lg shadow-md hover:bg-[var(--accent-blue)] hover:text-white focus:outline-none focus:ring-4 focus:ring-blue-500/50 transition-all duration-300 transform hover:scale-105">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0110 14.25a5 5 0 01-3.43-1.58 6.97 6.97 0 00-1.5 4.33c0 .34.024.673.07 1h9.86zM12 14a5 5 0 01-10 0v-1a5 5 0 0110 0v1z"/></svg>
-                        <span>Gerenciar Personagens</span>
+                        <span>Manage Characters</span>
                     </button>
                     
                     <button id="manual-save-button" class="w-full md:w-auto flex items-center justify-center px-6 py-3 border-2 border-[var(--accent-green)] text-[var(--accent-green)] font-bold rounded-lg shadow-md hover:bg-[var(--accent-green)] hover:text-white focus:outline-none focus:ring-4 focus:ring-green-500/50 transition-all duration-300 transform hover:scale-105">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
-                        <span>Salvar Progresso</span>
+                        <span>Save Progress</span>
                     </button>
                 
                     <button id="export-combined-image-button" class="w-full md:w-auto flex items-center justify-center px-6 py-3 border-2 border-[var(--accent-teal)] text-[var(--accent-teal)] font-bold rounded-lg shadow-md hover:bg-[var(--accent-teal)] hover:text-white focus:outline-none focus:ring-4 focus:ring-teal-500/50 transition-all duration-300 transform hover:scale-105">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
-                        <span>EXPORTAR IMAGEM</span>
+                        <span>EXPORT IMAGE</span>
                     </button>
                 </div>
 
                 <div id="table-container" class="space-y-10">
-                    <!-- As tabelas BAX e BAL serão renderizadas aqui pelo JavaScript -->
+                    <!-- ABX and ABL schedules -->
                 </div>
 
-                <!-- Contêiner para as novas tabelas de ranking -->
+                <!-- Ranking tables -->
                 <div id="ranking-tables-container" class="mt-10 flex flex-col md:flex-row gap-8">
-                    <!-- O conteúdo será gerado dinamicamente pelo JavaScript -->
+                    <!-- Generated rankings -->
                 </div>
             </div>
         </main>
     </div>
 
-    <!-- Caixa de Mensagem (Toast) -->
+    <!-- Notification -->
     <div id="message-box" class="fixed bottom-4 right-4 p-4 rounded-lg shadow-lg text-white opacity-0 hidden transition-all duration-300 transform translate-y-4">
         <span id="message-text"></span>
     </div>
 
-    <!-- Modal de Confirmação -->
+    <!-- Confirmation dialog -->
     <div id="confirm-modal" class="fixed inset-0 bg-slate-900/80 flex items-center justify-center hidden z-50 p-4">
         <div class="p-6 rounded-lg shadow-xl w-full max-w-sm text-center floating-effect"
              style="background-color: var(--bg-modal); backdrop-filter: blur(12px);">
             <p id="modal-message" class="text-lg font-semibold mb-6" style="color: var(--text-primary);"></p>
             <div class="flex justify-center space-x-4">
-                <button id="confirm-btn" class="px-6 py-2 bg-[var(--accent-red)] text-white rounded-md shadow-md hover:bg-red-700 transition-colors duration-200 font-semibold">Confirmar</button>
-                <button id="cancel-btn" class="px-6 py-2 bg-[var(--border-primary)] text-white rounded-md shadow-md hover:bg-slate-700 transition-colors duration-200 font-semibold">Cancelar</button>
+                <button id="confirm-btn" class="px-6 py-2 bg-[var(--accent-red)] text-white rounded-md shadow-md hover:bg-red-700 transition-colors duration-200 font-semibold">Confirm</button>
+                <button id="cancel-btn" class="px-6 py-2 bg-[var(--border-primary)] text-white rounded-md shadow-md hover:bg-slate-700 transition-colors duration-200 font-semibold">Cancel</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal de Gerenciamento de Personagens -->
+    <!-- Character management -->
     <div id="manage-characters-modal" class="fixed inset-0 bg-slate-900/80 flex items-center justify-center hidden z-50 p-4">
         <div class="p-6 rounded-lg shadow-xl w-full max-w-lg floating-effect"
              style="background-color: var(--bg-modal); backdrop-filter: blur(12px);">
-            <h2 class="text-2xl font-bold text-center text-[var(--accent-teal)] mb-6">Gerenciar Personagens</h2>
+            <h2 class="text-2xl font-bold text-center text-[var(--accent-teal)] mb-6">Manage Characters</h2>
             <div class="mb-4">
-                <label for="day-select" class="block text-sm font-medium mb-2" style="color: var(--text-secondary);">Selecione o Dia:</label>
+                <label for="day-select" class="block text-sm font-medium mb-2" style="color: var(--text-secondary);">Select Day:</label>
                 <select id="day-select" class="w-full p-2 rounded-md border focus:outline-none focus:ring focus:border-blue-500"
                         style="background-color: var(--bg-input); color: var(--text-primary); border-color: var(--border-primary);">
                 </select>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Seção de Soladores -->
+                <!-- Damage dealers -->
                 <div>
-                    <h3 class="text-lg font-semibold mb-2" style="color: var(--text-primary);">Soladores</h3>
+                    <h3 class="text-lg font-semibold mb-2" style="color: var(--text-primary);">Damage Dealers</h3>
                     <div class="flex gap-2 mb-2">
-                        <input type="text" id="add-solador-input" placeholder="Novo Solador" class="character-search-input flex-1">
+                        <input type="text" id="add-solador-input" placeholder="New Damage Dealer" class="character-search-input flex-1">
                         <button id="add-solador-btn" class="px-4 py-2 bg-[var(--accent-green)] text-white rounded-md hover:bg-green-700 transition-colors">+</button>
                     </div>
                     <ul id="solador-list" class="space-y-2 max-h-48 overflow-y-auto pr-2"></ul>
                 </div>
 
-                <!-- Seção de Suportes -->
+                <!-- Supports -->
                 <div>
-                    <h3 class="text-lg font-semibold mb-2" style="color: var(--text-primary);">Suportes</h3>
+                    <h3 class="text-lg font-semibold mb-2" style="color: var(--text-primary);">Supports</h3>
                     <div class="flex gap-2 mb-2">
-                        <input type="text" id="add-suporte-input" placeholder="Novo Suporte" class="character-search-input flex-1">
+                        <input type="text" id="add-suporte-input" placeholder="New Support" class="character-search-input flex-1">
                         <button id="add-suporte-btn" class="px-4 py-2 bg-[var(--accent-green)] text-white rounded-md hover:bg-green-700 transition-colors">+</button>
                     </div>
                     <ul id="suporte-list" class="space-y-2 max-h-48 overflow-y-auto pr-2"></ul>
@@ -552,26 +552,107 @@
             </div>
 
             <div class="flex justify-end space-x-4 mt-6">
-                <button id="save-characters-btn" class="px-6 py-2 bg-[var(--accent-teal)] text-white rounded-md hover:bg-teal-700 transition-colors font-semibold">Salvar e Fechar</button>
-                <button id="cancel-manage-btn" class="px-6 py-2 bg-[var(--border-primary)] text-white rounded-md hover:bg-slate-700 transition-colors font-semibold">Cancelar</button>
+                <button id="save-characters-btn" class="px-6 py-2 bg-[var(--accent-teal)] text-white rounded-md hover:bg-teal-700 transition-colors font-semibold">Save and Close</button>
+                <button id="cancel-manage-btn" class="px-6 py-2 bg-[var(--border-primary)] text-white rounded-md hover:bg-slate-700 transition-colors font-semibold">Cancel</button>
             </div>
         </div>
     </div>
 
 
-    <!-- O SCRIPT FOI MOVIDO PARA O FINAL DO BODY PARA MELHOR PERFORMANCE -->
+    <!-- Load after the markup -->
     <script>
-        // Dados das tabelas e cores aplicadas
+        // Schedules and applied colours
         let tableData = {
             bax: { data: [], colors: {} },
             bal: { data: [], colors: {} }
         };
         let draggingColor = null;
         
-        // Sistema de rastreamento de CTP por personagem (sempre ativo)
+        // Cross-day CTP assignments
         let characterCtpMapping = {}; // { "characterName": "colorHex" }
 
-        // --- NOVO: salvar e carregar progresso ---
+        // Saved progress
+        // Keep legacy data keys and color identifiers for compatibility with saved progress.
+        const battleModeLabel = (mode) => ({ bax: 'ABX', bal: 'ABL' }[mode] || mode.toUpperCase());
+        const characterAliases = {
+            "Doutor Estranho": "Doctor Strange",
+            "Encantor": "Enchantress",
+            "Ciclope": "Cyclops",
+            "Gladiador": "Gladiator",
+            "Valkyria": "Valkyrie",
+            "Abominável": "Abomination",
+            "Pecado": "Sin",
+            "Gata Negra": "Black Cat",
+            "Mercenário": "Bullseye",
+            "Líder": "Leader",
+            "Mistica": "Mystique",
+            "Mistíca": "Mystique",
+            "Treinadora": "Taskmaster",
+            // Provisional translation only. Keep distinct from Sun Bird and Sunspot.
+            "Chama Solar": "Sun Fire",
+            "Doutor Voodoo": "Doctor Voodoo",
+            "Ancião": "Ancient One",
+            "Capitã Marvel": "Captain Marvel",
+            "Agente Venom": "Agent Venom",
+            "Vampira": "Rogue",
+            "Doc Oc": "Doctor Octopus",
+            "Morgana": "Morgan le Fay",
+            "Proxima": "Proxima Midnight",
+            "Mbaku": "M'Baku",
+            "Kitty Pride": "Kitty Pryde",
+            "Phylla-Vel": "Phyla-Vell",
+            "Starlord": "Star-Lord",
+            "Antiman": "Anti-Man",
+            "She Hulk": "She-Hulk",
+            "NOVA (Richard)": "Nova (Richard Rider)",
+            "Coulson": "Phil Coulson",
+            "Hope": "Hope Summers",
+            "Rocket": "Rocket Raccoon",
+            "Robbie Reyes": "Ghost Rider (Robbie Reyes)",
+            "Miles Morales": "Spider-Man (Miles Morales)",
+            "Zemo": "Baron Zemo",
+            "Mística": "Mystique",
+            "Wanda": "Scarlet Witch"
+        };
+        const restrictionAliases = {
+            "Vilão": "Villain",
+            "Energia": "Blast",
+            "Sem Restrição": "No Restriction",
+            "Sem Restrições": "No Restriction",
+            "Herói": "Hero",
+            "Combate": "Combat",
+            "Masculino": "Male",
+            "Velocidade": "Speed",
+            "Feminino": "Female",
+            "Humano": "Human",
+            "Mutante": "Mutant",
+            "Supervilão": "Villain"
+        };
+        const englishCharacter = (name) => Object.hasOwn(characterAliases, name) ? characterAliases[name] : name;
+        const englishRestriction = (value) => typeof value === 'string'
+            ? value.split(' | ').map(part => Object.hasOwn(restrictionAliases, part) ? restrictionAliases[part] : part).join(' | ')
+            : value;
+        const localizeSavedRows = (data) => {
+            for (const mode of ['bax', 'bal']) {
+                if (!Array.isArray(data[mode]?.data)) continue;
+                for (const row of data[mode].data) {
+                    row['Restrição'] = englishRestriction(row['Restrição']);
+                    for (const key of ['Solador', 'Suporte 1', 'Suporte 2']) {
+                        row[key] = englishCharacter(row[key]);
+                    }
+                }
+            }
+            return data;
+        };
+        const localizeSavedLists = (lists) => {
+            for (const day of Object.values(lists)) {
+                for (const role of ['solador', 'suporte']) {
+                    if (Array.isArray(day?.[role])) day[role] = [...new Set(day[role].map(englishCharacter))];
+                }
+            }
+            return lists;
+        };
+
         const saveProgress = () => {
             try {
                 const saveData = {
@@ -580,7 +661,7 @@
                 };
                 localStorage.setItem('progressData', JSON.stringify(saveData));
             } catch (e) {
-                console.error("Erro ao salvar progresso:", e);
+                console.error("Error saving progress:", e);
             }
         };
 
@@ -590,115 +671,142 @@
                 if (stored) {
                     const parsed = JSON.parse(stored);
                     if (parsed.tableData) {
-                        tableData = parsed.tableData;
+                        // Overlay valid cells on the initial schedules so partial saves remain usable.
+                        for (const mode of ['bax', 'bal']) {
+                            const saved = parsed.tableData[mode];
+                            if (!Array.isArray(saved?.data)) continue;
+                            tableData[mode].data.forEach((row, index) => {
+                                const source = saved.data[index];
+                                if (!source || String(source.Dia ?? row.Dia) !== row.Dia) return;
+                                for (const key of Object.keys(row)) {
+                                    if (typeof source[key] === 'string') row[key] = source[key];
+                                }
+                                for (const column of [2, 3, 4]) {
+                                    const cell = `${index}-${column}-${mode}`;
+                                    const color = saved.colors?.[cell];
+                                    if (typeof color === 'string' && /^#[a-f0-9]{6}$/i.test(color)) {
+                                        tableData[mode].colors[cell] = color;
+                                    }
+                                }
+                            });
+                        }
+                        localizeSavedRows(tableData);
                     }
                     if (parsed.nickname) {
                         document.getElementById('nickname-input').value = parsed.nickname;
                     }
                 }
             } catch (e) {
-                console.error("Erro ao carregar progresso:", e);
+                console.warn("Invalid saved progress", e);
             }
         };
 
 
-        // Dados de entrada em formato CSV para BAX e BAL
-        const baxCsv = `Calendário BAX,,,,
+        // Default ABX and ABL schedules
+        const baxCsv = `ABX Schedule,,,,
 Dia,Restrição,Solador,Suporte 1,Suporte 2
-1,Vilão | Energia,Doutor Estranho,Mysterio,Encantor
-2,Sem Restrição,Storm,Ciclope,Crystal
-3,Universal | Herói,Wanda,Satana,Ronan
-4,Combate | Herói,Gladiador,Mbaku,Valkyria
-5,Energia | Masculino,Doutor Estranho,Mysterio,Coulson
-6,Universal | Vilão,Mephisto,Proxima,Morgana
-7,Velocidade | Herói,Luna Snow,White Fox,Nick Fury
-8,Combate | Vilão,Hulk,Abominável,Red Hulk
-9,Sem Restrição,Storm,Ciclope,Crystal
-10,Universal | Herói | Feminino,Wanda,Satana,Angela
-11,Vilão | Feminino,Gwenpool,Pecado,Gata Negra
-12,Velocidade | Herói | Feminino,Luna Snow,White Fox,Misty Knight
-13,Combate | Feminino,Crescent,Sif,Valkyria
-14,Velocidade | Vilão,Mercenário,Pecado,Gata Negra
+1,Villain | Blast,Doctor Strange,Mysterio,Enchantress
+2,No Restriction,Storm,Cyclops,Crystal
+3,Universal | Hero,Scarlet Witch,Satana,Ronan
+4,Combat | Hero,Gladiator,M'Baku,Valkyrie
+5,Blast | Male,Doctor Strange,Mysterio,Phil Coulson
+6,Universal | Villain,Mephisto,Proxima Midnight,Morgan le Fay
+7,Speed | Hero,Luna Snow,White Fox,Nick Fury
+8,Combat | Villain,Hulk,Abomination,Red Hulk
+9,No Restriction,Storm,Cyclops,Crystal
+10,Universal | Hero | Female,Scarlet Witch,Satana,Angela
+11,Villain | Female,Gwenpool,Sin,Black Cat
+12,Speed | Hero | Female,Luna Snow,White Fox,Misty Knight
+13,Combat | Female,Crescent,Sif,Valkyrie
+14,Speed | Villain,Bullseye,Sin,Black Cat
 `;
-        const balCsv = `Calendário BAL,,,,
+        const balCsv = `ABL Schedule,,,,
 Dia,Restrição,Solador,Suporte 1,Suporte 2
-1,Velocidade | Humano | Feminino,Luna Snow,White Fox,Misty Knight
-2,Energia | Vilão | Masculino,Doutor Estranho,Mysterio,Líder
-3,Sem Restrições,Doutor Estranho,Pecado,Gata Negra
-4,Universal | Feminino,Wanda,Satana,Morgana
-5,Humano | Feminino,Luna Snow,White Fox,Misty Knight
-6,Combate | Vilão | Masculino,Hulk,Abominável,Red Hulk
-7,Energia | Mutante | Herói,Storm,Ciclope,Crystal
-8,Velocidade | Feminino,Luna Snow,White Fox,Misty Knight
-9,Herói | Alien | Masculino,Gladiador,Groot,Yondu
-10,Sem Restrições,Doutor Estranho,Pecado,Gata Negra
-11,Herói | Mutante | Feminino,Psylocke,Polaris,Crystal
-12,Supervilão | Alien,Loki,Proxima,Encantor
-13,Universal | Masculino,Mephisto,Ghost Panther,Ronan
-14,Combate | Humano | Masculino,Hulk,Abominável,Red Hulk
+1,Speed | Human | Female,Luna Snow,White Fox,Misty Knight
+2,Blast | Villain | Male,Doctor Strange,Mysterio,Leader
+3,No Restriction,Doctor Strange,Sin,Black Cat
+4,Universal | Female,Scarlet Witch,Satana,Morgan le Fay
+5,Human | Female,Luna Snow,White Fox,Misty Knight
+6,Combat | Villain | Male,Hulk,Abomination,Red Hulk
+7,Blast | Mutant | Hero,Storm,Cyclops,Crystal
+8,Speed | Female,Luna Snow,White Fox,Misty Knight
+9,Hero | Alien | Male,Gladiator,Groot,Yondu
+10,No Restriction,Doctor Strange,Sin,Black Cat
+11,Hero | Mutant | Female,Psylocke,Polaris,Crystal
+12,Villain | Alien,Loki,Proxima Midnight,Enchantress
+13,Universal | Male,Mephisto,Ghost Panther,Ronan
+14,Combat | Human | Male,Hulk,Abomination,Red Hulk
 `;
         
-        // Listas customizadas de personagens
+        // Daily character lists
         const defaultCustomLists = {
-            'bax-1': { solador: ['Doutor Estranho', 'Magneto'], suporte: ['Líder', 'Encantor', 'Mysterio'] },
-            'bax-2': { solador: ['Storm', 'Doutor Estranho', 'Luna Snow', 'Gladiador', 'Wanda', 'Jean Grey', 'Magneto', 'Psylocke', 'Hulk', 'Mercenário', 'Gwenpool', 'Ghost Rider', 'Mephisto'], suporte: ['Ciclope', 'Mistica', 'Nick Fury', 'Treinadora', 'Polaris', 'Chama Solar', 'Abominável', 'Líder', 'Pecado', 'Green Goblin', 'White Fox', 'Misty Knight', 'Yondu', 'Beta Ray Bill', 'Crystal', 'Encantor', 'Red Hulk', 'Sif', 'Angela', 'Ghost Panther', 'Robbie Reyes', 'NOVA (Richard)', 'Phylla-Vel', 'Gata Negra', 'Satana', 'Doutor Voodoo', 'Groot', 'Wong', 'Ancião', 'Proxima', 'Coulson', 'Shuri', 'Morgana', 'Ronan', 'Mbaku', 'Valkyria', 'Mysterio', 'X-23'] },
-            'bax-3': { solador: ['Wanda', 'Ghost Rider', 'Capitã Marvel', 'Thor'], suporte: ['Beta Ray Bill', 'Angela', 'Ghost Panther', 'NOVA (Richard)', 'Phylla-Vel', 'Satana', 'Doutor Voodoo', 'Ronan'] },
-            'bax-4': { solador: ['Gladiador', 'Venom', 'Crescent', 'Nebula', 'Hope'], suporte: ['Treinadora', 'Sif', 'Agente Venom', 'Groot', 'She Hulk', 'Mbaku', 'Valkyria', 'X-23'] },
-            'bax-5': { solador: ['Cable', 'Ciclope', 'Gambit', 'Magneto', 'Starlord', 'Doutor Estranho'], suporte: ['Ciclope', 'Líder', 'Ancião', 'Coulson', 'Mysterio'] },
-            'bax-6': { solador: ['Jean Grey', 'Loki', 'Thanos', 'Mephisto'], suporte: ['Hela', 'Proxima', 'Morgana', 'Antiman'] },
-            'bax-7': { solador: ['Luna Snow', 'Gamora', 'Vampira', 'Miles Morales', 'Winter Soldier'], suporte: ['Nick Fury', 'White Fox', 'Yondu', 'Shuri', 'Misty Knight', 'Wave'] },
-            'bax-8': { solador: ['Hulk', 'Apocalypse', 'Doc Oc'], suporte: ['Abominável', 'Red Hulk'] },
-            'bax-9': { solador: ['Storm', 'Doutor Estranho', 'Luna Snow', 'Gladiador', 'Wanda', 'Jean Grey', 'Magneto', 'Psylocke', 'Hulk', 'Mercenário', 'Gwenpool', 'Ghost Rider', 'Mephisto'], suporte: ['Ciclope', 'Mistica', 'Nick Fury', 'Treinadora', 'Polaris', 'Chama Solar', 'Abominável', 'Líder', 'Pecado', 'Green Goblin', 'White Fox', 'Misty Knight', 'Yondu', 'Beta Ray Bill', 'Crystal', 'Encantor', 'Red Hulk', 'Sif', 'Angela', 'Ghost Panther', 'Robbie Reyes', 'NOVA (Richard)', 'Phylla-Vel', 'Gata Negra', 'Satana', 'Doutor Voodoo', 'Groot', 'Wong', 'Wong', 'Ancião', 'Proxima', 'Coulson', 'Shuri', 'Morgana', 'Ronan', 'Mbaku', 'Valkyria', 'Mysterio', 'X-23'] },
-            'bax-10': { solador: ['Wanda', 'Capitã Marvel'], suporte: ['Angela', 'Phylla-Vel', 'Satana'] },
-            'bax-11': { solador: ['Jean Grey', 'Gwenpool', 'Mistica'], suporte: ['Mistica', 'Pecado', 'Gata Negra', 'Encantor', 'Proxima', 'Morgana'] },
-            'bax-12': { solador: ['Gamora', 'Luna Snow', 'Vampira'], suporte: ['White Fox', 'Shuri', 'Misty Knight', 'Wave', 'X-23'] },
-            'bax-13': { solador: ['Crescent', 'Hope', 'Nebula', 'Treinadora'], suporte: ['Treinadora', 'Sif', 'She Hulk', 'Valkyria', 'X-23'] },
-            'bax-14': { solador: ['Mercenário', 'Mistíca', 'Gwenpool', 'Green Goblin'], suporte: ['Mistica', 'Green Goblin', 'Pecado', 'Zemo', 'Gata Negra'] },
-            'bal-1': { solador: ['Luna Snow', 'Gwenpool'], suporte: ['Shuri', 'Pecado', 'White Fox', 'Misty Knight', 'Wave', 'Gata Negra'] },
-            'bal-2': { solador: ['Doutor Estranho', 'Magneto'], suporte: ['Líder', 'Mysterio'] },
-            'bal-3': { solador: ['Storm', 'Doutor Estranho', 'Luna Snow', 'Gladiador', 'Wanda', 'Jean Grey', 'Magneto', 'Psylocke', 'Hulk', 'Mercenário', 'Gwenpool', 'Ghost Rider', 'Mephisto'], suporte: ['Ciclope', 'Mistica', 'Nick Fury', 'Treinadora', 'Polaris', 'Chama Solar', 'Abominável', 'Líder', 'Pecado', 'Green Goblin', 'White Fox', 'Misty Knight', 'Yondu', 'Beta Ray Bill', 'Crystal', 'Encantor', 'Red Hulk', 'Sif', 'Angela', 'Ghost Panther', 'Robbie Reyes', 'NOVA (Richard)', 'Phylla-Vel', 'Gata Negra', 'Satana', 'Doutor Voodoo', 'Groot', 'Wong', 'Wong', 'Ancião', 'Proxima', 'Coulson', 'Shuri', 'Morgana', 'Ronan', 'Mbaku', 'Valkyria', 'Mysterio', 'X-23'] },
-            'bal-4': { solador: ['Wanda', 'Capitã Marvel', 'Jean Grey'], suporte: ['Hela', 'Angela', 'Proxima', 'Morgana', 'Phylla-Vel', 'Satana'] },
-            'bal-5': { solador: ['Crescent', 'Luna Snow', 'Capitã Marvel', 'Gwenpool', 'Treinadora'], suporte: ['Shuri', 'Treinadora', 'She Hulk', 'Pecado', 'White Fox', 'Morgana', 'Riri Williams', 'Misty Knight', 'Wave', 'Gata Negra'] },
-            'bal-6': { solador: ['Hulk', 'Doc Oc', 'Apocalypse'], suporte: ['Abominável', 'Red Hulk'] },
-            'bal-7': { solador: ['Cable', 'Ciclope', 'Gambit', 'Psylocke', 'Storm'], suporte: ['Ciclope', 'Polaris', 'Crystal'] },
-            'bal-8': { solador: ['Luna Snow', 'Vampira', 'Gamora', 'Mistica', 'Gwenpool'], suporte: ['Shuri', 'Misty Knight', 'Mistica', 'Pecado', 'White Fox', 'Gata Negra', 'Wave', 'X-23'] },
-            'bal-9': { solador: ['Gladiador', 'Starlord', 'Beta Ray Bill', 'Thor'], suporte: ['Starlord', 'Ronan', 'Beta Ray Bill', 'Groot', 'Yondu', 'Rocket'] },
-            'bal-10': { solador: ['Storm', 'Doutor Estranho', 'Luna Snow', 'Gladiador', 'Wanda', 'Jean Grey', 'Magneto', 'Psylocke', 'Hulk', 'Mercenário', 'Gwenpool', 'Ghost Rider', 'Mephisto'], suporte: ['Ciclope', 'Mistica', 'Nick Fury', 'Treinadora', 'Polaris', 'Chama Solar', 'Abominável', 'Líder', 'Pecado', 'Green Goblin', 'White Fox', 'Misty Knight', 'Yondu', 'Beta Ray Bill', 'Crystal', 'Encantor', 'Red Hulk', 'Sif', 'Angela', 'Ghost Panther', 'Robbie Reyes', 'NOVA (Richard)', 'Phylla-Vel', 'Gata Negra', 'Satana', 'Doutor Voodoo', 'Groot', 'Wong', 'Wong', 'Ancião', 'Proxima', 'Coulson', 'Shuri', 'Morgana', 'Ronan', 'Mbaku', 'Valkyria', 'Mysterio', 'X-23'] },
-            'bal-11': { solador: ['Psylocke', 'Storm', 'Vampira'], suporte: ['Polaris', 'Kitty Pride', 'Crystal', 'X-23'] },
-            'bal-12': { solador: ['Loki', 'Knull', 'Thanos'], suporte: ['Hela', 'Encantor', 'Proxima'] },
-            'bal-13': { solador: ['Loki', 'Mephisto', 'Thanos', 'Thor', 'Ghost Rider'], suporte: ['Ghost Panther', 'Ronan', 'Beta Ray Bill', 'Doutor Voodoo', 'Ghost Panther', 'Robbie Reyes', 'NOVA (Richard)'] },
-            'bal-14': { solador: ['Doc Oc', 'Hulk', 'Venom'], suporte: ['Abominável', 'Mbaku', 'Agente Venom', 'Red Hulk'] }
+            'bax-1': { solador: ['Doctor Strange', 'Magneto'], suporte: ['Leader', 'Enchantress', 'Mysterio'] },
+            'bax-2': { solador: ['Storm', 'Doctor Strange', 'Luna Snow', 'Gladiator', 'Scarlet Witch', 'Jean Grey', 'Magneto', 'Psylocke', 'Hulk', 'Bullseye', 'Gwenpool', 'Ghost Rider', 'Mephisto'], suporte: ['Cyclops', 'Mystique', 'Nick Fury', 'Taskmaster', 'Polaris', 'Sun Fire', 'Abomination', 'Leader', 'Sin', 'Green Goblin', 'White Fox', 'Misty Knight', 'Yondu', 'Beta Ray Bill', 'Crystal', 'Enchantress', 'Red Hulk', 'Sif', 'Angela', 'Ghost Panther', 'Ghost Rider (Robbie Reyes)', 'Nova (Richard Rider)', 'Phyla-Vell', 'Black Cat', 'Satana', 'Doctor Voodoo', 'Groot', 'Wong', 'Ancient One', 'Proxima Midnight', 'Phil Coulson', 'Shuri', 'Morgan le Fay', 'Ronan', "M'Baku", 'Valkyrie', 'Mysterio', 'X-23'] },
+            'bax-3': { solador: ['Scarlet Witch', 'Ghost Rider', 'Captain Marvel', 'Thor'], suporte: ['Beta Ray Bill', 'Angela', 'Ghost Panther', 'Nova (Richard Rider)', 'Phyla-Vell', 'Satana', 'Doctor Voodoo', 'Ronan'] },
+            'bax-4': { solador: ['Gladiator', 'Venom', 'Crescent', 'Nebula', 'Hope Summers'], suporte: ['Taskmaster', 'Sif', 'Agent Venom', 'Groot', 'She-Hulk', "M'Baku", 'Valkyrie', 'X-23'] },
+            'bax-5': { solador: ['Cable', 'Cyclops', 'Gambit', 'Magneto', 'Star-Lord', 'Doctor Strange'], suporte: ['Cyclops', 'Leader', 'Ancient One', 'Phil Coulson', 'Mysterio'] },
+            'bax-6': { solador: ['Jean Grey', 'Loki', 'Thanos', 'Mephisto'], suporte: ['Hela', 'Proxima Midnight', 'Morgan le Fay', 'Anti-Man'] },
+            'bax-7': { solador: ['Luna Snow', 'Gamora', 'Rogue', 'Spider-Man (Miles Morales)', 'Winter Soldier'], suporte: ['Nick Fury', 'White Fox', 'Yondu', 'Shuri', 'Misty Knight', 'Wave'] },
+            'bax-8': { solador: ['Hulk', 'Apocalypse', 'Doctor Octopus'], suporte: ['Abomination', 'Red Hulk'] },
+            'bax-9': { solador: ['Storm', 'Doctor Strange', 'Luna Snow', 'Gladiator', 'Scarlet Witch', 'Jean Grey', 'Magneto', 'Psylocke', 'Hulk', 'Bullseye', 'Gwenpool', 'Ghost Rider', 'Mephisto'], suporte: ['Cyclops', 'Mystique', 'Nick Fury', 'Taskmaster', 'Polaris', 'Sun Fire', 'Abomination', 'Leader', 'Sin', 'Green Goblin', 'White Fox', 'Misty Knight', 'Yondu', 'Beta Ray Bill', 'Crystal', 'Enchantress', 'Red Hulk', 'Sif', 'Angela', 'Ghost Panther', 'Ghost Rider (Robbie Reyes)', 'Nova (Richard Rider)', 'Phyla-Vell', 'Black Cat', 'Satana', 'Doctor Voodoo', 'Groot', 'Wong', 'Ancient One', 'Proxima Midnight', 'Phil Coulson', 'Shuri', 'Morgan le Fay', 'Ronan', "M'Baku", 'Valkyrie', 'Mysterio', 'X-23'] },
+            'bax-10': { solador: ['Scarlet Witch', 'Captain Marvel'], suporte: ['Angela', 'Phyla-Vell', 'Satana'] },
+            'bax-11': { solador: ['Jean Grey', 'Gwenpool', 'Mystique'], suporte: ['Mystique', 'Sin', 'Black Cat', 'Enchantress', 'Proxima Midnight', 'Morgan le Fay'] },
+            'bax-12': { solador: ['Gamora', 'Luna Snow', 'Rogue'], suporte: ['White Fox', 'Shuri', 'Misty Knight', 'Wave', 'X-23'] },
+            'bax-13': { solador: ['Crescent', 'Hope Summers', 'Nebula', 'Taskmaster'], suporte: ['Taskmaster', 'Sif', 'She-Hulk', 'Valkyrie', 'X-23'] },
+            'bax-14': { solador: ['Bullseye', 'Mystique', 'Gwenpool', 'Green Goblin'], suporte: ['Mystique', 'Green Goblin', 'Sin', 'Baron Zemo', 'Black Cat'] },
+            'bal-1': { solador: ['Luna Snow', 'Gwenpool'], suporte: ['Shuri', 'Sin', 'White Fox', 'Misty Knight', 'Wave', 'Black Cat'] },
+            'bal-2': { solador: ['Doctor Strange', 'Magneto'], suporte: ['Leader', 'Mysterio'] },
+            'bal-3': { solador: ['Storm', 'Doctor Strange', 'Luna Snow', 'Gladiator', 'Scarlet Witch', 'Jean Grey', 'Magneto', 'Psylocke', 'Hulk', 'Bullseye', 'Gwenpool', 'Ghost Rider', 'Mephisto'], suporte: ['Cyclops', 'Mystique', 'Nick Fury', 'Taskmaster', 'Polaris', 'Sun Fire', 'Abomination', 'Leader', 'Sin', 'Green Goblin', 'White Fox', 'Misty Knight', 'Yondu', 'Beta Ray Bill', 'Crystal', 'Enchantress', 'Red Hulk', 'Sif', 'Angela', 'Ghost Panther', 'Ghost Rider (Robbie Reyes)', 'Nova (Richard Rider)', 'Phyla-Vell', 'Black Cat', 'Satana', 'Doctor Voodoo', 'Groot', 'Wong', 'Ancient One', 'Proxima Midnight', 'Phil Coulson', 'Shuri', 'Morgan le Fay', 'Ronan', "M'Baku", 'Valkyrie', 'Mysterio', 'X-23'] },
+            'bal-4': { solador: ['Scarlet Witch', 'Captain Marvel', 'Jean Grey'], suporte: ['Hela', 'Angela', 'Proxima Midnight', 'Morgan le Fay', 'Phyla-Vell', 'Satana'] },
+            'bal-5': { solador: ['Crescent', 'Luna Snow', 'Captain Marvel', 'Gwenpool', 'Taskmaster'], suporte: ['Shuri', 'Taskmaster', 'She-Hulk', 'Sin', 'White Fox', 'Morgan le Fay', 'Riri Williams', 'Misty Knight', 'Wave', 'Black Cat'] },
+            'bal-6': { solador: ['Hulk', 'Doctor Octopus', 'Apocalypse'], suporte: ['Abomination', 'Red Hulk'] },
+            'bal-7': { solador: ['Cable', 'Cyclops', 'Gambit', 'Psylocke', 'Storm'], suporte: ['Cyclops', 'Polaris', 'Crystal'] },
+            'bal-8': { solador: ['Luna Snow', 'Rogue', 'Gamora', 'Mystique', 'Gwenpool'], suporte: ['Shuri', 'Misty Knight', 'Mystique', 'Sin', 'White Fox', 'Black Cat', 'Wave', 'X-23'] },
+            'bal-9': { solador: ['Gladiator', 'Star-Lord', 'Beta Ray Bill', 'Thor'], suporte: ['Star-Lord', 'Ronan', 'Beta Ray Bill', 'Groot', 'Yondu', 'Rocket Raccoon'] },
+            'bal-10': { solador: ['Storm', 'Doctor Strange', 'Luna Snow', 'Gladiator', 'Scarlet Witch', 'Jean Grey', 'Magneto', 'Psylocke', 'Hulk', 'Bullseye', 'Gwenpool', 'Ghost Rider', 'Mephisto'], suporte: ['Cyclops', 'Mystique', 'Nick Fury', 'Taskmaster', 'Polaris', 'Sun Fire', 'Abomination', 'Leader', 'Sin', 'Green Goblin', 'White Fox', 'Misty Knight', 'Yondu', 'Beta Ray Bill', 'Crystal', 'Enchantress', 'Red Hulk', 'Sif', 'Angela', 'Ghost Panther', 'Ghost Rider (Robbie Reyes)', 'Nova (Richard Rider)', 'Phyla-Vell', 'Black Cat', 'Satana', 'Doctor Voodoo', 'Groot', 'Wong', 'Ancient One', 'Proxima Midnight', 'Phil Coulson', 'Shuri', 'Morgan le Fay', 'Ronan', "M'Baku", 'Valkyrie', 'Mysterio', 'X-23'] },
+            'bal-11': { solador: ['Psylocke', 'Storm', 'Rogue'], suporte: ['Polaris', 'Kitty Pryde', 'Crystal', 'X-23'] },
+            'bal-12': { solador: ['Loki', 'Knull', 'Thanos'], suporte: ['Hela', 'Enchantress', 'Proxima Midnight'] },
+            'bal-13': { solador: ['Loki', 'Mephisto', 'Thanos', 'Thor', 'Ghost Rider'], suporte: ['Ghost Panther', 'Ronan', 'Beta Ray Bill', 'Doctor Voodoo', 'Ghost Rider (Robbie Reyes)', 'Nova (Richard Rider)'] },
+            'bal-14': { solador: ['Doctor Octopus', 'Hulk', 'Venom'], suporte: ['Abomination', "M'Baku", 'Agent Venom', 'Red Hulk'] }
         };
         
-        // Listas de cores para o ranking
+        // CTP ranking labels
         const colorNames = {
-            '#6600CC': 'Fúria Brilhante',
-            '#9966FF': 'Fúria Poderoso',
-            '#CC99FF': 'Fúria Normal',
-            '#CC9900': 'Liberação Brilhante',
-            '#FFFF00': 'Liberação Poderoso',
-            '#FFFF99': 'Liberação Normal',
-            '#CC0099': 'Percepção Brilhante',
-            '#FF00FF': 'Percepção Poderoso',
-            '#FF99FF': 'Percepção Normal',
-            '#0000FF': 'Competição Brilhante',
-            '#0066FF': 'Competição Poderoso',
-            '#3399FF': 'Competição Normal',
+            '#6600CC': 'Brilliant C.T.P. of Rage',
+            '#9966FF': 'Mighty C.T.P. of Rage',
+            '#CC99FF': 'C.T.P. of Rage',
+            '#CC9900': 'Brilliant C.T.P. of Liberation',
+            '#FFFF00': 'Mighty C.T.P. of Liberation',
+            '#FFFF99': 'C.T.P. of Liberation',
+            '#CC0099': 'Brilliant C.T.P. of Insight',
+            '#FF00FF': 'Mighty C.T.P. of Insight',
+            '#FF99FF': 'C.T.P. of Insight',
+            '#0000FF': 'Brilliant C.T.P. of Competition',
+            '#0066FF': 'Mighty C.T.P. of Competition',
+            '#3399FF': 'C.T.P. of Competition',
         };
 
-        // Carrega as listas de personagens do localStorage ou usa o padrão
+        // Load saved lists or defaults
         let customLists = {};
         const loadCustomLists = () => {
             try {
                 const storedLists = localStorage.getItem('customLists');
                 if (storedLists) {
-                    customLists = JSON.parse(storedLists);
+                    const saved = JSON.parse(storedLists);
+                    customLists = structuredClone(defaultCustomLists);
+                    for (const [key, day] of Object.entries(customLists)) {
+                        for (const role of ['solador', 'suporte']) {
+                            const names = saved?.[key]?.[role];
+                            if (Array.isArray(names)) day[role] = names.filter(name => typeof name === 'string');
+                        }
+                    }
+                    localizeSavedLists(customLists);
                 } else {
                     customLists = JSON.parse(JSON.stringify(defaultCustomLists)); // Deep copy
                     saveCustomLists();
                 }
             } catch (e) {
-                console.error('Erro ao carregar do localStorage:', e);
+                console.warn('Invalid saved lists', e);
                 customLists = JSON.parse(JSON.stringify(defaultCustomLists)); // Deep copy on error
             }
         };
@@ -707,11 +815,11 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             try {
                 localStorage.setItem('customLists', JSON.stringify(customLists));
             } catch (e) {
-                console.error('Erro ao salvar no localStorage:', e);
+                console.error('Error saving to localStorage:', e);
             }
         };
 
-        const daysOfWeek = ['QUI', 'SEX', 'SÁB', 'DOM', 'SEG', 'TER', 'QUA'];
+        const daysOfWeek = ['THU', 'FRI', 'SAT', 'SUN', 'MON', 'TUE', 'WED'];
         
         const isColorLight = (hex) => {
             if (!hex || typeof hex !== 'string' || hex.length < 4) return false;
@@ -838,7 +946,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             
             const searchInput = document.createElement('input');
             searchInput.type = 'text';
-            searchInput.placeholder = 'Pesquisar...';
+            searchInput.placeholder = 'Search...';
             searchInput.className = 'w-full p-2 sticky top-0 border-b outline-none character-search-input';
             searchInput.style.borderColor = 'var(--accent-teal)';
             searchInput.style.backgroundColor = 'var(--bg-secondary)';
@@ -870,7 +978,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             input.addEventListener('click', (e) => {
                 e.stopPropagation();
                 
-                // Fecha qualquer paleta de cores ou dropdown abertos
+                // Close any existing picker
                 document.querySelector('.mobile-color-palette')?.remove();
                 document.querySelector('.active-dropdown')?.remove();
 
@@ -903,16 +1011,18 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                 (1 << 24 | parseInt(result[1]) << 16 | parseInt(result[2]) << 8 | parseInt(result[3])).toString(16).slice(1).toUpperCase() : rgb;
         };
         
+        const escapeHtml = value => String(value).replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
         const createTableElement = (data, colors, tableType, charactersByRole, forExport = false) => {
             if (!data || data.length === 0) {
-                return '<p class="text-center" style="color: var(--text-secondary);">Nenhum dado para exibir.</p>';
+                return '<p class="text-center" style="color: var(--text-secondary);">No data to display.</p>';
             }
 
             const titleContent = `
                 <div class="flex items-center gap-3">
-                    ${tableType.toLowerCase() === 'bax' ? '<img src="https://thanosvibs.money/static/random/frostbeast_silence.png" alt="Frost Beast" class="h-8 w-8 rounded-full object-cover border-2 border-slate-500">' : ''}
-                    ${tableType.toLowerCase() === 'bal' ? '<img src="https://thanosvibs.money/static/random/surtur_snare.png" alt="Surtur" class="h-8 w-8 rounded-full object-cover border-2 border-slate-500">' : ''}
-                    <h2 class="text-xl font-bold text-[var(--accent-teal)]">${tableType.toUpperCase()}</h2>
+                    <span class="text-sm" style="color: var(--text-secondary);">${tableType === 'bax' ? 'Frost Beast' : 'Surtur'}</span>
+                    <h2 class="text-xl font-bold text-[var(--accent-teal)]">${battleModeLabel(tableType)}</h2>
                 </div>`;
 
             let tableHtml = `<div class="rounded-lg floating-effect"
@@ -920,17 +1030,17 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                                 <div class="flex flex-col sm:flex-row justify-between items-center p-4 border-b"
                                      style="border-color: var(--border-secondary);">
                                     ${titleContent}
-                                    ${!forExport ? `<button id="clear-${tableType}-button" class="px-3 py-1 bg-[var(--accent-red)] text-white text-sm font-semibold rounded-md shadow-md hover:bg-red-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-500">Limpar Cores</button>` : ''}
+                                    ${!forExport ? `<button id="clear-${tableType}-button" class="px-3 py-1 bg-[var(--accent-red)] text-white text-sm font-semibold rounded-md shadow-md hover:bg-red-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-500">Clear Colors</button>` : ''}
                                 </div>
                                 <div class="overflow-x-auto">
                                     <table class="w-full text-sm text-left" style="color: var(--text-primary);">
                                         <thead class="text-xs uppercase" style="color: var(--accent-teal); background-color: var(--bg-table-header);">
                                             <tr>
-                                                <th scope="col" class="px-3 py-3">Dia</th>
-                                                <th scope="col" class="px-3 py-3">Restrição</th>
-                                                <th scope="col" class="px-3 py-3">Solador</th>
-                                                <th scope="col" class="px-3 py-3">Suporte 1</th>
-                                                <th scope="col" class="px-3 py-3">Suporte 2</th>
+                                                <th scope="col" class="px-3 py-3">Day</th>
+                                                <th scope="col" class="px-3 py-3">Restriction</th>
+                                                <th scope="col" class="px-3 py-3">Damage Dealer</th>
+                                                <th scope="col" class="px-3 py-3">Support 1</th>
+                                                <th scope="col" class="px-3 py-3">Support 2</th>
                                             </tr>
                                         </thead>
                                         <tbody>`;
@@ -939,7 +1049,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                 const dayOfWeek = daysOfWeek[rowIndex % 7];
                 tableHtml += `<tr class="border-b hover:bg-[var(--bg-card-hover)]" style="border-color: var(--border-secondary);">
                                 <td class="px-3 py-3 font-medium whitespace-nowrap">${rowData['Dia']} - ${dayOfWeek}</td>
-                                <td class="px-3 py-3">${rowData['Restrição']}</td>`;
+                                <td class="px-3 py-3">${escapeHtml(rowData['Restrição'])}</td>`;
                 
                 ['Solador', 'Suporte 1', 'Suporte 2'].forEach((header, colIndexOffset) => {
                     const colIndex = colIndexOffset + 2;
@@ -948,7 +1058,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                     const cellTextColor = isColorLight(cellColor) ? '#0f172a' : '#f8fafc';
 
                     if (forExport) {
-                        tableHtml += `<td class="px-3 py-3" style="background-color: ${cellColor}; color: ${cellTextColor};">${rowData[header]}</td>`;
+                        tableHtml += `<td class="px-3 py-3" style="background-color: ${cellColor}; color: ${cellTextColor};">${escapeHtml(rowData[header])}</td>`;
                     } else {
                         tableHtml += `<td class="px-3 py-3" data-row-index="${rowIndex}" data-col-index="${colIndex}" data-table-type="${tableType}" id="${cellKey}" style="background-color: ${cellColor};">
                                         <div id="dropdown-container-${cellKey}"></div>
@@ -1010,16 +1120,16 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                 palette.appendChild(itemContainer);
             });
             
-            // Adiciona a paleta ao body para calcular suas dimensões
+            // Measure after attaching to the document
             document.body.appendChild(palette);
             const paletteRect = palette.getBoundingClientRect();
             
-            // Posicionar a paleta
+            // Position the palette
             const rect = cell.getBoundingClientRect();
             let left = rect.left + window.scrollX;
-            let top = rect.bottom + window.scrollY + 5; // Posição inicial abaixo da célula
+            let top = rect.bottom + window.scrollY + 5; // Start below the cell
             
-            // Ajustar para não sair da tela
+            // Keep the palette on screen
             if (left + paletteRect.width > window.innerWidth) {
                 left = window.innerWidth - paletteRect.width - 10;
             }
@@ -1036,7 +1146,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             palette.style.left = `${left}px`;
             palette.style.top = `${top}px`;
             
-            // Remover a paleta ao clicar fora dela
+            // Dismiss on outside clicks
             const removePalette = (e) => {
                 if (!palette.contains(e.target) && e.target !== cell) {
                     palette.remove();
@@ -1044,7 +1154,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                     document.removeEventListener('contextmenu', removePalette, true);
                 }
             };
-            // Usar 'true' para capturar o evento antes que outros listeners o façam
+            // Capture before other click handlers
             setTimeout(() => {
                 document.addEventListener('click', removePalette, true);
                 document.addEventListener('contextmenu', removePalette, true);
@@ -1061,15 +1171,15 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                         
                         if (!cell) return;
                         
-                        // Evento para remover cor (funciona em desktop e mobile)
+                        // Double-click or double-tap to remove
                         cell.ondblclick = () => {
                             const characterName = getCharacterNameFromCell(tableType, rowIndex, colIndex);
                             
                             if (characterName) {
-                                // Remove CTP do personagem (todas as instâncias)
+                                // Clear all occurrences
                                 removeCtpFromCharacter(characterName);
                             } else {
-                                // Fallback para remover cor da célula individual
+                                // Clear an unnamed cell
                                 delete tableData[tableType].colors[cellId];
                                 cell.style.backgroundColor = '';
                                 const input = cell.querySelector('input');
@@ -1078,22 +1188,23 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                             updateAllTables();
                         };
                         
-                        // Lógica de arrastar e soltar (apenas para desktop)
+                        // Desktop drag and drop
                         cell.ondragover = (event) => event.preventDefault();
                         cell.ondrop = (event) => {
                             event.preventDefault();
                             const color = event.dataTransfer.getData('text/plain');
+                            if (!Object.hasOwn(colorNames, color)) return;
                             const targetCell = event.target.closest('td');
                             if (targetCell) applyColorToCell(targetCell, color);
                         };
 
-                        // Lógica de segurar para colorir (mobile) e clique direito (desktop)
+                        // Long press or right-click
                         let pressTimer;
                         cell.addEventListener('touchstart', (e) => {
                             pressTimer = window.setTimeout(() => {
                                 e.preventDefault();
                                 createMobileColorPalette(cell);
-                            }, 500); // 500ms para um toque longo
+                            }, 500); // Long press threshold
                         });
                         cell.addEventListener('touchend', () => {
                             clearTimeout(pressTimer);
@@ -1121,25 +1232,10 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                             }
                             
                             const dropdown = createSearchableDropdown(optionsList, rowData[header], (selected) => {
-                                // Guarda a cor atual da célula se houver
-                                const currentCellKey = `${rowIndex}-${colIndex}-${tableType}`;
-                                const currentColor = tableData[tableType].colors[currentCellKey];
-                                
-                                // Atualiza o dado diretamente na estrutura de dados
-                                const oldCharacter = tableData[tableType].data[rowIndex][header];
-                                tableData[tableType].data[rowIndex][header] = selected;
-                                
-                                // Se havia uma cor aplicada e o personagem mudou
-                                if (currentColor && oldCharacter !== selected) {
-                                    // Remove a cor do personagem antigo
-                                    if (oldCharacter) {
-                                        removeCtpFromCharacter(oldCharacter);
-                                    }
-                                    
-                                    // Aplica a cor ao novo personagem
-                                    if (selected) {
-                                        applyCtpToCharacter(selected, currentColor);
-                                    }
+                                if (rowData[header] !== selected) {
+                                    rowData[header] = selected;
+                                    delete tableData[tableType].colors[cellId];
+                                    syncCharacterCtpOnLoad();
                                 }
                                 updateAllTables();
                             }, cell);
@@ -1151,11 +1247,11 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                 const clearButton = document.getElementById(`clear-${tableType}-button`);
                 if (clearButton) {
                     clearButton.addEventListener('click', () => {
-                        showConfirmModal(`Tem certeza de que deseja limpar todas as cores da tabela ${tableType.toUpperCase()}?`, () => {
+                        showConfirmModal(`Are you sure you want to clear all colors from the ${battleModeLabel(tableType)} table?`, () => {
                             tableData[tableType].colors = {};
                             updateAllTables();
                             saveProgress();
-                            showMessage(`Cores de ${tableType.toUpperCase()} limpas.`, 'success');
+                            showMessage(`${battleModeLabel(tableType)} colors cleared.`, 'success');
                         });
                     });
                 }
@@ -1163,14 +1259,14 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
         };
 
         const exportCombinedImage = () => {
-            const nickname = document.getElementById('nickname-input').value || 'Jogador';
-            showMessage('Gerando imagem, aguarde...', 'info');
+            const nickname = document.getElementById('nickname-input').value || 'Player';
+            showMessage('Generating image...', 'info');
 
-            // Container temporário para a renderização da imagem
+            // Temporary export container
             const tempContainer = document.createElement('div');
             tempContainer.style.position = 'absolute';
             tempContainer.style.left = '-9999px';
-            // Ajusta a largura automaticamente ao conteúdo para evitar espaços em branco
+            // Fit the content width
             tempContainer.style.width = 'auto';
             tempContainer.style.display = 'inline-block';
             tempContainer.style.padding = '40px';
@@ -1178,23 +1274,23 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             tempContainer.style.color = getComputedStyle(document.body).getPropertyValue('--text-primary');
             document.body.appendChild(tempContainer);
 
-            // Estrutura do cabeçalho com o Nick como título principal e BAX | BAL embaixo
+            // Show the nickname above both modes
             const headerHtml = `
                 <div class="text-center mb-8">
-                    <h1 class="text-5xl font-extrabold" style="color: var(--accent-teal);">${nickname}</h1>
-                    <h2 class="text-2xl font-bold tracking-wider mt-2" style="color: var(--text-secondary);">BAX | BAL</h2>
+                    <h1 class="text-5xl font-extrabold" style="color: var(--accent-teal);">${escapeHtml(nickname)}</h1>
+                    <h2 class="text-2xl font-bold tracking-wider mt-2" style="color: var(--text-secondary);">ABX | ABL</h2>
                 </div>
             `;
             tempContainer.innerHTML = headerHtml;
 
-            // Obter dados das tabelas
+            // Build both schedules
             const charactersByRole = getCharactersByRole(tableData.bax.data, tableData.bal.data);
             const baxHtml = createTableElement(tableData.bax.data, tableData.bax.colors, 'bax', charactersByRole, true);
             const balHtml = createTableElement(tableData.bal.data, tableData.bal.colors, 'bal', charactersByRole, true);
 
-            // Wrapper para as tabelas lado a lado
+            // Side-by-side tables
             const tablesWrapper = document.createElement('div');
-            // Usando classes do Tailwind para flexbox
+            // Tailwind flex layout
             tablesWrapper.className = 'flex gap-8'; 
             tablesWrapper.innerHTML = `
                 <div>${baxHtml}</div>
@@ -1202,27 +1298,27 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             `;
             tempContainer.appendChild(tablesWrapper);
 
-            // Renderizar com html2canvas
+            // Render the PNG
             html2canvas(tempContainer, {
                 useCORS: true,
                 backgroundColor: getComputedStyle(document.body).getPropertyValue('--bg-primary'),
-                // Aumentar a escala pode melhorar a qualidade final da imagem
+                // Render at double resolution
                 scale: 2 
             }).then(canvas => {
                 const link = document.createElement('a');
                 link.href = canvas.toDataURL('image/png');
                 link.download = `CTPS_${nickname}.png`;
                 link.click();
-                showMessage('Imagem exportada com sucesso!', 'success');
+                showMessage('Image exported successfully!', 'success');
             }).catch(e => {
-                showMessage('Erro ao gerar imagem: ' + e.message, 'error');
+                showMessage('Error generating image: ' + e.message, 'error');
                 console.error("html2canvas error:", e);
             }).finally(() => {
                 document.body.removeChild(tempContainer);
             });
         };
         
-        // Funções para rastreamento de CTP cross-day
+        // Cross-day CTP tracking
         const getCharacterNameFromCell = (tableType, rowIndex, colIndex) => {
             const data = tableData[tableType].data[rowIndex];
             if (!data) return null;
@@ -1253,17 +1349,17 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
         const applyCtpToCharacter = (characterName, color) => {
             if (!characterName) return;
             
-            // Atualiza o mapeamento do personagem
+            // Update the character assignment
             if (color) {
                 characterCtpMapping[characterName] = color;
             } else {
                 delete characterCtpMapping[characterName];
             }
             
-            // Encontra todas as células com este personagem
+            // Locate all occurrences
             const cells = findAllCellsForCharacter(characterName);
             
-            // Aplica a cor a todas as células
+            // Apply to every matching cell
             cells.forEach(({ cellKey, tableType }) => {
                 if (color) {
                     tableData[tableType].colors[cellKey] = color;
@@ -1271,7 +1367,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                     delete tableData[tableType].colors[cellKey];
                 }
                 
-                // Atualiza a célula visualmente
+                // Update the visible cell
                 const cellElement = document.getElementById(cellKey);
                 if (cellElement) {
                     cellElement.style.backgroundColor = color || '';
@@ -1288,8 +1384,9 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
         };
         
         const syncCharacterCtpOnLoad = () => {
-            // Sincroniza o mapeamento baseado nas cores existentes nas células
-            const tempMapping = {};
+            // Rebuild assignments from saved colours
+            const tempMapping = Object.create(null);
+            const conflicts = new Set();
             
             ['bax', 'bal'].forEach(tableType => {
                 tableData[tableType].data.forEach((rowData, rowIndex) => {
@@ -1300,21 +1397,24 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                         const characterName = rowData[header];
                         
                         if (color && characterName) {
-                            // Se já existe um mapeamento diferente, remove a cor da célula
+                            // Preserve conflicting saved colours until the user explicitly assigns a CTP.
                             if (tempMapping[characterName] && tempMapping[characterName] !== color) {
-                                delete tableData[tableType].colors[cellKey];
-                            } else {
-                                tempMapping[characterName] = color;
+                                conflicts.add(characterName);
                             }
+                            tempMapping[characterName] = color;
                         }
                     });
                 });
             });
             
-            // Atualiza o mapeamento global
+            // Exclude ambiguous assignments
+            for (const name of conflicts) delete tempMapping[name];
+            if (conflicts.size) {
+                showMessage('Conflicting CTPs excluded from ranking. Reassign to resolve: ' + [...conflicts].join(', '), 'info');
+            }
             characterCtpMapping = tempMapping;
             
-            // Aplica as cores consistentemente
+            // Propagate consistent assignments
             for (const characterName in characterCtpMapping) {
                 applyCtpToCharacter(characterName, characterCtpMapping[characterName]);
             }
@@ -1323,14 +1423,14 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
         const applyColorToCell = (cell, color) => {
             const { rowIndex, colIndex, tableType } = cell.dataset;
             
-            // Sempre usar rastreamento cross-day
+            // Apply across days
             const characterName = getCharacterNameFromCell(tableType, parseInt(rowIndex), parseInt(colIndex));
             
             if (characterName) {
-                // Aplicar CTP ao personagem (todas as instâncias)
+                // Update every occurrence
                 applyCtpToCharacter(characterName, color);
             } else {
-                // Fallback para colorir célula individual se não conseguir identificar personagem
+                // Colour an unnamed cell only
                 const cellKey = `${rowIndex}-${colIndex}-${tableType}`;
                 cell.style.backgroundColor = color;
                 tableData[tableType].colors[cellKey] = color;
@@ -1359,7 +1459,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             overlay.addEventListener('click', toggleMenu);
         };
         
-        // Funções para Gerenciar Personagens
+        // Character management
         let currentManageDay = '';
 
         const manageModal = document.getElementById('manage-characters-modal');
@@ -1389,8 +1489,8 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             li.className = 'flex justify-between items-center p-2 rounded-md';
             li.style.backgroundColor = 'var(--bg-card-hover)';
             li.innerHTML = `
-                <span style="color: var(--text-primary);">${charName}</span>
-                <button class="remove-char-btn text-[var(--accent-red)] hover:text-red-500 font-bold leading-none p-1 transition-colors duration-200" data-role="${role}" data-name="${charName}">
+                <span style="color: var(--text-primary);">${escapeHtml(charName)}</span>
+                <button class="remove-char-btn text-[var(--accent-red)] hover:text-red-500 font-bold leading-none p-1 transition-colors duration-200" data-role="${role}" data-name="${escapeHtml(charName)}">
                     &times;
                 </button>
             `;
@@ -1412,9 +1512,9 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                 list.sort();
                 populateManagementModal(currentManageDay);
                 input.value = '';
-                showMessage(`${charName} adicionado à lista.`, 'success');
+                showMessage(`${charName} added to the list.`, 'success');
             } else {
-                showMessage(`${charName} já existe na lista.`, 'info');
+                showMessage(`${charName} is already in the list.`, 'info');
             }
         };
 
@@ -1425,14 +1525,14 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                 if (index > -1) {
                     list.splice(index, 1);
                     populateManagementModal(currentManageDay);
-                    showMessage(`${charName} removido da lista.`, 'info');
+                    showMessage(`${charName} removed from the list.`, 'info');
                 }
             }
         };
 
-        // --- Funções de Ranking ---
+        // Rankings
         const calculateCharacterRanking = () => {
-            const ranking = {};
+            const ranking = Object.create(null);
             const tables = [tableData.bax.data, tableData.bal.data];
             tables.forEach(table => {
                 table.forEach(row => {
@@ -1448,13 +1548,13 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
         };
 
         const calculateColorRanking = () => {
-            const ranking = {};
+            const ranking = Object.create(null);
             
-            // Use o mapeamento de personagens (characterCtpMapping) para contar CTPs únicos, que é a fonte da verdade.
+            // Count each equipped character once
             for (const characterName in characterCtpMapping) {
                 const color = characterCtpMapping[characterName];
                 if (color && color.length > 0) {
-                    const colorName = colorNames[color] || 'Cor desconhecida';
+                    const colorName = colorNames[color] || 'Unknown color';
                     ranking[colorName] = (ranking[colorName] || 0) + 1;
                 }
             }
@@ -1480,12 +1580,12 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                             <tbody>
             `;
             if (data.length === 0) {
-                html += `<tr><td colspan="2" class="px-3 py-3 text-center" style="color: var(--text-secondary);">Nenhum dado para exibir.</td></tr>`;
+                html += `<tr><td colspan="2" class="px-3 py-3 text-center" style="color: var(--text-secondary);">No data to display.</td></tr>`;
             } else {
                 data.forEach(([name, count], index) => {
                     html += `
                         <tr class="border-b hover:bg-[var(--bg-card-hover)]" style="border-color: var(--border-secondary);">
-                            <td class="px-3 py-2 font-medium whitespace-nowrap">${index + 1}. ${name}</td>
+                            <td class="px-3 py-2 font-medium whitespace-nowrap">${index + 1}. ${escapeHtml(name)}</td>
                             <td class="px-3 py-2 text-right">${count}</td>
                         </tr>
                     `;
@@ -1506,8 +1606,8 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             const characterRanking = calculateCharacterRanking();
             const colorRanking = calculateColorRanking();
             
-            const characterTable = createRankingTableHtml('Ranking de Personagens', ['Personagem', 'Contagem'], characterRanking);
-            const colorTable = createRankingTableHtml('Ranking de CTPs', ['CTP', 'Contagem'], colorRanking);
+            const characterTable = createRankingTableHtml('Character Ranking', ['Character', 'Count'], characterRanking);
+            const colorTable = createRankingTableHtml('CTP Ranking', ['CTP', 'Count'], colorRanking);
             
             rankingContainer.innerHTML = characterTable + colorTable;
         };
@@ -1530,23 +1630,24 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                 themeIconPath.setAttribute('d', "M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z");
             }
             localStorage.setItem('theme', theme);
-            updateAllTables(); // Re-render tables to apply new colors
+            renderTables();
+            renderRankingTables();
         };
 
 
-        // Inicialização do aplicativo
+        // Startup
         document.addEventListener('DOMContentLoaded', () => {
-            // Inicializa os dados da tabela apenas uma vez na carga da página
+            // Seed the default schedules
             tableData.bax.data = parseCsv(baxCsv).data;
             tableData.bal.data = parseCsv(balCsv).data;
 
             loadCustomLists();
             loadProgress();
             
-            // Sincroniza o mapeamento de CTP por personagem
+            // Restore CTP assignments
             syncCharacterCtpOnLoad();
             
-            // Aplica o tema salvo ou o padrão
+            // Restore the saved theme
             const savedTheme = localStorage.getItem('theme') || 'dark';
             applyTheme(savedTheme);
 
@@ -1557,11 +1658,16 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             });
 
              document.getElementById('reset-selections-btn').addEventListener('click', () => {
-                showConfirmModal('Tem certeza que deseja redefinir todas as seleções de personagens para o padrão?', () => {
+                showConfirmModal('Are you sure you want to reset all character selections to their defaults?', () => {
                     tableData.bax.data = parseCsv(baxCsv).data;
                     tableData.bal.data = parseCsv(balCsv).data;
+                    for (const mode of ['bax', 'bal']) tableData[mode].colors = {};
+                    for (const [name, color] of Object.entries(characterCtpMapping)) {
+                        applyCtpToCharacter(name, color);
+                    }
+                    syncCharacterCtpOnLoad();
                     updateAllTables();
-                    showMessage('Seleções de personagens redefinidas.', 'success');
+                    showMessage('Character selections reset.', 'success');
                 });
             });
 
@@ -1569,27 +1675,27 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
 
             document.getElementById('manual-save-button').addEventListener('click', () => {
                 saveProgress();
-                showMessage('Progresso salvo manualmente!', 'success');
+                showMessage('Progress saved!', 'success');
             });
 
             document.getElementById('manage-characters-button').addEventListener('click', () => {
                 manageModal.classList.remove('hidden');
-                // Preencher o select do modal com todas as opções
+                // List days from both schedules
                 daySelect.innerHTML = '';
                 tableData.bax.data.forEach(row => {
                     const option = document.createElement('option');
                     option.value = `bax-${row.Dia}`;
-                    option.textContent = `BAX - Dia ${row.Dia}`;
+                    option.textContent = `ABX - Day ${row.Dia}`;
                     daySelect.appendChild(option);
                 });
                 tableData.bal.data.forEach(row => {
                     const option = document.createElement('option');
                     option.value = `bal-${row.Dia}`;
-                    option.textContent = `BAL - Dia ${row.Dia}`;
+                    option.textContent = `ABL - Day ${row.Dia}`;
                     daySelect.appendChild(option);
                 });
                 
-                // Popula a modal com o primeiro dia por padrão
+                // Start on the first day
                 populateManagementModal(daySelect.value);
             });
 
@@ -1599,7 +1705,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
             addSoladorBtn.addEventListener('click', () => handleAddCharacter('solador'));
             addSuporteBtn.addEventListener('click', () => handleAddCharacter('suporte'));
 
-            // Use delegação de eventos para os botões de remover
+            // Delegate remove actions
             soladorList.addEventListener('click', (e) => {
                 if (e.target.classList.contains('remove-char-btn')) {
                     const role = e.target.dataset.role;
@@ -1619,14 +1725,14 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
                 saveCustomLists();
                 manageModal.classList.add('hidden');
                 updateAllTables();
-                showMessage('Listas de personagens salvas!', 'success');
+                showMessage('Character lists saved!', 'success');
             });
             cancelManageBtn.addEventListener('click', () => {
                 manageModal.classList.add('hidden');
-                loadCustomLists(); // Recarrega os dados para descartar alterações
+                loadCustomLists(); // Discard unsaved edits
             });
 
-            // Adiciona a funcionalidade de clique para remover o atributo readonly
+            // Unlock the nickname on click
             const nicknameInput = document.getElementById('nickname-input');
             nicknameInput.addEventListener('click', () => {
                 nicknameInput.removeAttribute('readonly');
@@ -1639,7 +1745,7 @@ Dia,Restrição,Solador,Suporte 1,Suporte 2
 
             setupMobileMenu();
             
-            // Lógica de arrastar e soltar para desktop, usando delegação de eventos
+            // Delegate desktop drag events
             if (window.innerWidth >= 768) {
                 const colorPalette = document.getElementById('color-palette');
                 if (colorPalette) {
