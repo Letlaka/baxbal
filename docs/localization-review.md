@@ -1,6 +1,8 @@
-# LOC-01 review · 2026-12-14
+# LOC-01 · English localisation and save compatibility
 
-Reviewed the README and single-page diff from 8b5baef through 4e90508 and 1523d8c. No remaining Portuguese UI copy found. Legacy row headings and role keys are internal. CSV defaults, daily choices, colour lookup, browser rendering, rankings, local persistence and html2canvas export remain in index.html. No new runtime dependencies.
+The initial review covered the original `8b5baef` page and the English changes through `7bb0f16`, the head of [draft PR #1](https://github.com/Letlaka/baxbal/pull/1). The daily guide retains those migrations. Later commits added a second schedule, interface language choices and separate static scripts. See [architecture](architecture.md) for the current file and storage layout.
+
+English is the default. The language selector changes many labels and weekdays in Portuguese and Spanish. Names, some prompts and export text remain English. Changing language reloads the page and keeps the same internal row keys. The original review predates these language controls.
 
 ## Name evidence
 
@@ -15,12 +17,30 @@ Compared the English choices against the [ThanosVibs roster](https://thanosvibs.
 | Coulson, Hope, Rocket, Zemo, She Hulk | Phil Coulson, Hope Summers, Rocket Raccoon, Baron Zemo, She-Hulk |
 | NOVA (Richard), Robbie Reyes, Miles Morales | Nova (Richard Rider), Ghost Rider (Robbie Reyes), Spider-Man (Miles Morales) |
 
-**Open identity** — Chama Solar remains provisionally displayed as Sun Fire from the draft. Neither that label nor Sunfire matched the roster. Do not merge it into Sun Bird or Sunspot. Seek a Portuguese and English in-game comparison or confirmation from the original author. Encantor and Treinadora also need bilingual confirmation. Exact matches to known shorthand in custom names are indistinguishable from legacy recommendations.
+### Owner-approved labels
 
-Netmarble documents [Competition](https://forum.netmarble.com/futurefight_en/view/76/1856660), [Liberation and its grades](https://forum.netmarble.com/futurefight_en/view/2196/1823916) and [Insight](https://forum.netmarble.com/futurefight_en/view/2196/1789072). The [community CTP reference](https://www.thanosvibs.money/ctp) covers all four including Rage. Tooltips and ranking labels use C.T.P. of followed by the item name with Mighty or Brilliant for reforged grades. Sidebar N means normal. No full inventory or patch currency claim.
+On 15 December 2026 the owner accepted the following English labels. Of the 78 distinct names in the original profile’s default lists, 77 matched the English community snapshot directly.
 
-## Compatibility and acceptance
+| Legacy name | English display | Evidence and decision |
+|---|---|---|
+| Encantor | Enchantress | [Netmarble](https://forum.netmarble.com/futurefight_en/view/2196/1664500) uses this English spelling. The roster’s Blast, Alien, Female and Villain attributes fit the original Extreme 1, Extreme 11 and Legend 12 lists. |
+| Treinadora | Taskmaster | [Disney Brazil](https://imprensa.disney.com.br/novidades/com-vi%C3%BAva-negra-e-soldado-invernal-conhe%C3%A7a-o-novo-grupo-de-antiher%C3%B3is-da-marvel) names the Thunderbolts character Treinadora. [Netmarble’s May patch](https://forum.netmarble.com/futurefight_en/view/2196/1851642) identifies the Taskmaster uniform. Its Combat, Female and Human attributes fit the original team context. |
+| Chama Solar | Sun Fire | Retained as a legacy label by owner decision. There is no matching character in the community dataset. Keep this name separate from Sun Bird and Sunspot and preserve its saved selections. |
 
-Keep progressData, customLists and theme. Apply exact aliases, deduplicate choices in first-seen order and keep unknown text literal. Merge usable fields by original day position. Leave malformed progress untouched on initial render. Explicit saves replace the stored snapshot. Assignments live in cells. A character absent from every selected team has no independent equipment record. Conflicting colours remain in their cells and are excluded from equipment counts until reassignment. The legacy clear-mode action and reset during unresolved conflicts need further review.
+The mixed Portuguese and English Agent Venom label now displays as **Guardians of the Galaxy** in the picker, team previews and exports. Old labels map to the same form when loading a save or restoring a backup.
 
-[Regression results](testing.md) support review. Acceptance remains open pending terminology and visual review. Start AUD-01 from the accepted revision. No merger or deployment authorised. Upstream attribution remains in the README. No licence file was present in the checkout and GitHub reported no detected upstream licence. Obtain code and artwork permissions separately before publishing.
+The 48-choice palette preserves the first 18 colour IDs, including the original 12. Each of 16 groups has Brilliant, Mighty and Normal. The normal tooltip omits a grade prefix. See the [catalogue review](thanosvibs-review.md) and [official Ascent notice](patches.md).
+
+The two confirmed round 21 forms no longer display pending warnings.
+
+## Save migration
+
+- Original progress and lists use `progressData` and `customLists`. Original CSV headings and role keys remain in Portuguese for compatibility. The UI displays ABX and ABL. The separate reference profile also displays ABI.
+- Known aliases use exact matches. Unknown names stay literal. List deduplication keeps the first occurrence. Repeated migration is covered by [tests/legacy.cjs](../tests/legacy.cjs).
+- Loading overlays usable fields on the defaults for each mode and row. A conflicting day number prevents that row from being applied. Invalid progress falls back to defaults. Saving later can replace the stored snapshot.
+- The original defect collapsed two differently coloured Mystique aliases into a single assignment. The corrected implementation preserves conflicting cells and omits that character from CTP counts until explicit reassignment. Back up before clearing or resetting.
+- Original assignments are cell-based. Only the reference profile has a separate equipment map for characters removed from all teams. Neither profile converts the other profile’s selections.
+
+## Acceptance
+
+LOC-01 is complete for the English interface and legacy saves. The owner approved the three labels and the [browser suite](testing.md#english-interface-review) passed in Chromium and Firefox. Portuguese and Spanish coverage remains partial. The [draft PR](https://github.com/Letlaka/baxbal/pull/1) covers only the earlier work.

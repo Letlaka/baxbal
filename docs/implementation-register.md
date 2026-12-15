@@ -1,16 +1,27 @@
 # Implementation register
 
-| ID and scope | Status | Branch | PR | Dependencies | Acceptance criteria | Validation results | Outstanding issues |
+Show the active day’s teams and restrictions, let players choose uniforms and assign CTPs. Use ThanosVibs only to cross-check data for existing register actions. Skill rotations, damage calculators and extra planning tools are outside scope.
+
+Application baseline reviewed on 15 December 2026 on `codex/guide-closeout`. Branches identify where the relevant work was introduced. PR references reflect the 14 December review, when [draft #1](https://github.com/Letlaka/baxbal/pull/1) was the only open PR observed. A dash means no PR identified. See the [plan](implementation-plan.md) for revision history.
+
+| ID and scope | Status | Development branch | PR | Dependencies | Acceptance criteria | Validation results | What closes the action |
 |---|---|---|---|---|---|---|---|
-| LOC-01 English UI and saves | Under Review | feature/english-localization | [1](https://github.com/Letlaka/baxbal/pull/1) | original saves and terminology | English UI, intact selections and colours, passing browsers | [Legacy and browser checks passed](testing.md) | [Alias evidence and visual review](localization-review.md) |
-| AUD-01 public feature comparison | Not Started | chore/live-site-assessment | — | accepted LOC-01 | observed matrix with evidence, priorities and gaps | — | live inspection |
-| DATA-01 character sources | Not Started | chore/character-data-assessment | — | AUD-01 | independently dated patch and missing roster/uniform inventory | — | source rights |
-| DATA-02 static data | Not Started | refactor/static-data | — | DATA-01 | unique IDs, validated references, compatible saves | — | file loading |
-| FEAT-01 parity | Not Started | feature/live-site-parity | — | AUD-01, DATA-02 | confirmed features and safe backup round trips | — | ABI evidence |
-| DATA-03 roster | Not Started | feature/character-uniform-update | — | DATA-02, FEAT-01 | sourced attributes and portraits per uniform | — | asset rights |
-| AB-01 schedules | Not Started | feature/battle-schedules | — | DATA-03 | verified rotations and eligibility with overrides | — | reset and boss rules |
-| META-01 teams | Not Started | feature/meta-recommendations | — | AB-01 | sourced advice separate from eligibility | — | patch confidence |
-| CTP-01 equipment | Not Started | feature/ctp-management | — | META-01 | verified grades, consistent colours and counts | — | inventory |
-| QA-01 regression suite | Not Started | test/regression-suite | — | CTP-01 | browser, data and security checks pass | — | expand baseline |
-| DEP-01 Pages | Blocked | chore/github-pages | — | QA-01 and permissions | deployed prefix, assets and storage verified | — | redistribution unconfirmed |
-| MAINT-01 patch process | Not Started | chore/patch-maintenance | — | DEP-01 | repeatable source review, checks, changelog and approved release | — | automation feasibility |
+| LOC-01 English interface and saves | Completed | `feature/english-localization`, `codex/guide-closeout` | [1](https://github.com/Letlaka/baxbal/pull/1) (initial work) | Historical names and storage | English terminology, preserved selections and colours | [Approved labels](localization-review.md) and [browser checks](testing.md#english-interface-review) for both profiles | Closed for English. Sun Fire retained as a legacy label. |
+| AUD-01 public comparison | Completed | `chore/live-site-assessment`, updated on `feature/live-site-parity` | — | LOC-01 baseline | Evidence, priorities and unresolved differences | [Comparison](live-site-assessment.md) covers three widths and public controls | Owner confirmed the public comparison. Live writes and restricted features excluded from scope. |
+| DATA-01 source assessment | Completed | `codex/guide-closeout` | — | AUD-01, official patch evidence | Dated patch and inventory of changes | [Ten notices reviewed](patches.md), 450 local forms reconciled, source links in the footer | Closed for the daily guide snapshot. New updates follow MAINT-01. Rights remain under DEP-01. |
+| DATA-02 static organisation | Completed | `codex/guide-closeout` | — | DATA-01, migration design | Stable records and compatible saves | [Version 2](architecture.md#backup-compatibility) keys battles by mode and day. Roster tests cover ID uniqueness, renames, reordering and custom labels. Both profiles import version 1. | Closed for the daily guide |
+| FEAT-01 live interface and controls | Completed | `codex/guide-closeout` | — | AUD-01, partial DATA-02 | Round cards, editing, backups and exports | [Playwright](testing.md) checked responsive cards, touch selection, uniform controls, equipment, profiles, restore and exports. Physical device and accessibility review remains with QA-01. | Closed for the daily guide |
+| DATA-03 roster and uniforms | Completed | `codex/guide-closeout` | — | DATA-01, DATA-02 | Sourced forms and eligibility | Owner confirmed the roster, including Black Bolt (Universal, Inhuman) and Karnak (Speed, Inhuman). 119 characters and 331 uniforms validated. Artwork rights remain with DEP-01. | Closed for the daily guide |
+| AB-01 rotation and restrictions | Completed | `codex/guide-closeout` | — | DATA-03, game rules | Verified schedules, reset, eligibility and overrides | [All 52 restriction sets match](thanosvibs-review.md). [Round 19 and countdown](testing.md#round-19-check) match the owner’s in-game observation. | Closed for the current rotation |
+| META-01 teams | Completed | `codex/guide-closeout` | — | AB-01, roster evidence | Eligible teams with independent equipment | Both browsers applied 104 teams and checked 312 selected forms. Team changes preserve assigned gear. This confirms eligibility under the bundled rules only. | Closed for the daily guide |
+| CTP-01 equipment | Completed | `codex/guide-closeout` | — | Item sources, legacy colours | Complete palette, grade colours and counts | 16 types with owner-confirmed Normal, Mighty and Brilliant grades. Both browsers assigned and ranked 48 distinct colours. Original 18 IDs retained. | Closed for the daily guide |
+| QA-01 regression suite | In Progress | `codex/regression-suite`, `codex/official-patch-audit` | — | Implemented features | Browser, data, accessibility and security checks | [Current test evidence](testing.md) passed | Finish [manual checks](testing.md#manual-release-checks), review security and run checks in CI |
+| DEP-01 Pages | Blocked | Planned `chore/github-pages` | — | QA-01, permissions and approval | Published site verified under the project prefix | File and local HTTP /baxbal/ checks passed | Confirm rights, approve release, configure Pages and verify the published URL |
+| MAINT-01 repeatable patch review | In Progress | `feature/live-site-parity`, `codex/official-patch-audit` | — | Reliable sources and release approval | Demonstrated patch review, checks and release | [First audit](patches.md) and local validation | Complete an approved release and document rollback |
+
+
+## Closeout evidence
+
+Nine actions are complete for the daily guide. The [public comparison](live-site-assessment.md) and [roster](roster.md) have owner confirmation. The remaining work covers release QA, publication and a complete release cycle.
+
+See [testing](testing.md) for browser evidence and manual release checks. Completion does not authorise merging or deployment.

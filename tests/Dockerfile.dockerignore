@@ -1,0 +1,14 @@
+**
+!index.html
+!guide.css
+!guide.js
+!rounds.js
+!roster.js
+!eligibility.js
+!*.png
+!tests/
+tests/*
+!tests/localization.cjs
+!tests/roster.cjs
+!tests/closeout.cjs
+!identity.js

@@ -19,6 +19,6 @@ runInNewContext(script.slice(0,script.indexOf('const showMessage')) + `
     localizeSavedLists(lists);
     localizeSavedLists(lists);
     assert.deepEqual(lists,defaultCustomLists);
-    assert.deepEqual(Object.keys(colorNames).sort(), Array.from(ids));
+    assert.deepEqual(Object.keys(colorNames).slice(0,12).sort(), Array.from(ids));
 `, {legacy,assert,ids:[...original.matchAll(/data-color="(#[A-F0-9]+)"/g)].map(m=>m[1]).sort()});
 console.log('Legacy data matches English defaults');

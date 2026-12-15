@@ -1,7 +1,31 @@
-# Alliance Battle Guide maintenance plan
+# Implementation plan
 
-Start with draft [PR #1](https://github.com/Letlaka/baxbal/pull/1) against main at 8b5baef. Keep the single static page, CDN Tailwind and html2canvas, local browser keys, direct file use and original attribution. No production build.
+## Product scope
 
-Work through the [register](implementation-register.md) in order. Each phase gets its own branch and focused PR with source links, tests, limitations and review decision. Record acceptance separately from implementation. Require owner approval before merges. Start the live comparison from accepted English code. Do not publish without upstream and asset permission.
+Show the active day’s teams and restrictions, let players choose uniforms and assign CTPs. Use ThanosVibs only to cross-check data for existing register actions. Skill rotations, damage calculators and extra planning tools are outside scope.
 
-For each data change record patch, verification date and source. Distinguish base and uniform facts, eligibility and subjective advice. Preserve older uniforms, manual overrides, legacy keys and colour IDs. Leave unsupported claims open. Validate references, browser persistence, mobile and desktop layout, both themes and image downloads before release.
+## Current baseline
+
+The local implementation on `codex/guide-closeout` follows the [register](implementation-register.md). Earlier revisions are listed below.
+
+| Revision | Decision or delivered change |
+|---|---|
+| `8b5baef` | Original Portuguese baseline used by the migration tests |
+| `4e90508`, `1523d8c`, `7bb0f16` | English interface, attribution, alias handling, collision protection and tests |
+| `2bc679d`, `20c7caf` | Local Docker browser service and initial comparison against the public guide |
+| `2d79b12` | User selected Option B. Both profiles use round cards. The original table format remains in PNG exports. |
+| `94ac292` | Battle-specific choices, form checks, menu and ranking refinements, HTML export and catalogue link |
+| `88b55f1` | Backup rollback fix, local project-path checks, shared equipment and profile regression tests |
+| `37d37e4` | Official patch register, pending attribute warnings and checks for Legend round 21 and Ascent grades |
+
+The initial assessment ran before formal LOC-01 acceptance. The user then requested the card interface and the follow-up priorities. Several roadmap items therefore have partial implementations on the parity branch. No phase gains acceptance solely from a commit or passing test.
+
+## Next work
+
+1. **Verify the game baseline.** Extend the [official audit](patches.md) and recheck the cycle if the game schedule changes.
+2. **Protect existing profiles.** Keep version 1 import coverage and the version 2 stable IDs. Test label changes and reordered records before release.
+3. **Review recommendations and equipment.** Check each team against the day’s restrictions. Verify the grades and colour mappings of selectable CTPs. Preserve manual choices and separate equipment from advice.
+4. **Finish acceptance.** Review translations, real touch interaction, accessibility, exported content and storage failures. Run the [test suite](testing.md) and document any remaining issues in the register.
+5. **Prepare release only after authorisation.** Confirm rights, obtain owner approval for merges, then validate the static site under the intended Pages path. Follow the [maintenance checklist](maintenance.md).
+
+Use focused branches and PRs for subsequent work. Separate the existing stacked changes deliberately so reviewers can identify what each PR adds. Preserve static hosting, direct-file use, attribution and browser-only persistence.
