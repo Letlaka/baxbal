@@ -379,7 +379,6 @@ function setupGuide() {
         localStorage.setItem('guideProfile', original ? 'reference' : 'original');
         location.reload();
     };
-    byId('mode-label').textContent = original ? 'ABX | ABL' : 'ABX | ABL | ABI';
     document.querySelector('.jumps').dataset.modes = byId('mode-label').textContent;
     const equip = byId('equip-latest');
     equip.hidden = original;
